@@ -24,3 +24,13 @@ A sessão de administração D1 fica fora do CI. O token de deploy do GitHub con
 Confirmados bookmarks atual e de seis dias atrás. Uma exportação foi restaurada em SQLite somente em memória, com integrity_check OK e nenhuma violação de chave estrangeira. A produção não foi restaurada nem teve registros alterados pelo teste. Cópia SQL permaneceu local e fora do repositório.
 
 Referência: https://developers.cloudflare.com/d1/reference/time-travel/
+
+## Cópia adicional de rádio e Firebase na nuvem
+
+Além do Time Travel D1, uma rotina privada do Google Apps Script grava diariamente no Google Drive os áudios da rádio, seus metadados, as contas Firebase Authentication e os parâmetros de recuperação de senha. Não depende de computador ligado. Nenhum dado ou credencial é enviado ao GitHub.
+
+Agendamento: início entre 03h e04h (Brasília); etapas continuam a cada10min enquanto houver trabalho. Retenção7dias, deduplicação, AES256-GCM e SHA256. Cópias antigas vão à lixeira recuperável. Limites de armazenamento e uso interrompem a rotina em vez de contratar serviços. Falhas preservam a última cópia válida; conferir STATUS e LAST_SUCCESS no projeto privado.
+
+Para recuperar: usar o snapshot e seus objetos criptografados junto da chave ENCRYPTION_KEY, guardada somente nas propriedades do projeto Apps Script. Não apagar o projeto ou essa chave. Validar a descriptografia e os hashes antes de importar contas, regravar áudio ou restaurar banco, sempre com autorização. Os segredos e URLs administrativos privados não fazem parte deste repositório.
+
+Primeira cópia na nuvem verificada em26/11/2026, e os dois acionadores confirmados no Google. Nenhuma restauração ou alteração de senha foi realizada no teste.
