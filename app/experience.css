@@ -1,0 +1,580 @@
+:root{--p:#44365d;--p2:#5c487d;--ps:#f0edf6;--ink:#292538;--muted:#8c8499;--sub:#777282;--line:#e9e6ee;--bg:#f7f6fa;--card:#fff;--nav:#fff;--ok:#238567;--r:18px}
+[data-dark]{--p:#c9bfeb;--ps:#2b2539;--ink:#eee9f6;--muted:#a79cb8;--sub:#b2a7bf;--line:#393044;--bg:#17131e;--card:#211c2c;--nav:#211c2c;--ok:#78d4b2}
+.experience .topbar{border-bottom:0;padding:16px 20px;min-height:76px;gap:10px}.experience .header-brand{width:68px;height:43px;border-radius:8px;padding:4px;object-fit:contain}.experience .tb-title{font-size:19px;letter-spacing:-.5px}.experience .tb-sub{font-size:10px;letter-spacing:.5px}.experience #pg-inicio,.experience #pg-service{padding:4px 20px 30px}.experience .btn{border-radius:13px;min-height:48px;box-shadow:none;font-size:13px}.experience .btn.p{background:#44365d;color:#fff}.experience .btn.ghost{color:var(--p);border-color:var(--line)}.experience .btn:disabled{opacity:.4}.experience h2{letter-spacing:-.4px}.experience .card{box-shadow:none;border:1px solid var(--line);border-radius:19px}.experience #bnav{height:calc(72px + env(safe-area-inset-bottom));background:var(--nav);border-top:1px solid var(--line);padding-top:7px}.experience #bnav button{font-size:10px;gap:6px}.experience #bnav svg{width:21px;height:21px}.experience-home #globalMetroBtn,.experience-home #darkBtn{display:none}
+.experience-greeting{margin:12px 2px 23px}.experience-greeting>p{font-size:13px;color:var(--sub);margin-bottom:7px}.experience-greeting h1{font-size:29px;letter-spacing:-1.1px;line-height:1.15;font-weight:750}.experience-greeting h1 span{font-weight:450;color:var(--sub)}.experience-event{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:21px;box-shadow:0 8px 22px #2d294604}.experience-event-top{display:flex;gap:15px;align-items:center}.experience-date{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ps);width:62px;height:72px;flex:none;border-radius:15px;color:var(--p)}.experience-date strong{font-size:29px;line-height:1.1;font-weight:700;letter-spacing:-1px}.experience-date span{font-size:10px;font-weight:750;letter-spacing:1px;margin-top:3px;text-transform:uppercase}.experience-eyebrow{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:1px;color:var(--sub)}.experience-event-top h2{font-size:20px;line-height:1.3;margin:4px 0!important}.experience-event-top p{font-size:11px;color:var(--sub);line-height:1.5}.experience-role{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sub);margin-top:18px;line-height:1.5}.experience-role svg{width:15px;height:15px;flex:none}.experience-presence{margin-top:18px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.experience-presence-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}.experience-presence-head strong{font-weight:650}.experience-presence-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.experience-presence-actions .btn{min-height:42px;padding:10px;font-size:12px}.experience-clothes{padding:20px 0}.experience-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650}.experience-label svg{width:17px;height:17px;color:var(--sub)}.experience-clothes .wardrobe-chips{gap:8px;margin-top:14px}.experience-clothes .wardrobe-chip{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;font-size:10px;min-width:42px;max-width:75px;text-align:center;color:var(--sub)}.experience-clothes .wardrobe-swatch{width:33px;height:33px}.experience-clothes>.hint{font-size:11px;line-height:1.5;margin-top:12px}.experience-repertoire{border-top:1px solid var(--line);padding-top:18px}.experience-repertoire>p{font-size:12px;color:var(--sub);margin-bottom:13px}.experience-repertoire .btn{justify-content:space-between;padding:14px 18px}.experience-repertoire>small{display:block;margin-top:10px;text-align:center;color:var(--ok);font-size:10px}.experience-agenda-link{background:none;color:var(--p);width:100%;min-height:48px;font-size:12px;font-weight:650;margin-top:12px}.experience-agenda-link span{margin-left:7px}.experience-next-night{border-top:1px solid var(--line);margin-top:14px;padding-top:15px;font-size:12px;color:var(--sub)}.experience-next-night summary{cursor:pointer;min-height:44px;line-height:1.5}
+.experience-summary{background:var(--ps);border-radius:19px;padding:16px 18px;margin:5px 0 23px}.experience-summary>div{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.experience-summary strong{font-size:12px;color:var(--p)}.experience-summary span{font-size:10px;color:var(--ok);font-weight:650}.experience-summary p{font-size:11px;color:var(--sub);margin-top:7px}.experience-service #pg-service{padding-bottom:130px}.experience-service #bnav{display:none!important}.experience-service #fab{display:none}.experience #experienceStageDock{display:none}.experience-service #experienceStageDock{position:fixed;bottom:0;left:0;right:0;display:block;padding:13px 20px calc(15px + env(safe-area-inset-bottom));background:var(--bg);z-index:25;border-top:1px solid var(--line)}#experienceStageDock .btn{max-width:640px;margin:auto;min-height:53px;border-radius:15px}#experienceStageDock small{display:block;text-align:center;font-size:10px;color:var(--sub);margin-top:8px}.experience #pg-service .song-item{border-radius:17px;background:var(--card);border:1px solid var(--line);padding:15px 13px;gap:12px;box-shadow:none}.experience #pg-service .song-num{font-size:11px;color:var(--sub);width:25px;min-width:25px}.experience #pg-service .s-title{font-size:15px}.experience #pg-service .s-sub{font-size:11px}.experience #pg-service .song-acts button{border-radius:10px;min-height:42px;min-width:42px}.experience #pg-service .wardrobe-card{margin:22px 0 13px}.experience .experience-download{margin:12px 0!important;width:100%;border:0!important;font-size:12px!important;text-align:left;background:none!important}.experience-team{margin-top:15px}.experience #pg-service .organized-section{padding:15px;border-radius:16px}.experience .organized-song-more summary{font-size:11px}
+#perfTitle,#apresTitle{font-size:19px!important;letter-spacing:-.3px;line-height:1.2!important}.apres-top{background:#211c2c!important;color:#eee9f6;border-bottom:1px solid #393044}.apres-sub{color:#b3a7c3}.apres-counter{font-size:11px!important;color:#c5b5df!important}.apres-row1{gap:8px}.apres-title-wrap{min-width:0}.apres-row1>.reading-mode{font-size:10px!important;padding:7px!important}.apres-bottom{background:#211c2c!important}#perf .perf-top{background:#211c2c;color:#eee9f6}#perf .font-ctl,#apres .font-ctl{border-radius:13px}
+@media(max-width:350px){.experience #pg-inicio,.experience #pg-service{padding-left:14px;padding-right:14px}.experience-event{padding:17px}.experience-event-top{gap:12px}.experience-event-top h2{font-size:18px}.experience-greeting h1{font-size:26px}}
+
+/* Home: clear sections and a visible repertoire assistant. */
+.home-welcome{margin:14px 0 20px}.home-welcome p{font-size:13px;color:var(--sub);margin:0 0 6px}.home-welcome h1{font-size:22px;line-height:1.25;letter-spacing:-.6px}.home-ai{border:1px solid var(--line);border-radius:20px;padding:17px;background:var(--ps);margin-bottom:22px}.home-ai-heading{display:flex;align-items:center;gap:8px;color:var(--p)}.home-ai-heading h2{font-size:17px;margin:0}.home-ai-heading>span{font-size:23px}.home-ai>p{font-size:12px;line-height:1.5;color:var(--sub);margin:6px 0 12px}.home-ai-input{display:flex;gap:8px;align-items:stretch}.home-ai-input input{min-width:0;flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;min-height:48px}.home-ai-input .btn{flex:none;padding:10px 14px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.home-section-label{font-size:12px;font-weight:700;color:var(--sub);margin-bottom:15px}.home-next{padding:18px;border-radius:20px}.home-next .experience-event-top h2{font-size:19px}.home-next .experience-role{margin-top:12px}.home-next .experience-date{height:60px;width:54px}.home-next .experience-date strong{font-size:25px}.home-presence{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.home-presence summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;font-size:12px;cursor:pointer;list-style:none}.home-presence summary::-webkit-details-marker{display:none}.home-presence summary span{color:var(--p);text-decoration:underline}.home-next .experience-repertoire{margin-top:12px;padding-top:14px}.home-outfit{margin-top:20px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:17px}.home-outfit .experience-clothes{padding:0 0 14px}.home-outfit .experience-label{display:none}.home-outfit .experience-clothes .wardrobe-chips{margin-top:0}.home-outfit .btn{font-size:12px}.home-ai-input:focus-within{outline:2px solid var(--p);outline-offset:3px;border-radius:12px}
+
+.experience #pg-cultos{padding:12px 20px 100px}.agenda-heading h1,.service-heading h1{font-size:25px;line-height:1.25;letter-spacing:-.7px}.agenda-heading p{font-size:13px;color:var(--sub);margin:7px 0 20px}.agenda-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:1px solid var(--line);background:var(--card);padding:5px;border-radius:15px;margin-bottom:22px}.agenda-tabs button{min-height:46px;font:inherit;font-size:13px;font-weight:650;background:none;color:var(--sub);border:0;border-radius:11px}.agenda-tabs button[aria-pressed=true]{background:#44365d;color:#fff}.agenda-date{font-size:13px;color:var(--sub);margin:23px 0 11px;font-weight:650}.agenda-event{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:17px;margin-bottom:10px;font:inherit}.agenda-event-main{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}.agenda-kind{font-size:16px;font-weight:700}.agenda-event-main strong{font-size:14px}.agenda-team,.agenda-repertoire{font-size:12px;color:var(--sub)}.agenda-presence{font-size:11px;color:var(--p);margin-top:4px}.agenda-arrow{font-size:25px;color:var(--sub)}.agenda-history{margin-top:27px;border-top:1px solid var(--line);padding-top:12px}.agenda-history>summary{min-height:48px;cursor:pointer;font-size:14px}.agenda-history>summary span{font-size:12px;color:var(--sub);margin-left:8px}.agenda-empty{border:1px dashed var(--line);border-radius:18px;padding:24px 18px}.agenda-empty h2{font-size:17px}.agenda-empty p{font-size:13px;color:var(--sub);line-height:1.5;margin-top:8px}.service-heading{margin:4px 0 18px}.service-heading>p{font-size:12px;color:var(--sub);line-height:1.5;margin-bottom:6px}.service-heading>span{font-size:12px;color:var(--sub)}.service-repertoire{margin-bottom:20px}.service-repertoire>.organized-repertoire-title{margin:0 0 14px!important}.service-repertoire>.btn{margin-top:12px}.service-repertoire .empty{padding:24px 15px;text-align:left;background:var(--ps);border-radius:17px}.service-repertoire .empty strong{font-size:15px}.service-repertoire .empty p{font-size:12px;line-height:1.5;margin-top:8px}.experience .service-back{margin-bottom:12px!important}.experience #pg-service .song-item{flex-wrap:wrap}.experience #pg-service .song-meta{min-width:100px;flex:1}.experience #pg-service .song-acts{flex-shrink:0}.experience #pg-service .organized-song-more{width:100%;border-top:1px solid var(--line);padding-top:8px;margin-top:3px}.experience #pg-service .organized-section{margin:12px 0}.experience #pg-service .organized-section>summary{font-size:14px;min-height:44px;display:flex;align-items:center}.experience #pg-service .organized-section>.card{padding:12px 0}.experience #pg-service .service-repertoire+.wardrobe-card{margin-top:0}
+@media(max-width:350px){.experience #pg-cultos{padding-left:14px;padding-right:14px}.agenda-tabs button{font-size:12px}.agenda-event{padding:14px}.service-heading h1{font-size:23px}}
+
+.experience #pg-biblioteca{padding:14px 20px 100px}.experience #pg-biblioteca>h2{font-size:25px;margin-bottom:18px}.experience #pg-biblioteca .music-search{position:sticky;top:0;z-index:5;background:var(--bg);padding:7px 0;margin:0 0 12px}.music-search input{font-size:16px!important;min-height:50px;border-radius:14px!important}.music-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:13px}.music-modes button{font:inherit;font-size:12px;min-height:44px;border:0;border-radius:10px;background:none;color:var(--sub)}.music-modes button[aria-pressed=true]{background:#44365d;color:#fff}.experience #pg-biblioteca .organized-filters{padding:12px 14px;margin:0 0 10px}.experience #pg-biblioteca .organized-filters>summary{font-size:13px;min-height:34px}.experience #pg-biblioteca .key-chips{flex-wrap:wrap;overflow:visible}.experience #pg-biblioteca .key-chip{min-height:36px;display:inline-flex;align-items:center;font-size:12px}.experience #pg-biblioteca .music-assistant{border:0;background:var(--ps);font-size:12px;margin-bottom:20px}.experience #pg-biblioteca .music-row{padding:15px 13px;border-radius:17px;border:1px solid var(--line);background:var(--card);gap:10px;margin-bottom:10px;flex-wrap:wrap}.music-row .song-meta{min-width:110px;flex:1}.music-row .s-title{font-size:15px;line-height:1.4}.music-row .s-sub{font-size:11px;line-height:1.5;margin-top:5px}.music-row .song-acts{display:flex;flex-shrink:0;gap:3px}.music-row .song-acts button{min-width:40px;min-height:44px;border-radius:11px}.music-row .lib-play{font-size:25px!important}.music-row-more{align-self:center}.music-row-more>summary{list-style:none;cursor:pointer;min-width:32px;min-height:44px;display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--sub)}.music-row-more>summary::-webkit-details-marker{display:none}.music-row-more[open]{flex-basis:100%;border-top:1px solid var(--line);padding-top:8px}.music-row-more[open]>summary{font-size:13px;justify-content:flex-start}.music-row-more .lib-edit{font:inherit;background:var(--ps);color:var(--p);border:0;border-radius:10px;min-height:44px;padding:8px 16px}.music-empty{padding:22px 16px;border:1px dashed var(--line);border-radius:17px}.music-empty h3{font-size:16px}.music-empty p{font-size:12px;color:var(--sub);margin:8px 0 15px}.music-sheet .sh-title{font-size:22px;line-height:1.3}.music-sheet .sh-sub{margin-bottom:18px}.music-reading-controls{position:sticky;top:0;z-index:12;background:var(--card);border-bottom:1px solid var(--line);padding:10px 0 8px}.music-sheet .cif-tb{gap:8px;padding:0;border:0;background:none;display:flex;flex-wrap:wrap}.music-sheet .key-grp{display:flex;align-items:center;flex:1;gap:6px;flex-wrap:wrap;min-width:140px}.music-tone-label{width:100%;font-size:11px;font-weight:650;color:var(--sub)}.music-sheet .key-grp .kbtn{min-width:42px;min-height:44px}.music-sheet .font-grp{align-self:flex-end}.music-sheet .font-grp .fbtn{min-width:44px;min-height:44px}.music-sheet .music-stage-entry{width:100%;flex-basis:100%!important;min-height:48px;background:#44365d;color:#fff}.music-sheet .capo-row{margin-top:12px;margin-bottom:0;padding:12px;gap:8px}.music-sheet .capo-row label{font-size:12px;font-weight:650}.music-sheet .capo-row select{min-height:44px}.music-sheet .capo-info{width:100%;font-size:12px;line-height:1.5}.music-sheet .song-default{font-size:11px;min-height:36px;border:0}.music-reading-hint{font-size:11px;color:var(--sub);line-height:1.5;margin-top:9px}.music-sheet .cif-box{margin-top:16px}.music-song-extras{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.music-song-extras>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-size:14px;font-weight:650}.music-song-extras .vidbox{margin-top:12px}.music-row .song-meta:focus-visible,.music-modes button:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+@media(max-width:350px){.experience #pg-biblioteca{padding-left:14px;padding-right:14px}.music-row .song-acts button{min-width:36px}.music-sheet .cif-tb{gap:5px}}
+.music-sheet .key-grp{display:grid!important;grid-template-columns:42px minmax(32px,1fr) 42px;grid-template-rows:auto 44px;gap:4px;flex:1 1 140px;min-width:140px;background:none;padding:0}.music-sheet .music-tone-label{grid-column:1/-1;width:auto}.music-sheet .key-grp .k-display{min-width:0;padding:0;text-align:center;align-self:center}.music-sheet .key-grp .kbtn{width:42px;height:44px;min-width:42px;padding:0}.music-sheet .cif-tb>.music-stage-entry{width:auto;flex:1 1 150px!important;min-width:150px}.music-sheet .cif-tb>#scrBtn{flex:1 1 80px!important;min-width:80px!important}.music-sheet .capo-row{margin-top:9px;padding:9px}.music-sheet .music-reading-hint{margin-top:6px}.music-reading-controls{padding-top:7px;padding-bottom:7px}
+
+.experience #pg-conta{padding:16px 20px 100px}.experience #pg-conta>h2{font-size:25px;margin-bottom:18px}.profile-account{padding:19px!important;margin-bottom:25px!important}.profile-account h3{font-size:19px}.profile-account .hint{font-size:12px;line-height:1.5;margin:8px 0 15px}.profile-section{margin:25px 0}.experience .profile-section>h2{font-size:16px;margin:0 0 5px;letter-spacing:-.2px}.profile-section>p{font-size:12px;color:var(--sub);line-height:1.5;margin:0 0 12px}.profile-section .mobile-menu{border:1px solid var(--line);border-radius:17px;overflow:hidden;margin:0;background:var(--card)}.profile-section .mobile-menu>button{width:100%;min-height:54px;padding:14px 16px;border-radius:0!important;text-align:left;font-size:13px;line-height:1.5;border:0;border-bottom:1px solid var(--line);margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;color:var(--ink)}.profile-section .mobile-menu>button:last-child{border-bottom:0}.profile-section .mobile-menu>button>span{color:var(--sub);font-size:12px;flex:none}.profile-management{padding-top:21px;border-top:1px solid var(--line)}.profile-management>h2{color:var(--p)}@media(max-width:350px){.experience #pg-conta{padding-left:14px;padding-right:14px}}
+
+/* Add actions are in the document flow, never above list content. */
+#fab{display:none!important}.experience .list-create-action{position:static;min-height:46px;margin:0 0 16px;width:100%;border:1px dashed var(--line)!important;font-size:13px}.experience #pg-biblioteca>h2{margin-bottom:12px}.experience .agenda-heading p{margin-bottom:14px}.reading-quick-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}.music-sheet .reading-quick-actions .font-grp{display:flex;gap:5px;align-items:center;flex:none;margin:0}.music-sheet .reading-quick-actions .font-grp button{min-width:44px;min-height:44px}.music-sheet .reading-quick-actions .music-stage-entry{flex:1!important;min-width:0!important;width:auto;min-height:46px;font-size:12px}.music-sheet .music-reading-controls{border-radius:14px;padding:8px 0 0;background:var(--bg)}.reading-adjustments{margin-top:5px}.reading-adjustments>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;list-style:none;cursor:pointer;font-size:12px;color:var(--sub);padding:5px 2px}.reading-adjustments>summary::-webkit-details-marker{display:none}.reading-adjustments>summary>span:last-child{color:var(--p);font-weight:650;text-decoration:underline}.reading-adjustments .cif-tb{padding:10px 0 0;margin:0}.reading-adjustments .capo-row{margin-bottom:8px}.music-sheet .cif-box{margin-top:12px}.music-sheet .sh-title{font-size:20px}.music-sheet .sh-sub{margin-bottom:10px}.music-sheet .sh-bar{margin-bottom:6px}.music-sheet .sh-x{position:sticky;top:0;z-index:14;background:var(--bg)}.music-sheet .reading-adjustments:not([open])~*{margin-top:0}.experience .music-row-more>summary{min-width:44px}.experience .music-row .song-acts button{min-width:44px}.music-sheet .music-reading-controls button:focus-visible,.reading-adjustments>summary:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+
+.church-heading{margin:24px 0 28px}.church-heading>p{font-size:13px;color:var(--sub);line-height:1.6;margin:8px 0}.church-heading h1{font-size:29px;line-height:1.2;letter-spacing:-.8px;margin:10px 0 15px}.church-ministries{display:grid;gap:15px}.church-ministry{display:flex;align-items:center;gap:13px;width:100%;min-height:118px;text-align:left;border:1px solid var(--line);border-radius:21px;padding:18px;background:var(--card);color:var(--ink);font:inherit}.church-ministry>span:nth-child(2){flex:1;min-width:0}.church-ministry strong{display:block;font-size:17px;line-height:1.4}.church-ministry small{display:block;font-size:12px;color:var(--sub);line-height:1.5;margin-top:7px}.church-ministry-icon{display:flex;align-items:center;justify-content:center;width:44px;height:48px;border-radius:13px;background:var(--ps);color:var(--p);flex:none}.church-ministry-icon svg{width:25px;height:25px}.church-ministry>span:last-child{font-size:25px;color:var(--sub)}.church-empty{padding:22px!important}.church-empty h2{font-size:18px}.church-empty p{font-size:13px;line-height:1.6;color:var(--sub);margin-top:10px}.experience .church-back{min-height:44px;font-size:12px;margin:5px 20px 8px;width:fit-content}.experience #pg-inicio>.church-back{margin-left:0}.church-portal #bnav,.church-portal #experienceStageDock,.church-portal #globalMetroBtn,.church-portal #darkBtn{display:none!important}.church-ministry:focus-visible{outline:2px solid var(--p);outline-offset:3px}#churchMinistriesBack[hidden]{display:none!important}
+
+.ebd-class{min-height:64px;justify-content:space-between}.ebd-lesson{margin-top:14px}.ebd-lesson summary{cursor:pointer;min-height:44px}.ebd-lesson summary strong,.ebd-lesson time{display:block}.ebd-lesson time{font-size:13px;color:var(--sub);margin-bottom:6px}.ebd-lesson-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding:16px 0}
+.ebd-lesson-text{white-space:normal;font-size:16px;line-height:1.65}.ebd-lesson-text p{white-space:pre-wrap;margin:0 0 .55em}.ebd-lesson-text h3{white-space:pre-wrap;font-size:1.08em;font-weight:800;margin:1.1em 0 .4em}.ebd-lesson-text br{display:block;content:"";margin:.3em 0}.ebd-teacher-line{font-weight:650;margin:0 0 14px;overflow-wrap:anywhere}
+.ebd-schedule{margin-bottom:16px}.ebd-schedule>summary{font-weight:750;cursor:pointer;min-height:44px;padding:10px 0}.ebd-schedule-row{padding:14px 0;border-top:1px solid var(--line)}.ebd-schedule-row>p{margin:6px 0;color:var(--sub)}.ebd-schedule-row form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ebd-schedule-row label,.ebd-schedule-row [role=status]{grid-column:1/-1}.ebd-schedule-row select{min-height:44px}
+.ebd-lesson-list{margin-top:24px}.ebd-lesson-list h2{font-size:19px}.ebd-lesson-button{display:grid;gap:8px;width:100%;padding:16px;margin:10px 0;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit}.ebd-lesson-button strong{font-size:16px}.ebd-lesson-button time,.ebd-assigned-teacher,.ebd-reader time,.ebd-reader header p{font-size:13px;color:var(--sub)}.ebd-assigned-teacher{font-weight:650}.ebd-history{margin-top:20px}.ebd-history summary{cursor:pointer;min-height:44px;padding:10px 0}.ebd-reader{max-width:680px;margin:auto;padding:12px 0 40px}.ebd-reader header{margin:20px 0 24px;padding-bottom:16px;border-bottom:1px solid var(--line)}.ebd-reader h1{font-size:26px;line-height:1.25;margin:8px 0 12px}.ebd-reader header p{margin:8px 0}.ebd-reader-back{min-height:44px}.ebd-reader .ebd-lesson-text{font-size:17px;line-height:1.75}.ebd-reader .ebd-lesson-text h3{margin-top:1.25em}
+
+.ebd-highlight{margin-bottom:16px}.ebd-highlight h2{font-size:19px;margin:0 0 10px}.ebd-highlight .btn{margin-top:6px;min-height:44px;white-space:normal;text-align:left}.ebd-highlight summary,.ebd-schedule-row summary{min-height:44px;padding:10px 0;cursor:pointer}
+
+.ebd-prepare form,.ebd-prepare{min-width:0}.ebd-prepare label,.ebd-prepare small{display:block;margin:10px 0 5px}.ebd-prepare input,.ebd-prepare select,.ebd-prepare textarea{width:100%;font-size:16px;min-height:44px}.ebd-prepare [aria-live]:not(:empty){margin:10px 0}.ebd-prepare [aria-live] button{overflow-wrap:anywhere}
+
+.ebd-guide figure{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:14px}.ebd-guide figcaption{font-weight:800;margin-bottom:8px}.ebd-guide ol{display:grid;gap:14px;margin:0;padding:0;list-style:none;counter-reset:ebd-guide}.ebd-guide li{counter-increment:ebd-guide;position:relative;display:flex;align-items:center;gap:10px;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:9px}.ebd-guide li::before{content:counter(ebd-guide);display:grid;place-items:center;flex:0 0 24px;height:24px;border-radius:50%;background:#2d2946;color:#fff}.ebd-guide li+li::after{content:"";position:absolute;left:21px;top:-15px;height:14px;border-left:2px solid #52b894}.ebd-guide figure small{display:block;margin-top:10px}.ebd-guide p{line-height:1.55}
+.ebd-guide figure:has(small) ol{position:relative;grid-template-columns:1fr 1fr;gap:12px;background:#edf6f2;border-radius:10px;padding:10px;color:#2d2946}.ebd-guide figure:has(small) li{background:#fff;overflow-wrap:anywhere}.ebd-guide figure:has(small) li:first-child{grid-column:2;grid-row:1}.ebd-guide figure:has(small) li:last-child{grid-column:1;grid-row:2}.ebd-guide figure:has(small) li::after,.ebd-guide figure:has(small) li::before{content:none}
+
+.ebd-map img{display:block;width:100%;height:auto;border-radius:10px}.ebd-map a{display:block}
+
+#managerAudience{min-width:0;margin:14px 0;padding:6px 12px 0;border:1px solid var(--line);border-radius:14px}
+#managerAudience legend{padding:0 5px;font-weight:700}
+#managerAudience .manager-recipient{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;padding:6px 0;cursor:pointer;overflow-wrap:anywhere}
+#managerAudience .manager-recipient input[type="checkbox"]{appearance:auto;flex:0 0 20px;width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:#26785e}
+#managerAudience .manager-recipient-all{border-bottom:1px solid var(--line)}
+.manager-recipient-list{max-height:min(29vh,220px);overflow-y:auto;overscroll-behavior:contain}
+.manager-message textarea{font-size:16px}
+#managerEmailSend{margin-top:8px}
+
+/* Ajuste 1: botões usam a mesma fonte do app (antes caíam em Arial) */
+button{font-family:inherit}
+
+/* Ajuste 5: na lista de músicas o "›" repetia o toque no nome; sai para o título caber */
+#pg-biblioteca .lib-play{display:none}
+
+/* Ajuste 6: some com as caixas vazias que sobravam depois de "Baixar repertório" */
+#pg-service > div[style^="margin-top:12px;display:flex"]:not(:has(*)),
+#pg-service > div[style="margin-top:8px"]:not(:has(*)){display:none}
+
+/* Ajuste 7: botões de presença colados no cartão da Agenda */
+.agenda-item.has-quick{margin-bottom:10px}
+.agenda-item.has-quick .agenda-event{margin-bottom:0;border-bottom:0;border-radius:18px 18px 0 0;padding-bottom:10px}
+.agenda-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px}
+.agenda-quick .btn{min-height:42px;font-size:12px}
+#pg-service .service-repertoire .experience-download{margin-bottom:0}
+#pg-service > .wardrobe-other{margin-top:0}
+
+/* Ajuste 9: topo mais enxuto (botão ‹ no lugar do logo dentro de um ministério) */
+html body .topbar{min-height:60px;padding:10px 16px}
+.topbar>#churchMinistriesBack{order:-1;margin:0;min-height:40px;width:40px;padding:0;font-size:22px;line-height:1;border-radius:12px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.topbar>#churchMinistriesBack[hidden]{display:none}
+.topbar:has(>#churchMinistriesBack:not([hidden])) .header-brand{display:none}
+/* Ajuste 9: Início com a próxima escala em primeiro e presença à mostra */
+#pg-inicio .home-welcome{margin:6px 0 14px}
+#pg-inicio .home-welcome p{margin:0 0 2px;font-size:13px;color:var(--sub)}
+#pg-inicio .home-welcome h1{font-size:21px;line-height:1.2;margin:0}
+#pg-inicio .home-next{border-color:color-mix(in srgb,var(--p) 45%,var(--line))}
+#pg-inicio .home-presence.pending>summary{display:none}
+#pg-inicio .home-presence.pending{padding-top:14px}
+#pg-inicio .home-presence.pending::before{content:"Você vai nesse culto?";display:block;font-size:13px;font-weight:700;margin-bottom:10px}
+#pg-inicio .home-presence.pending .experience-presence-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#pg-inicio .home-outfit{margin-top:14px;padding:14px 16px}
+#pg-inicio .home-outfit .home-section-label{margin-bottom:8px}
+#pg-inicio .home-ai{background:transparent;margin:18px 0 10px;padding:14px 16px}
+#pg-inicio .home-ai>p{display:none}
+#pg-inicio .home-ai h2{font-size:15px}
+#pg-inicio .home-ai-heading{margin-bottom:10px}
+
+
+/* Comunicação e Pastoral: cultos com músicas e tema */
+.church-service{margin-bottom:14px;padding:18px!important}
+.church-service h2{font-size:17px;margin:0}
+.church-service-when{font-size:12px;color:var(--sub);margin:4px 0 12px}
+.church-songs{margin:10px 0 14px;padding-left:20px;display:grid;gap:8px}
+.church-songs li{font-size:14px;line-height:1.35}
+.church-songs li span{display:block;font-size:12px;color:var(--sub)}
+.pastoral-info{border-left:3px solid var(--p);padding:2px 0 2px 12px;margin:4px 0 12px}
+.pastoral-info strong{display:block;font-size:15px;line-height:1.35}
+.pastoral-info span{display:block;font-size:13px;color:var(--p);margin-top:4px;font-weight:700}
+.pastoral-info p{font-size:13px;color:var(--sub);margin:6px 0 0;line-height:1.5;white-space:pre-line}
+.church-service .field{margin-bottom:10px}
+.church-service textarea{width:100%;resize:vertical;font-family:inherit}
+#pg-service .pastoral-card{margin:0 0 14px;padding:16px}
+#pg-service .pastoral-card .home-section-label{margin-bottom:10px}
+
+/* Ajuste 12: botões mais fortes e iguais em todas as telas (só dentro de #app; Palco, cifra e janelas não mudam) */
+html body #app .btn{min-height:48px;border-radius:14px;font-size:15px;font-weight:700;letter-spacing:0;gap:8px;box-shadow:none;transition:transform .08s,filter .15s}
+html body #app .btn:active{transform:scale(.98)}
+html body #app .btn.p{background:#6e57d0;color:#fff;border:0}
+html body #app .btn.p:active{filter:brightness(.92)}
+html body #app .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--p) 38%,transparent)}
+html body #app .btn.sm{min-height:44px;font-size:14px;padding:10px 16px}
+html body #app .btn.xs{min-height:38px;font-size:13px;padding:8px 12px;border-radius:11px}
+html[data-dark] body #app .btn.danger{background:color-mix(in srgb,#ef4444 12%,transparent);color:#f87171;border:1.5px solid color-mix(in srgb,#ef4444 35%,transparent)}
+html body #app .btn:disabled{opacity:.45}
+html body #app .organized-tabs button,html body #app [role=group] > button{font-size:14px;font-weight:700}
+html body #app .experience-agenda-link{font-size:14px;font-weight:700;color:var(--p)}
+html body #app .list-create-action{color:var(--p)}
+/* Ajuste 12: seções que abrem ganham setinha; ações do repertório com a mesma largura */
+html body #app details.organized-section>summary{font-size:15px;font-weight:700;justify-content:space-between;align-items:center;cursor:pointer}
+html body #app details.organized-section>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg);margin:-4px 4px 0 12px;transition:transform .15s;flex:none}
+html body #app details.organized-section[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+html body #app #pg-service .service-repertoire>.btn.sm.ghost{width:100%}
+html body #app #pg-service .service-repertoire .experience-download{border:1.5px solid color-mix(in srgb,var(--p) 38%,transparent)!important;background:transparent!important;margin-top:10px;font-size:15px!important;min-height:48px}
+
+/* Ajuste 13: topo de Músicas mais enxuto */
+#pg-biblioteca .music-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+#pg-biblioteca .music-head h2{margin:0}
+html body #app #pg-biblioteca .music-head .list-create-action{width:auto;min-height:40px;padding:8px 14px;margin:0;font-size:14px}
+#pg-biblioteca .music-search{margin-bottom:10px}
+#pg-biblioteca .music-modes{margin-bottom:10px}
+#pg-biblioteca .music-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#pg-biblioteca .music-tools>.organized-filters,html body #app #pg-biblioteca .music-tools>.music-assistant{flex:0 0 calc(50% - 4px);width:calc(50% - 4px);min-width:0;margin:0}
+#pg-biblioteca .music-tools>.organized-filters{padding:0!important;border:1.5px solid color-mix(in srgb,var(--p) 38%,transparent)!important;background:transparent!important;border-radius:14px!important;box-shadow:none!important}
+#pg-biblioteca .music-tools>.organized-filters:not([open]){height:48px;min-height:0;overflow:hidden}
+#pg-biblioteca .music-tools>.organized-filters[open]{flex-basis:100%;width:100%;order:2}
+#pg-biblioteca .music-tools>.organized-filters[open]>:not(summary){padding:0 14px 14px}
+html body #app #pg-biblioteca .music-tools>.organized-filters>summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:45px;padding:0 14px;list-style:none;font-size:14px;font-weight:700;color:var(--ink)}
+#pg-biblioteca .music-tools>.organized-filters>summary::-webkit-details-marker{display:none}
+html body #app #pg-biblioteca .music-tools>.organized-filters>summary::after{margin:-4px 0 0 0}
+html body #app #pg-biblioteca .music-tools>.organized-filters[open]>summary::after{margin:4px 0 0 0}
+html body #app #pg-biblioteca .music-tools>.music-assistant{height:48px;min-height:48px;padding:0 10px;font-size:14px;white-space:nowrap}
+
+/* Ajuste 14: tela de Ministérios com cartões mais baixos e uma cor por ministério (só no ícone e na seta) */
+.church-heading{margin:14px 0 18px}
+.church-heading h1{font-size:25px!important;margin:6px 0 8px!important}
+.church-ministries{gap:10px!important}
+.church-ministry{--mc:#8b7cf6;min-height:80px!important;padding:14px 16px!important;gap:14px!important;border-radius:18px!important;transition:transform .08s}
+.church-ministry:active{transform:scale(.98)}
+.church-ministry .church-ministry-icon{width:48px!important;height:48px!important;border-radius:14px!important;background:color-mix(in srgb,var(--mc) 18%,transparent)!important;color:var(--mc)!important}
+.church-ministry .church-ministry-icon svg{width:24px;height:24px}
+.church-ministry strong{font-size:16px!important;line-height:1.3!important}
+.church-ministry small{font-size:13px!important;margin-top:3px!important}
+.church-ministry>span:last-child{color:var(--mc)!important;font-size:22px!important}
+html:not([data-dark]) .church-ministry .church-ministry-icon,html:not([data-dark]) .church-ministry>span:last-child{color:color-mix(in srgb,var(--mc) 75%,#000)!important}
+.church-ministry[onclick*="communication"]{--mc:#4fa3f7}
+.church-ministry[onclick*="pastoral"]{--mc:#f2b54a}
+.church-ministry[onclick*="ebdOpen"]{--mc:#4cc38a}
+.church-ministry[onclick*="managerPushOpen"]{--mc:#f472b6}
+
+/* Ajuste 15: escala da Comunicação */
+.comm-scale{border-top:1px solid var(--line);margin:4px 0 12px;padding-top:12px}
+.comm-scale .home-section-label{margin-bottom:8px}
+.comm-scale-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:0}
+.comm-scale-list div{min-width:0}
+.comm-scale-list dt{font-size:12px;color:var(--sub);margin:0}
+.comm-scale-list dd{font-size:14px;font-weight:700;margin:2px 0 0;overflow-wrap:anywhere}
+.comm-scale-edit{margin-top:10px}
+.comm-scale-edit>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--p);padding:6px 0}
+.comm-scale-edit[open]>summary{margin-bottom:8px}
+.comm-scale-edit .field{margin-bottom:8px}
+
+/* Ajuste 16: aviso de instalação e de notificações */
+.install-card{position:relative;margin:0 0 14px;padding:16px!important;border:1.5px solid color-mix(in srgb,var(--p) 45%,var(--line))!important}
+.install-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:transparent;color:var(--sub);font-size:16px;border-radius:10px;cursor:pointer}
+.install-head{display:flex;align-items:center;gap:12px;padding-right:30px;margin-bottom:12px}
+.install-head img{width:44px;height:44px;border-radius:11px;flex:none}
+.install-head strong{display:block;font-size:16px;line-height:1.3}
+.install-head small{display:block;font-size:13px;color:var(--sub);line-height:1.45;margin-top:2px}
+.install-steps{margin:0 0 4px;padding-left:20px;display:grid;gap:8px;font-size:14px;line-height:1.45}
+.install-steps b{font-weight:700}
+.install-ico{width:18px;height:18px;vertical-align:-3px;color:var(--p)}
+.install-card .btn{margin-top:10px}
+.install-after{margin-top:12px}
+
+/* Ajuste 17: painel de gestão */
+.church-ministry.church-admin{--mc:#2dd4bf}
+.admin-section{margin-bottom:14px;padding:18px!important}
+.admin-section h2{font-size:17px;margin:0 0 4px}
+.admin-section>.hint{margin:0 0 12px}
+.admin-section .btn+.btn{margin-top:10px}
+.admin-service{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:transparent;border:0;border-top:1px solid var(--line);padding:12px 0;cursor:pointer}
+.admin-service:first-of-type{border-top:0}
+.admin-service-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.admin-service-head strong{font-size:15px}
+.admin-service-head small{font-size:12px;color:var(--sub);text-align:right}
+.admin-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.admin-chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;line-height:1.2}
+.admin-chip.ok{background:color-mix(in srgb,#22c55e 16%,transparent);color:#22c55e}
+.admin-chip.miss{background:color-mix(in srgb,#f59e0b 16%,transparent);color:#f59e0b}
+html:not([data-dark]) .admin-chip.ok{color:#15803d}
+html:not([data-dark]) .admin-chip.miss{color:#b45309}
+.admin-perm{margin-bottom:14px}
+.admin-perm h3{font-size:14px;margin:0 0 6px}
+.admin-perm ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}
+.admin-perm li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.admin-perm li span{overflow-wrap:anywhere;min-width:0}
+.admin-perm li small{color:var(--sub);font-size:12px;flex:none}
+.admin-remove{flex:none;width:32px;height:32px;border:0;border-radius:9px;background:transparent;color:var(--sub);cursor:pointer;font-size:14px}
+.admin-perm-add{display:flex;gap:8px}
+.admin-perm-add input{flex:1;min-width:0}
+html body #app .admin-perm-add .btn{margin:0;flex:none}
+
+/* Ajuste 19: revisão com as listas da Vercel e "Make Interfaces Feel Better" */
+/* respeita "reduzir movimento" do celular */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* campos, listas e barras nativas no tema certo */
+html[data-dark]{color-scheme:dark}
+html:not([data-dark]){color-scheme:light}
+/* janelas que sobem de baixo não arrastam a tela de trás */
+#overlay,#sheet{overscroll-behavior:contain}
+/* títulos sem palavra sozinha na última linha */
+h1,h2,h3,.sh-title,.church-ministry strong,.install-head strong{text-wrap:balance}
+/* toque mais perceptível e áreas de toque de 44px */
+html body #app .btn:active{transform:scale(.96)}
+html body #app .btn.xs{min-height:44px}
+.install-x{width:44px;height:44px;top:4px;right:4px}
+/* filtros de tom e tag como botões */
+html body #app #pg-biblioteca button.key-chip{appearance:none;-webkit-appearance:none;font:inherit;font-size:13px;font-weight:700;min-height:40px;min-width:44px;justify-content:center;padding:6px 12px;cursor:pointer}
+button.key-chip:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+/* "Esqueci minha senha" */
+.account-forgot{display:block;margin:-4px 0 12px auto;padding:10px 4px;min-height:44px;border:0;background:transparent;color:var(--p);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.account-forgot:disabled{opacity:.6}
+
+/* Ajuste 21: contraste, ícones de traço e cursor (listas UI UX Pro Max e Frontend Design) */
+/* tema claro: textos secundários e legendas da barra com contraste mínimo de 4,5 */
+html:not([data-dark]){--sub:#65606f;--muted:#6b6478}
+/* tema escuro: filtro ativo com letra escura sobre o lilás */
+html[data-dark] body #app .key-chip.act{color:#1d1726}
+/* ícone do metrônomo no menu do Perfil e ícones dentro dos filtros */
+.mobile-menu .menu-icon svg{width:20px;height:20px;vertical-align:middle}
+html body #app button.key-chip svg{width:15px;height:15px;flex:none}
+html body #app button.key-chip.mobile-icon-button{gap:6px}
+/* mãozinha no computador em tudo que é clicável */
+#app button:not(:disabled),#app summary,#app [role=button],#app a[href],#sheet button:not(:disabled),#sheet summary{cursor:pointer}
+/* Ajuste 23: Células */
+.church-ministry.church-cells{--mc:#fb923c}
+.cell-note{margin:0 0 12px}
+.cell-day{margin-bottom:12px}
+.cell-day.is-today{border-color:color-mix(in srgb,#fb923c 55%,transparent)!important}
+.cell-day-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cell-day-head h2{font-size:16px;margin:0}
+.cell-today{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,#fb923c 20%,transparent);color:#fb923c}
+html:not([data-dark]) .cell-today{color:#b45309}
+.cell-files{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.cell-file{display:flex;align-items:center;gap:8px;min-width:0}
+.cell-file a{flex:1;min-width:0;min-height:52px;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p) 25%,transparent);color:inherit;text-decoration:none}
+.cell-file a:active{transform:scale(.98)}
+.cell-file-icon{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,#fb923c 18%,transparent);color:#fb923c}
+.cell-file-icon svg{width:20px;height:20px}
+.cell-file-text{min-width:0;display:flex;flex-direction:column}
+.cell-file-text strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-file-text small{color:var(--sub);font-size:12px}
+.cell-file-remove{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--sub);display:grid;place-items:center;cursor:pointer}
+.cell-file-remove svg{width:20px;height:20px}
+.cell-upload{position:relative;cursor:pointer}
+.cell-upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.cell-upload:focus-within{outline:2px solid var(--p);outline-offset:2px}
+.cell-upload.is-busy{opacity:.7;pointer-events:none}
+.cell-past{margin:4px 0 12px}
+.cell-past>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--sub);padding:0 4px}
+/* Ajuste 24: liderança no cadastro */
+.account-roles{border:0;padding:0;margin:0 0 14px;display:grid;gap:6px}
+.account-roles legend{font-weight:700;font-size:14px;margin-bottom:4px;padding:0}
+.account-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer}
+html body .account-check input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:22px!important;height:22px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:4px!important;background:none!important;flex:none;accent-color:#6e57d0}
+/* Ajuste 25: aviso para completar o cadastro */
+.profile-complete{display:grid;gap:4px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,#6e57d0 16%,transparent);border:1px solid color-mix(in srgb,#6e57d0 45%,transparent)}
+.profile-complete strong{font-size:15px}
+.profile-complete span{font-size:14px;color:var(--sub)}
+/* Ajuste 26: ministérios de que é líder, recuados abaixo de "Sou líder de ministério" */
+.account-leads{display:grid;gap:2px;padding-left:32px}
+.account-leads[hidden]{display:none}
+.account-leads .input-note{margin:0}
+/* Ajuste 27: confirmação "Recebi as músicas" da Comunicação */
+.comm-seen{margin:4px 0 10px;font-size:14px;font-weight:600}
+.comm-seen.ok{color:#2f9e68;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#4cc38a 14%,transparent)}
+html[data-dark] .comm-seen.ok{color:#4cc38a}
+.comm-seen.changed{color:#b45309}
+html[data-dark] .comm-seen.changed{color:#f2b54a}
+/* Ajuste 28: lição como botão e leitura dentro do app */
+.cell-open{flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p) 25%,transparent);background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.cell-open:active{transform:scale(.98)}
+.cell-open .cell-file-text strong{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+.cell-open-arrow{margin-left:auto;flex:none;font-size:22px;color:#fb923c}
+.cell-reader .church-back{margin-bottom:8px}
+.cell-reader-text{padding:18px 18px 8px!important;margin-bottom:12px}
+.cell-reader-text p{font-size:17px;line-height:1.65;margin:0 0 14px;overflow-wrap:anywhere}
+.cell-reader-text h3{font-size:16px;letter-spacing:.02em;margin:22px 0 10px;color:#fb923c}
+html:not([data-dark]) .cell-reader-text h3{color:#b45309}
+.cell-reader-text h3:first-child{margin-top:0}
+.cell-reader-text strong{font-weight:800}
+.cell-reader-text .cell-ask{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,#fb923c 12%,transparent);border-left:4px solid #fb923c}
+.cell-reader-text a{color:var(--p);word-break:break-all}
+/* Ajuste 29: pedidos de liderança no painel e aviso de modo sem internet */
+.admin-request{display:grid;gap:8px;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--sub) 22%,transparent)}
+.admin-request:first-of-type{border-top:0}
+.admin-request-who{display:flex;flex-direction:column;min-width:0}
+.admin-request-who small{color:var(--sub);overflow-wrap:anywhere}
+.admin-request-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.admin-request-row .btn{flex:none;min-height:44px}
+.cell-offline{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#f2b54a 16%,transparent);margin:0 0 12px}
+
+/* Ajuste 32: harmonia visual entre telas e janelas, navegação explícita e componentes didáticos */
+:root{--p:#5542c4;--p2:#4635a8;--ps:#f1effb;--bg:#f6f6fa;--card:#ffffff;--line:#e6e4ef;--ink:#1f1c2e;--sub:#5f5a70;--muted:#756f86}
+[data-dark]{--p:#b9afff;--p2:#cec6ff;--ps:#28233a;--bg:#14121c;--card:#1e1b29;--nav:#1e1b29;--line:#332d44;--ink:#f2effa;--sub:#b5adc7;--muted:#968da9}
+html body .topbar{border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(20,16,40,.04)}
+html body #app .btn.p,html body #sheet .btn.p,html body #ministryGate .btn.p{background:#5b46c6;color:#fff;border:0;border-radius:14px;min-height:48px;font-size:15px;font-weight:700;box-shadow:0 2px 8px rgba(91,70,198,.2)}
+html[data-dark] body #app .btn.p,html[data-dark] body #sheet .btn.p,html[data-dark] body #ministryGate .btn.p{background:#6f5ce0;color:#fff;box-shadow:none}
+html body #sheet .btn.ghost{border-radius:14px;min-height:48px;font-size:15px;font-weight:700;background:var(--card);color:var(--ink);border:1.5px solid color-mix(in srgb,var(--p) 30%,var(--line))}
+html body .card{box-shadow:0 2px 10px rgba(24,20,44,.035)}
+html[data-dark] body .card{box-shadow:none}
+
+/* Botão "‹ Ministérios" explícito e legível na barra superior */
+.topbar>#churchMinistriesBack{width:auto!important;min-height:38px!important;padding:0 12px!important;gap:5px;font-size:13px!important;font-weight:700;border-radius:999px!important;background:var(--ps)!important;color:var(--p)!important;border:1px solid color-mix(in srgb,var(--p) 22%,transparent)!important}
+.topbar>#churchMinistriesBack>span:first-child{font-size:18px;line-height:1;margin-top:-1px}
+.topbar .bell-wrap[hidden]{display:none!important}
+
+/* Porta de entrada e janela de login/cadastro em abas claras */
+.gate-steps{margin:16px 0 20px;padding:14px 16px 14px 34px;border-radius:16px;background:var(--ps);border:1px solid color-mix(in srgb,var(--p) 18%,var(--line));display:grid;gap:8px;text-align:left;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.gate-steps li::marker{font-weight:800;color:var(--p)}
+.ux-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.ux-sheet-head .sh-title{margin:0;font-size:21px}
+.ux-sheet-head .sh-x{float:none;position:static}
+.ux-google-btn{gap:10px!important;background:var(--card)!important;border:1.5px solid var(--line)!important}
+.ux-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--muted);font-size:12px;font-weight:600}
+.ux-divider::before,.ux-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.ux-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:13px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.ux-auth-tabs button{min-height:42px;border:0;border-radius:10px;background:transparent;color:var(--sub);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.ux-auth-tabs button[aria-pressed=true]{background:#5b46c6;color:#fff}
+html[data-dark] .ux-auth-tabs button[aria-pressed=true]{background:#6f5ce0}
+#uxAuthModeHint{margin:0 0 12px;font-size:12.5px}
+
+/* Portal de ministérios: faixa de conta, destaque "Meu acesso" e avisos */
+.ux-user-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:-6px 0 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;color:var(--sub)}
+.ux-user-strip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-user-strip strong{color:var(--ink)}
+.ux-user-strip button{flex:none;border:0;background:var(--ps);color:var(--p);font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;min-height:34px;cursor:pointer}
+.church-ministry.is-mine{border-color:color-mix(in srgb,var(--mc) 48%,var(--line))!important;box-shadow:0 3px 12px color-mix(in srgb,var(--mc) 10%,transparent)}
+.ux-my-badge{display:inline-block;width:fit-content;margin:0 0 4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.2px;background:color-mix(in srgb,var(--mc) 16%,transparent);color:color-mix(in srgb,var(--mc) 78%,#000)}
+html[data-dark] .ux-my-badge{color:var(--mc)}
+.ux-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.ux-pill.warn{background:color-mix(in srgb,#f59e0b 20%,transparent);color:#b45309}
+html[data-dark] .ux-pill.warn{color:#fbbf24}
+
+/* Guias rápidos ("Como usar?") e cartões didáticos */
+.ux-howto{margin:0 0 14px;padding:12px 15px;border-radius:16px;background:var(--ps);border:1px solid color-mix(in srgb,var(--p) 18%,var(--line))}
+.ux-howto>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;font-size:13.5px;font-weight:700;color:var(--p);cursor:pointer}
+.ux-howto>summary::-webkit-details-marker{display:none}
+.ux-howto>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px;transition:transform .15s}
+.ux-howto[open]>summary::after{transform:rotate(-135deg);margin-top:3px}
+.ux-howto ol{margin:10px 0 2px;padding-left:20px;display:grid;gap:7px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.ux-step-card{padding:18px!important;margin-bottom:16px!important;border-color:color-mix(in srgb,var(--p) 35%,var(--line))!important}
+.ux-step-card h2{font-size:18px;margin:0 0 6px}
+.ux-step-card .hint{margin-bottom:14px}
+.ux-step-badge{display:inline-block;margin-bottom:8px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;background:var(--ps);color:var(--p)}
+.ux-inline-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:340px){.ux-inline-actions{grid-template-columns:1fr}}
+.comm-actions{margin-top:8px}
+.home-next-general{padding:16px 18px!important;margin-bottom:16px!important}
+.home-next-general strong{display:block;font-size:16px;margin-bottom:4px}
+.home-next-general .hint{margin-bottom:12px}
+.comm-repertoire-block{border-top:1px solid var(--line);margin:10px 0 4px;padding-top:12px}
+.comm-repertoire-block .home-section-label{margin-bottom:8px}
+.comm-repertoire-block .btn+.btn{margin-top:8px}
+.ux-repertoire-tip{font-size:12.5px;color:var(--sub);line-height:1.45;margin:-6px 0 12px}
+#pg-service>.flow-approval{margin:0 0 18px;padding:16px 18px}
+
+/* Barra de leitura (Células e EBD) fixa no topo ao rolar no celular + ajuste de fonte A- / A+ */
+.ux-reader-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 8px;margin-bottom:6px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px)}
+.ux-reader-bar .church-back,.ux-reader-bar .ebd-reader-back{margin:0!important}
+.ux-font-bar{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.ux-font-bar button{min-width:42px;min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.ux-font-bar button:active{background:var(--ps)}
+.ux-font-bar span{min-width:26px;text-align:center;font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.cell-reader-text p{font-size:var(--lesson-font,17px)!important}
+.ebd-reader .ebd-lesson-text{font-size:var(--lesson-font,17px)!important}
+.ux-stage-tip{position:fixed;left:14px;right:14px;bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;z-index:25;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(24,20,38,.92);color:#f5f3ff;font-size:13px;line-height:1.45;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.ux-stage-tip button{flex:none;min-height:38px;padding:0 14px;border:0;border-radius:10px;background:#7865e8;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+
+/* Ajuste 33: polimento específico para celulares (90% dos acessos: 360px–430px, teclado virtual e safe-area) */
+.ux-pass-wrap{position:relative;display:flex;align-items:center}
+.ux-pass-wrap input{padding-right:84px!important}
+.ux-pass-toggle{position:absolute;right:6px;min-height:36px;padding:0 10px;border:0;border-radius:9px;background:var(--ps);color:var(--p);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.experience #pg-inicio{padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))!important}
+.sheet{padding-bottom:calc(34px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:430px){
+ html body .topbar{padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));gap:8px;min-height:56px}
+ .topbar>#churchMinistriesBack{padding:0 10px!important;font-size:12.5px!important;min-height:36px!important}
+ .experience #pg-inicio,.experience #pg-cultos,.experience #pg-biblioteca,.experience #pg-conta{padding-left:16px;padding-right:16px}
+ .experience #pg-service{padding-left:16px;padding-right:16px;padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+ .sheet{padding-left:18px;padding-right:18px}
+ .church-heading{margin:10px 0 14px}
+ .church-heading h1{font-size:23px!important}
+ .church-ministry{padding:13px 14px!important;gap:12px!important;min-height:76px!important}
+ .church-ministry .church-ministry-icon{width:44px!important;height:44px!important}
+ .church-ministry strong{font-size:15.5px!important}
+ .church-ministry small{font-size:12.5px!important}
+}
+
+/* Ajuste 34: cartão de confirmação de e-mail e janela rápida de ordenar músicas no celular */
+.ux-verify-card{margin:12px 0 14px;padding:14px 15px;border-radius:15px;background:color-mix(in srgb,#f59e0b 13%,var(--card));border:1.5px solid color-mix(in srgb,#f59e0b 45%,var(--line));text-align:left}
+.ux-verify-card strong{display:block;font-size:15px;margin-bottom:4px;color:var(--ink)}
+.ux-verify-card>p{font-size:13px;line-height:1.5;color:var(--sub);margin:0 0 10px}
+.ux-verify-card #uxVerifyStatus:not(:empty){margin:10px 0 0;color:var(--ink);font-weight:600}
+.ux-rep-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.ux-rep-head .organized-repertoire-title{margin:0!important}
+html body #app .ux-order-btn{width:auto!important;min-height:38px!important;padding:0 13px!important;font-size:13px!important;border-radius:999px!important}
+.ux-order-list{display:grid;gap:8px;margin:6px 0 12px}
+.ux-order-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);transition:border-color .15s,background .15s}
+.ux-order-row.is-moved{border-color:var(--p);background:var(--ps)}
+.ux-order-num{flex:none;width:26px;height:26px;border-radius:8px;background:var(--ps);color:var(--p);display:grid;place-items:center;font-size:12px;font-weight:800}
+.ux-order-meta{flex:1;min-width:0}
+.ux-order-meta strong{display:block;font-size:14.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-order-meta small{display:block;font-size:12px;color:var(--sub);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-order-acts{display:flex;gap:5px;flex:none}
+.ux-order-acts button{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.ux-order-acts button:active{transform:scale(.94)}
+.ux-order-acts button:disabled{opacity:.3;cursor:default}
+.ux-order-acts button.is-remove{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 30%,var(--line))}
+.ux-order-undo{margin-bottom:12px}
+.ux-order-footer{display:grid;gap:8px;padding-top:4px}
+/* Ajuste 36: painel de cada ministério */
+.church-ministry.church-mpanel,.church-ministry.mp-pick{--mc:#2dd4bf}
+.mp-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.mp-member{padding:10px 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--p) 22%,transparent);display:grid;gap:6px;min-width:0}
+.mp-member-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mp-member small,.mp-sub{display:block;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+.mp-remove{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:var(--sub);display:grid;place-items:center;cursor:pointer}
+.mp-remove svg{width:20px;height:20px}
+.mp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mp-chip-check{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--p) 30%,transparent);font-size:14px;cursor:pointer}
+html body .mp-chip-check input[type=checkbox]{-webkit-appearance:checkbox!important;appearance:auto!important;width:18px!important;height:18px!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;accent-color:#6e57d0}
+.mp-add{margin-top:6px}
+.mp-add>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--p)}
+.mp-add fieldset{border:0;padding:0;margin:0 0 12px}
+.mp-roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.mp-role,.mp-person{display:inline-flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:999px;background:color-mix(in srgb,var(--p) 14%,transparent);font-size:14px;font-weight:600}
+.mp-role button,.mp-person button{width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:var(--sub);cursor:pointer}
+.mp-service{padding:12px 0;border-top:1px solid var(--line)}
+.mp-service:first-of-type{border-top:0}
+.mp-service h3{font-size:15px;margin:0 0 8px}
+.mp-service h3 small{font-weight:500;color:var(--sub);font-size:13px}
+.mp-slot{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;align-items:start;margin-bottom:8px}
+.mp-slot-role{font-size:13px;font-weight:700;color:var(--sub);padding-top:8px}
+.mp-slot-people{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.mp-slot-people select{min-height:40px;max-width:100%;padding:6px 10px;border-radius:12px}
+.mp-scale-view{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 8px}
+.mp-scale-view dt{font-size:13px;color:var(--sub);font-weight:700}
+.mp-scale-view dd{margin:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:380px){.mp-slot{grid-template-columns:1fr}.mp-slot-role{padding-top:0}}
+/* Ajuste 38: botão ✦ IA fixo no topo e respostas do assistente */
+.ai-top-btn{display:inline-flex;align-items:center;gap:4px;min-height:40px;min-width:44px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,#8b7cf6 55%,transparent);background:color-mix(in srgb,#8b7cf6 18%,transparent);color:inherit;font:inherit;font-size:14px;font-weight:800;cursor:pointer;flex:none}
+.ai-top-btn span{color:#a78bfa;font-size:16px}
+html:not([data-dark]) .ai-top-btn span{color:#6e57d0}
+.ai-top-btn:active{transform:scale(.96)}
+.ai-answer{padding:14px 16px!important;line-height:1.55;font-size:15px;margin:10px 0}
+.ai-privacy{margin-top:12px;font-size:12px}
+
+.church-ministry[hidden]{display:none!important}
+
+/* Ministry launch tiles use the same two-column layout on phones and larger screens. */
+.church-portal #pg-inicio .church-ministries{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;
+ max-width:720px;margin-inline:auto;width:100%
+}
+.church-portal #pg-inicio .church-ministries>.church-ministry{
+ display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ aspect-ratio:1;min-width:0;min-height:0!important;width:100%;height:auto;
+ padding:16px!important;gap:12px!important;text-align:left;box-sizing:border-box
+}
+.church-portal #pg-inicio .church-ministries>.church-ministry[hidden]{display:none!important}
+.church-portal #pg-inicio .church-ministry>span:nth-child(2){min-width:0;width:100%}
+.church-portal #pg-inicio .church-ministry>span:last-child[aria-hidden]{display:none}
+.church-portal #pg-inicio .church-ministry strong{font-size:16px;line-height:1.25;overflow-wrap:anywhere}
+.church-portal #pg-inicio .church-ministry small{display:block;margin-top:6px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.church-portal #pg-inicio .church-ministry .ux-my-badge{display:none}
+@media(max-width:380px){
+ .church-portal #pg-inicio .church-ministries>.church-ministry{padding:12px!important;gap:8px!important}
+ .church-portal #pg-inicio .church-ministry .church-ministry-icon{width:36px;height:36px;flex:0 0 36px}
+ .church-portal #pg-inicio .church-ministry strong{font-size:14px}
+ .church-portal #pg-inicio .church-ministry small{font-size:11px}
+}
+
+@media(min-width:768px){
+ .church-portal #pg-inicio .church-ministries{max-width:440px;gap:12px!important}
+ .church-portal #pg-inicio .church-ministries>.church-ministry{padding:14px!important;gap:10px!important}
+ .church-portal #pg-inicio .church-ministry strong{font-size:15px}
+ .church-portal #pg-inicio .church-ministry small{font-size:12px}
+ .church-portal #pg-inicio .church-ministry .church-ministry-icon{width:38px;height:38px;flex:0 0 38px}
+}
+
+#pg-service .song-item{flex-wrap:wrap}#pg-service .service-remove-song{display:block!important;position:static!important;flex:0 0 100%;width:100%;min-height:40px;margin-top:6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--danger,#a23448);font:inherit;font-size:13px;cursor:pointer}
+
+.communication-change-notice{border:2px solid #ba7a20;background:var(--card);margin-bottom:16px}.communication-change-notice h2{font-size:18px}.communication-change-notice .btn{white-space:normal;text-align:left;margin-top:8px;min-height:44px}.church-service{scroll-margin-top:85px}
+
+/* All application content stays inside the system safe area. */
+:root{--iebi-safe-top:env(safe-area-inset-top,0px);--iebi-safe-left:env(safe-area-inset-left,0px);--iebi-safe-right:env(safe-area-inset-right,0px)}
+@media(display-mode:standalone),(display-mode:fullscreen){
+ :root{--iebi-safe-top:max(env(safe-area-inset-top,0px),28px)}
+}
+html body #app,html body #perf,html body #apres,html body #loading,html body #ministryGate{
+ padding-top:var(--iebi-safe-top)!important;
+ padding-left:var(--iebi-safe-left)!important;
+ padding-right:var(--iebi-safe-right)!important;
+ box-sizing:border-box;
+}
+/* These headers are already inside the protected application/stage roots. */
+html body .topbar,html body .perf-top,html body .apres-top{padding-top:12px!important}
+html body #apres .apres-top{top:var(--iebi-safe-top);left:var(--iebi-safe-left);right:var(--iebi-safe-right)}
+html body #apres .apres-scroll{top:var(--iebi-safe-top);left:var(--iebi-safe-left);right:var(--iebi-safe-right)}
+html body .perf.controls-hidden .perf-body,html body .apres.controls-hidden .apres-scroll{padding-top:12px!important}
+html body .overlay{padding-top:calc(12px + var(--iebi-safe-top));padding-left:var(--iebi-safe-left);padding-right:var(--iebi-safe-right)}
+html body .sheet{max-height:100%;max-height:calc(100dvh - 12px - var(--iebi-safe-top))}
+html body #offlineBadge{top:calc(8px + var(--iebi-safe-top));max-width:calc(100% - 24px);text-align:center}
+html body .toast-stack{top:calc(78px + var(--iebi-safe-top))}
+.radio-card{padding:18px;margin:14px 0;display:grid;gap:12px}.radio-card h2{font-size:20px}.radio-card label{font-weight:650}.radio-rights{display:flex;gap:12px;align-items:center;font-size:14px}.radio-rights input{width:24px!important;min-height:24px!important;flex-shrink:0}.radio-library,.radio-program{list-style:none;padding:0}.radio-library li{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.radio-library span{font-size:13px;color:var(--sub)}.radio-program li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.radio-program span{flex:1;min-width:100px}.radio-program time{font-variant-numeric:tabular-nums;font-size:13px}.radio-status{white-space:pre-line;color:var(--ink);padding:10px;font-weight:650}#radioPlayer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);z-index:45}#radioPlayer>div{display:flex;align-items:center;gap:10px;max-width:700px;margin:auto}#radioNow{flex:1;overflow:hidden;text-overflow:ellipsis;font-size:13px}#radioAudio{display:block;width:100%;max-width:700px;height:44px;margin:5px auto 0}.radio-listening .page{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}.radio-listening #bnav{bottom:110px}.radio-listening #experienceStageDock{bottom:110px}.radio-listening .fab{bottom:210px}
+
+html body .church-ministries [data-radio]{grid-column:1 / -1!important;aspect-ratio:auto!important;min-height:74px!important;height:auto!important;max-width:none!important;display:flex!important;align-items:center!important;padding:16px 20px!important;background:var(--p)!important;color:white!important;border:0!important}html body .church-ministries [data-radio] strong{font-size:22px!important;color:white!important}html body .church-ministries [data-radio] small{color:white!important;opacity:.85}html body .church-ministries [data-radio] .church-ministry-icon{background:#ffffff22!important;color:white!important}
+
+html body #app #pg-inicio .church-ministries button[data-radio]{grid-column:1 / -1!important;height:80px!important;min-height:80px!important;max-height:80px!important;aspect-ratio:auto!important;display:flex!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;padding:12px 16px!important;gap:14px!important;text-align:left!important;background:var(--p)!important;color:#fff!important}html body #app #pg-inicio .church-ministries button[data-radio]>span{margin:0!important}html body #app #pg-inicio .church-ministries button[data-radio]>span:nth-child(2){flex:1!important}html body #app #pg-inicio .church-ministries button[data-radio] strong{font-size:22px!important;color:#fff!important}html body #app #pg-inicio .church-ministries button[data-radio] small{color:#fff!important;font-size:12px!important;margin-top:4px!important}
+/* Rádio 70x7: compact studio console, touch-first controls. */
+#app #pg-inicio.radio-studio{max-width:1080px;margin:0 auto;padding-bottom:140px}
+.radio-studio .church-heading{padding:22px 4px 12px!important}.radio-studio .church-heading h1{font-size:64px!important;line-height:1!important;letter-spacing:-4px;margin:8px 0!important;font-weight:900}.radio-studio .church-heading h1 span{color:var(--p);padding:0 6px}.radio-studio .church-heading>p:first-child{font-size:10px;letter-spacing:2px;font-weight:750}
+.radio-studio .radio-console{background:#171a2b!important;color:#fafaff!important;border:1px solid #30364d!important;border-radius:20px!important;padding:20px!important;gap:14px}.radio-studio .radio-console p{color:#d4d7e5!important}.radio-studio .radio-console h2{font-size:15px!important;color:#d4d7e5!important}.radio-studio .radio-console>.btn{min-height:54px;font-size:17px}.radio-console-label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:1px}.radio-console-label small{margin-left:auto;font-size:9px;letter-spacing:1px;color:#adb4cd}.radio-signal-dot{width:9px;height:9px;border-radius:50%;background:#68d8b0;display:inline-block;box-shadow:0 0 0 5px #68d8b015}
+.radio-studio-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:12px 0 20px}.radio-studio-nav button{appearance:none;border:0;border-radius:10px;min-height:48px;background:transparent;color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:8px 3px;cursor:pointer}.radio-studio-nav button[aria-pressed=true]{background:var(--p);color:white}.radio-studio [data-studio-panel][hidden]{display:none!important}.radio-studio .radio-card{border-radius:16px;padding:18px!important;margin:12px 0}.radio-studio .radio-card h2{font-size:19px!important}.radio-studio .radio-program{counter-reset:radio-queue}.radio-studio .radio-program li{position:relative;padding:14px 10px 14px 40px;background:var(--card);border:1px solid var(--line);border-radius:10px;margin:7px 0;min-height:58px}.radio-studio .radio-program li::before{counter-increment:radio-queue;content:counter(radio-queue,decimal-leading-zero);position:absolute;left:10px;top:18px;font-size:12px;color:var(--p);font-weight:800}.radio-studio .radio-program time{font-weight:700}.radio-studio #radioStatus:empty{display:none}.radio-studio .radio-library li{padding:16px 0}.radio-studio #radioRecorder audio{width:100%}.radio-studio #radioRecordStatus{padding:12px;border-radius:10px;background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums}
+@media(min-width:800px){.radio-studio [data-studio-panel=program]{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.radio-studio [data-studio-panel=program]>.radio-card{margin:0}.radio-studio .radio-console{max-width:none}.radio-studio .radio-studio-nav{max-width:540px}}
+
+/* Radio consent controls must retain a visible native checked state. */
+html body #app #pg-inicio .radio-rights{min-height:48px!important;cursor:pointer;align-items:center;padding:10px 8px;border-radius:10px;touch-action:manipulation}
+html body #app #pg-inicio .radio-rights input[type=checkbox]{appearance:auto!important;-webkit-appearance:checkbox!important;accent-color:#218162!important;width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-height:26px!important;padding:0!important;margin:0!important;border:0!important;border-radius:3px!important;background:none!important;flex:0 0 26px!important;cursor:pointer;box-shadow:none!important}
+html body #app #pg-inicio .radio-rights:has(input:checked){background:#21816218;outline:1px solid #21816280}
+html body #app #pg-inicio .radio-rights input[type=checkbox]:focus-visible{outline:3px solid var(--p)!important;outline-offset:4px}
+html body #app .radio-grid-editor{grid-column:1/-1}.radio-grid-block{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;border:1px solid var(--line);border-left:4px solid var(--p);border-radius:12px;margin:12px 0;padding:14px 12px;background:var(--card)}.radio-grid-time{font-weight:800;font-size:14px;color:var(--p);font-variant-numeric:tabular-nums}.radio-grid-time small{display:block;font-weight:500;font-size:11px;color:var(--sub);margin-top:6px}.radio-grid-info h3{font-size:17px;margin:0 0 6px}.radio-grid-info p{font-size:12px;color:var(--sub)}.radio-grid-info small{display:block;padding:4px 0}.radio-grid-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.radio-grid-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.radio-grid-fields>div{min-width:0}.radio-grid-form{border:1px solid var(--line);border-radius:12px;padding:14px}.radio-grid-form summary{font-weight:750;cursor:pointer;min-height:36px}.radio-grid-form #radioBlockForm{display:grid;gap:12px}.radio-grid-form h3{font-size:18px;margin-top:10px}.radio-grid-copy{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}html body .radio-grid-editor input,html body .radio-grid-editor select{min-width:0;max-width:100%}
+
+.radio-grid-info{min-width:0;overflow-wrap:anywhere}.radio-grid-actions .btn{max-width:100%;white-space:normal!important;overflow-wrap:anywhere;min-width:0;line-height:1.35}.radio-grid-fields input{box-sizing:border-box}@media(max-width:480px){.radio-grid-block{grid-template-columns:76px minmax(0,1fr);gap:8px}.radio-grid-actions{display:grid;grid-template-columns:1fr}.radio-grid-actions .btn{width:100%;font-size:12px;padding:10px 6px}}
+/* Radio daily calendar */
+.radio-timeline-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.radio-timeline-toolbar>div{flex:1;min-width:160px}.radio-timeline-toolbar small{display:block;color:var(--sub);font-size:12px;line-height:1.5;margin-top:4px}.radio-timeline-toolbar label{font-size:11px;margin:0;display:grid;gap:3px}.radio-timeline-toolbar select{width:125px;padding:8px;font-size:12px;min-height:38px}.radio-timeline-scroll{height:540px;max-height:65dvh;min-height:340px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain;scrollbar-gutter:stable;background:var(--bg);position:relative;padding-top:14px;padding-bottom:16px;touch-action:pan-y}.radio-timeline{position:relative;margin-right:8px}.radio-timeline-hours{position:absolute;top:0;bottom:0;left:0;width:55px}.radio-timeline-hours>span{position:absolute;left:6px;transform:translateY(-50%);font-size:11px;font-variant-numeric:tabular-nums;color:var(--sub);line-height:16px}.radio-timeline-lane{position:absolute;top:0;bottom:0;left:59px;right:0;background:repeating-linear-gradient(to bottom,var(--line) 0,var(--line) 1px,transparent 1px,transparent var(--radio-hour))}
+html body #app #pg-inicio button.radio-timeline-slot{position:absolute;left:0;width:100%;min-height:0!important;max-height:none!important;border:0!important;border-radius:0!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;cursor:crosshair;touch-action:pan-y}html body #app #pg-inicio button.radio-timeline-slot:hover{background:#7863d515!important}html body #app #pg-inicio button.radio-timeline-slot:focus-visible{outline:2px solid var(--p);outline-offset:-2px;background:#7863d520!important}
+.radio-timeline-block{position:absolute;left:3px;right:3px;border-radius:8px;background:#ded8ff;color:#292342;border:1px solid #9b8ee4;box-sizing:border-box;z-index:2;display:grid;grid-template-columns:28px minmax(0,1fr);min-width:0;box-shadow:0 1px 3px #0001;overflow:hidden}.radio-timeline-block:focus-within{z-index:5;outline:2px solid var(--p);outline-offset:1px}.radio-timeline-block.is-dragging{z-index:8;box-shadow:0 5px 20px #0004;opacity:.92}.radio-timeline-block.is-invalid{background:#fcd5d5;border-color:#c83b3b;color:#711b1b}
+html body #app #pg-inicio .radio-timeline-block button{appearance:none;box-sizing:border-box;min-width:0!important;min-height:0!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;color:inherit!important;font:inherit!important;padding:0!important}
+html body #app #pg-inicio .radio-timeline-block .radio-timeline-move{grid-column:1;grid-row:1/3;width:28px!important;align-self:stretch;cursor:grab;touch-action:none!important;font-size:19px!important;border-right:1px solid #9183d64a!important}
+html body #app #pg-inicio .radio-timeline-block .radio-timeline-open{grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;width:100%;padding:7px 8px 13px!important;min-width:0;overflow:hidden;cursor:pointer;touch-action:pan-y}
+.radio-timeline-open strong{font-size:13px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;flex-shrink:0}.radio-timeline-preview{font-size:11px;line-height:15px;font-variant-numeric:tabular-nums;flex-shrink:0}.radio-timeline-detail{font-size:10px;line-height:14px;flex-shrink:0}.radio-timeline-fill{display:block;height:4px;background:#7863d526;width:100%;max-width:160px;border-radius:9px;overflow:hidden;margin-top:4px;flex-shrink:0}.radio-timeline-fill i{display:block;height:100%;background:#6951bb}
+html body #app #pg-inicio .radio-timeline-block .radio-timeline-resize{position:absolute;bottom:0;left:28px;right:0;width:calc(100% - 28px);height:14px!important;line-height:10px!important;font-size:13px!important;cursor:ns-resize;touch-action:none!important;background:#7863d519!important}
+html body #app #pg-inicio .radio-timeline-block.is-short .radio-timeline-open{padding:2px 5px!important;display:block;white-space:nowrap}.radio-timeline-block.is-short .radio-timeline-open strong{font-size:11px;line-height:15px}.radio-timeline-block.is-short .radio-timeline-preview{margin-left:6px;font-size:9px}.radio-timeline-block.is-short .radio-timeline-detail,.radio-timeline-block.is-short .radio-timeline-fill{display:none}.radio-timeline-block.is-short .radio-timeline-resize{opacity:.65}
+.radio-timeline-now{position:absolute;left:0;right:0;height:2px;background:#e4525c;pointer-events:none;z-index:6}.radio-timeline-now::before{content:'';position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:100%;background:#e4525c}.radio-timeline-now span{position:absolute;right:3px;top:-17px;background:#e4525c;color:white;border-radius:4px;padding:1px 4px;font-size:9px;line-height:14px}.radio-grid-summary{display:flex;justify-content:space-between;gap:10px;margin:12px 0;font-size:12px;color:var(--sub)}.radio-grid-accessible{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}.radio-grid-accessible summary{font-weight:650;cursor:pointer;min-height:30px}.radio-grid-list-row{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}.radio-grid-list-row>span{flex:1;min-width:140px}.radio-grid-list-row small{display:block;font-size:11px;color:var(--sub);margin-top:5px}
+@media(prefers-color-scheme:dark){.radio-timeline-block{background:#40375c;color:#f0ebff;border-color:#746390}.radio-timeline-fill{background:#fff2}.radio-timeline-fill i{background:#b3a0f1}}
+@media(max-width:480px){.radio-timeline-toolbar{gap:8px}.radio-timeline-toolbar>div{min-width:100%;}.radio-timeline-scroll{height:510px}.radio-timeline-hours{width:43px}.radio-timeline-hours>span{left:3px;font-size:10px}.radio-timeline-lane{left:46px}.radio-timeline{margin-right:3px}}
+
+html body #app #pg-inicio .radio-timeline-block.is-short .radio-timeline-resize{left:auto;right:0;bottom:0;width:32px!important;height:14px!important;border-radius:5px 0 0 0!important}.radio-timeline-block.is-short .radio-timeline-open{margin-right:34px!important}.radio-timeline-block.is-short .radio-timeline-open strong{max-width:calc(100% - 34px)}
+/* Clear radio workspace */
+.radio-simple-nav{display:flex;align-items:center;gap:10px;margin:4px 0 18px;position:relative;z-index:8}.radio-main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:var(--card);border:1px solid var(--line);border-radius:14px;flex:1}.radio-main-tabs button{border:0;border-radius:10px;min-height:46px;background:transparent;color:var(--sub);font:inherit;font-size:14px;font-weight:750}.radio-main-tabs button[aria-pressed=true]{background:var(--p);color:#fff}#radioStudioTools{position:relative}#radioStudioTools summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);padding:16px 12px;border-radius:12px;font-size:13px;font-weight:700;white-space:nowrap}#radioStudioTools[open]{z-index:15}#radioStudioTools button{display:block;padding:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;width:210px;min-height:48px;text-align:left}#radioStudioTools[open]>button{position:absolute;right:0;top:55px;border-radius:10px 10px 0 0}#radioStudioTools[open]>button+button{top:103px;border-radius:0 0 10px 10px}
+html body #app #pg-inicio.radio-studio>.church-heading{padding:12px 4px 6px!important}.radio-studio>.church-heading h1{font-size:44px!important;letter-spacing:-2px!important;margin:5px 0 12px!important}.radio-studio>[data-studio-panel=program]{display:block!important}.radio-studio>[data-studio-panel=program][hidden]{display:none!important}.radio-studio [data-studio-panel=program]>.radio-grid-editor{padding:0!important;border:0!important;background:none!important;margin:0!important;box-shadow:none!important}.radio-day-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px}.radio-day-heading h2{margin:0!important}.radio-day-heading p{font-size:12px;color:var(--sub);margin-top:7px}.radio-day-heading label{font-size:10px;min-width:130px;margin:0}.radio-day-heading input{font-size:13px;width:145px;padding:9px;min-height:42px}.radio-category-key{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.radio-category-key span{font-size:11px;font-weight:700;border-radius:20px;padding:6px 9px;border:1px solid var(--cat-border);background:var(--cat-bg);color:var(--cat-ink)}
+.cat-music{--cat-bg:#e6d9ff;--cat-ink:#432676;--cat-border:#a77bdf;--cat-fill:#9b59d0}.cat-devotional{--cat-bg:#ffe2bb;--cat-ink:#713b08;--cat-border:#e79b42;--cat-fill:#e59837}.cat-message{--cat-bg:#cce6ff;--cat-ink:#154b76;--cat-border:#65a6dd;--cat-fill:#408dcc}.cat-notice{--cat-bg:#c7efdb;--cat-ink:#175a3d;--cat-border:#60b78a;--cat-fill:#329865}
+html body #app #pg-inicio .radio-timeline-block{background:var(--cat-bg,#e6d9ff)!important;color:var(--cat-ink,#432676)!important;border-color:var(--cat-border,#a77bdf)!important;border-left-width:4px}.radio-timeline-block .radio-timeline-fill i{background:var(--cat-fill)!important}.radio-timeline-block.is-invalid{--cat-bg:#ffd1d1;--cat-ink:#7a1616;--cat-border:#d64343}.radio-timeline-block.is-on-air{outline:3px solid #ea5363;outline-offset:2px}.radio-timeline-scroll{height:590px;max-height:65dvh;min-height:320px;background:var(--card);border-color:var(--line)}.radio-timeline-toolbar>div{min-width:80px}.radio-timeline-toolbar{gap:8px;margin:6px 0 10px}.radio-timeline-toolbar strong{font-size:12px}.radio-agenda-adjust{position:relative}.radio-agenda-adjust summary{cursor:pointer;font-size:12px;font-weight:650;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card)}.radio-agenda-adjust[open] label{position:absolute;right:0;top:40px;background:var(--card);padding:10px;border:1px solid var(--line);border-radius:10px;z-index:20;width:150px}.radio-grid-summary{font-size:11px}.radio-grid-accessible{font-size:12px;background:var(--card)}.radio-advanced{margin:15px 0;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}.radio-advanced>summary{cursor:pointer;min-height:28px;font-size:13px;font-weight:650}.radio-advanced .radio-card{margin:14px 0 0!important;font-size:13px}.radio-publish-bar{position:fixed;bottom:0;left:0;right:0;z-index:44;background:var(--card);border-top:1px solid var(--line);padding:10px max(14px,calc((100vw - 1040px)/2)) calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -4px 20px #0001}.radio-publish-bar>span{font-size:11px;color:var(--sub);flex:1}.radio-publish-bar>.btn{font-size:14px;min-height:46px;padding:10px 16px}.radio-listening .radio-publish-bar{bottom:110px}.radio-studio[data-radio-view=program]{padding-bottom:190px!important}
+.radio-block-dialog{border:1px solid var(--line);padding:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px - env(safe-area-inset-top,0px));margin:auto;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #0005}.radio-block-dialog::backdrop{background:#111528a6;backdrop-filter:blur(3px)}.radio-editor-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}.radio-editor-top>span{font-size:12px;color:var(--sub);font-weight:650}.radio-editor-top button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:24px}.radio-block-dialog #radioBlockForm{display:grid;gap:12px;padding:18px}.radio-block-dialog h3{font-size:21px;margin-bottom:0}.radio-block-dialog label{margin-bottom:0}.radio-block-dialog input,.radio-block-dialog select{box-sizing:border-box;max-width:100%;min-width:0}.radio-block-dialog .radio-program li{padding-left:10px}.radio-block-dialog .radio-program li::before{display:none}.radio-block-dialog .hint{font-size:12px;line-height:1.55}.radio-block-dialog #radioBlockCategory{font-weight:700;border-left:5px solid var(--p)}.radio-block-dialog #radioBlockCategory:has(option[value=devotional]:checked){border-color:#e59837}.radio-block-dialog #radioBlockCategory:has(option[value=message]:checked){border-color:#408dcc}.radio-block-dialog #radioBlockCategory:has(option[value=notice]:checked){border-color:#329865}
+@media(max-width:480px){.radio-day-heading{align-items:flex-start}.radio-day-heading input{width:132px}.radio-day-heading label{min-width:132px}.radio-day-heading h2{font-size:18px!important}.radio-day-heading p{max-width:145px}.radio-timeline-toolbar>div{min-width:80px!important}.radio-block-dialog{border-radius:20px 20px 0 0;width:100%;max-width:none;margin:auto 0 0;max-height:calc(100dvh - 16px - env(safe-area-inset-top,0px))}.radio-publish-bar>.btn{font-size:13px;padding:10px 12px}}
+/* 70x7 station identity */
+html body #app #pg-inicio .church-ministries button[data-radio]{background:linear-gradient(110deg,#572cbe 0%,#8539c8 52%,#c13c91 100%)!important;border:1px solid #ba7af0!important;box-shadow:0 7px 20px #6f36be24!important;overflow:hidden;position:relative;height:94px!important;min-height:94px!important;max-height:94px!important;padding:10px 16px!important;gap:12px!important}
+html body #app #pg-inicio .church-ministries button[data-radio]::before{content:'';position:absolute;width:150px;height:150px;border:1px solid #ffffff20;border-radius:50%;right:28px;top:-90px;box-shadow:0 0 0 20px #ffffff0a,0 0 0 40px #ffffff08;pointer-events:none}
+html body #app #pg-inicio .church-ministries button[data-radio] strong{font-size:33px!important;line-height:30px!important;letter-spacing:-1px;font-weight:900;display:flex;align-items:center;gap:2px!important;color:#fff!important}html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-label{display:inline-block!important;font-size:9px!important;line-height:12px!important;letter-spacing:1px;color:#ffe7bc!important;margin:0 7px 0 0!important;max-width:30px;white-space:normal!important}html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-x{color:#ffd082!important;font-size:28px!important}html body #app #pg-inicio .church-ministries button[data-radio]>span:nth-child(2)>small{font-size:11px!important;margin-top:5px!important;opacity:.95}.radio-home-art{display:flex;align-items:center;gap:3px;width:42px;flex:none;height:46px;transform:rotate(-8deg)}.radio-home-art i{width:5px;border-radius:5px;background:#ffcb75;height:18px}.radio-home-art i:nth-child(2){height:30px;background:#9ee4c7}.radio-home-art i:nth-child(3){height:42px;background:#f8e3ff}.radio-home-art i:nth-child(4){height:28px;background:#ffb3d3}.radio-home-art i:nth-child(5){height:15px;background:#ffcb75}.radio-home-play{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;background:#ffda90;color:#4b278b;font-size:17px;box-shadow:0 0 0 5px #ffffff12;flex:none;position:relative}
+html body #app #pg-inicio.radio-studio>.church-heading{position:relative;overflow:hidden;border-radius:22px;background:#f0d9ff;color:#43247b!important;padding:18px 20px 16px!important;margin:3px 0 16px!important;border:1px solid #e5b7f7}.radio-studio>.church-heading>p{color:#7a458b!important;font-size:9px!important;letter-spacing:1.6px!important;max-width:80%}.radio-studio>.church-heading h1{font-size:58px!important;line-height:1!important;letter-spacing:-3px!important;font-weight:950!important;margin:8px 0!important;color:#482577!important;position:relative;z-index:1}.radio-studio>.church-heading h1>span{color:#ba3f84!important}.radio-studio>.church-heading h1>.radio-brand-dot{font-size:16px!important;color:#d77b19!important;margin-left:6px}.radio-studio>.church-heading>small{font-size:12px;font-weight:600;color:#6c3c7c;position:relative;z-index:1}.radio-brand-art{position:absolute;right:18px;bottom:24px;display:flex;align-items:center;gap:5px;transform:rotate(9deg)}.radio-brand-art i{display:block;background:#b15bc7;width:9px;height:28px;border-radius:9px}.radio-brand-art i:nth-of-type(2){height:49px;background:#ef9a38}.radio-brand-art i:nth-of-type(3){height:75px;background:#d3488f}.radio-brand-art i:nth-of-type(4){height:53px;background:#70b8a0}.radio-brand-art i:nth-of-type(5){height:32px;background:#b15bc7}.radio-brand-art>span{position:absolute;font-size:38px;color:#bf5c98;right:3px;top:-35px}
+html body #app #pg-inicio .radio-console{background:linear-gradient(140deg,#402371,#6a3493)!important;border:1px solid #aa79c7!important;border-radius:23px!important;color:white!important;position:relative;overflow:hidden;padding:22px!important;box-shadow:0 8px 24px #5e278e25}.radio-console::after{content:'';position:absolute;width:180px;height:180px;border:1px solid #ffffff12;border-radius:100%;right:-70px;top:40px;box-shadow:0 0 0 20px #ffffff07,0 0 0 40px #ffffff05;pointer-events:none}.radio-console .radio-console-label{font-size:10px!important;letter-spacing:1.5px;color:#ffe0a8;z-index:1}.radio-console .radio-console-label>span:last-child{margin-left:auto;color:#ffc877;font-size:23px}.radio-console .radio-signal-dot{background:#ffcd80;box-shadow:none}.radio-console h2{font-size:25px!important;color:#fff!important;line-height:1.25;margin:4px 0!important}.radio-console>p{font-size:13px;line-height:1.6}.radio-console>p:first-of-type{display:none}.radio-console>.btn{background:#ffd084!important;color:#43246f!important;border:0!important;border-radius:15px!important;min-height:58px!important;font-weight:850!important;font-size:17px!important;position:relative;z-index:1;box-shadow:0 4px 0 #b87a32!important}.radio-console .hint{color:#eee0ff!important;font-size:11px!important}
+.radio-main-tabs button[aria-pressed=true]{background:#6f3caf;box-shadow:0 3px 10px #6f3caf22}.radio-publish-bar .btn.p{background:#703db0!important}.radio-publish-bar{border-top-color:#bba3d4}.radio-timeline-now{background:#dc477b}.radio-timeline-now::before,.radio-timeline-now span{background:#dc477b}
+@media(max-width:480px){.radio-brand-art{right:17px;bottom:24px;gap:4px}.radio-brand-art i{width:7px}.radio-brand-art i:nth-of-type(3){height:58px}.radio-brand-art i:nth-of-type(2),.radio-brand-art i:nth-of-type(4){height:40px}.radio-studio>.church-heading h1{font-size:52px!important}.radio-studio>.church-heading>small{font-size:11px}.radio-main-tabs button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.radio-home-art,.radio-brand-art{animation:none!important}}
+
+html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-play{display:grid!important;width:42px!important;min-width:42px!important;height:42px!important;flex:0 0 42px!important;color:#4b278b!important;background:#ffda90!important;font-size:16px!important}html body #app #pg-inicio .church-ministries button[data-radio] strong{display:block!important;position:relative!important;padding-top:13px!important;font-size:31px!important;line-height:29px!important;white-space:nowrap!important}html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-label{position:absolute!important;top:0;left:0;max-width:none!important;width:auto!important;display:block!important;white-space:nowrap!important;line-height:10px!important;font-size:8px!important;letter-spacing:1.5px!important}html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-art{width:36px!important;min-width:36px!important;flex:0 0 36px!important;gap:2px!important}html body #app #pg-inicio .church-ministries button[data-radio]>span:nth-child(2){min-width:0!important;flex:1!important}html body #app #pg-inicio .church-ministries button[data-radio]>span:nth-child(2)>small{font-size:9px!important;white-space:nowrap!important;letter-spacing:0!important}.radio-publish-bar button:disabled{opacity:.55;cursor:default}
+
+.radio-compress-status{font-size:13px;font-weight:700;color:var(--p);line-height:1.5;overflow-wrap:anywhere}.radio-compress-status:empty{display:none}.radio-card #radioUploadCancel{min-height:44px}

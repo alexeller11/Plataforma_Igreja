@@ -1,0 +1,32 @@
+const CACHE='louvor-v397';
+const CORE=['/','/index.html','/manifest.json','/manifest-v397.json','/iebi-symbol-192-v397.png','/iebi-symbol-512-v397.png','/icon-louvor-192-v293-1.png','/icon-louvor-512-v293-1.png','/icon-louvor-180-v293-1.png','/icon-192.png','/icon-512.png','/icon-louvor-192-v285.png','/icon-louvor-512-v285.png','/icon-louvor-180-v285.png','/favicon-v285.png','/mobile.js','/data-client.js','/mobile.css','/ministry.js','/schedule-2026.js','/team-flow.js','/cifra-import.js','/review.js','/assistant.js','/wardrobe.js','/organization.js','/manager.js','/wednesdays.js','/push.js','/ebd.js','/ebd-mapa-damasco-jerusalem.png','/vendor/lame.min.js','/radio.js','/radio-compressor.js','/radio-compress-worker.js','/offline.js','/connection-check.js','/experience.js','/experience.css','/ieb-interlagos.png'];
+// Cloudflare redirects /index.html to /. Rebuild same-origin responses before
+// caching/serving them: navigation rejects redirected cached Responses.
+function cleanResponse(response){return new Response(response.body,{status:response.status,statusText:response.statusText,headers:response.headers});}
+const SDK=['firebase-app-compat','firebase-auth-compat'].map(name=>`/vendor/${name}.js`);
+CORE.push(...SDK);
+self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(CORE.map(async url=>{const response=await fetch(url+(url.includes('?')?'&':'?')+'build=397',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status+' '+url);if(url==='/ministry.js'&&!(await response.clone().text()).includes("const MINISTRY_VERSION='3.97'"))throw Error('Pacote de atualização inconsistente');await cache.put(url,cleanResponse(response));}));await self.skipWaiting();})());});
+self.addEventListener('activate',event=>{event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('louvor-')&&key!==CACHE)await caches.delete(key);await self.clients.claim();})());});
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();if(event.data?.type==='GET_VERSION')event.ports?.[0]?.postMessage({version:'3.97'});});
+self.addEventListener('fetch',event=>{
+  const request=event.request,url=new URL(request.url);
+  if(request.method!=='GET'||url.pathname.startsWith('/api/')||url.pathname.startsWith('/migration'))return;
+  if(url.origin!==self.location.origin)return;
+  const vendor=url.pathname.startsWith('/vendor/');
+  if(!vendor&&!CORE.includes(url.pathname)&&request.mode!=='navigate')return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE),key=request.mode==='navigate'?'/index.html':url.pathname;
+    const prepared=await cache.match(key);if(prepared)return cleanResponse(prepared);
+    try{const response=await fetch(request);if(!response.ok)throw Error('HTTP '+response.status);const clean=cleanResponse(response);await cache.put(key,clean.clone());return clean;}
+    catch{const cached=await cache.match(key);return cached?cleanResponse(cached):new Response('Sem conexão. Abra o aplicativo com internet para preparar este aparelho.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});}
+  })());
+});
+
+
+
+
+
+
+async function pushDiagnosticSave(status,error=''){try{const cache=await caches.open('ieb-push-diagnostic-v1');await cache.put('/__push_diagnostic',new Response(JSON.stringify({at:Date.now(),status,error})));}catch{}}
+self.addEventListener('push',event=>{event.waitUntil((async()=>{await pushDiagnosticSave('received');let data;try{data=event.data.json();}catch{await pushDiagnosticSave('invalid-payload');return;}if(!data||typeof data.title!=='string'){await pushDiagnosticSave('invalid-payload');return;}let url='/';try{const target=new URL(data.url,self.location.origin);if(target.origin===self.location.origin&&target.pathname==='/')url=target.pathname+target.search;}catch{}try{await self.registration.showNotification(data.title.slice(0,100),{body:String(data.body||'').slice(0,250),tag:String(data.tag||'louvor').slice(0,200),icon:'/icon-louvor-192-v285.png',badge:'/favicon-v285.png',data:{url}});await pushDiagnosticSave('shown');}catch(error){await pushDiagnosticSave('display-error',String(error?.name||'Error'));return;}if(data.tag==='louvor-test')for(const client of await clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'louvor-push-test-received'});})());});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const url=new URL(event.notification.data?.url||'/',self.location.origin);if(url.origin!==self.location.origin)return;const windows=await clients.matchAll({type:'window',includeUncontrolled:true});for(const window of windows)if(new URL(window.url).origin===url.origin){await window.navigate(url.href);return window.focus();}return clients.openWindow(url.href);})());});

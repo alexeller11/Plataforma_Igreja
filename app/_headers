@@ -1,0 +1,50 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+/index.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-store
+/version.json
+  Cache-Control: no-store
+/manifest.json
+  Cache-Control: no-cache
+/manifest-v293-1.json
+  Cache-Control: no-cache
+/data-client.js
+  Cache-Control: no-cache
+/mobile.js
+  Cache-Control: no-cache
+/mobile.css
+  Cache-Control: no-cache
+/ministry.js
+  Cache-Control: no-cache
+/schedule-2026.js
+  Cache-Control: no-cache
+/team-flow.js
+  Cache-Control: no-cache
+/cifra-import.js
+  Cache-Control: no-cache
+/review.js
+  Cache-Control: no-cache
+/assistant.js
+  Cache-Control: no-cache
+/wardrobe.js
+  Cache-Control: no-cache
+/organization.js
+  Cache-Control: no-cache
+/manager.js
+  Cache-Control: no-cache
+/wednesdays.js
+  Cache-Control: no-cache
+/push.js
+  Cache-Control: no-cache
+/ebd.js
+  Cache-Control: no-cache
+/experience.js
+  Cache-Control: no-cache
+/experience.css
+  Cache-Control: no-cache
