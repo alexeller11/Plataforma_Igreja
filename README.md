@@ -21,6 +21,8 @@ Este repositório não altera a produção e não ativa publicação automática
 
 ## Publicação automática
 
-O workflow `.github/workflows/deploy.yml` publica alterações da main no projeto existente ministeriolouvor. DEPLOY_ENABLED começa desativado; só ativar após verificar gastos zero e cadastrar os segredos.
+O workflow `.github/workflows/deploy.yml` publica alterações da main no projeto existente ministeriolouvor. DEPLOY_ENABLED está ativo. O orçamento do GitHub Actions foi conferido em US$ 0, com excedentes bloqueados.
 
 GitHub Actions Secrets: CLOUDFLARE_API_TOKEN (Pages:Edit na conta) e IEBI_BUILD_CONFIG (configurações, sem banco ou cadastros). Variable: CLOUDFLARE_ACCOUNT_ID. Segredos do Worker continuam na Cloudflare. Não são exportados bancos ou artefatos de build. Runner Linux padrão, tempo máximo de 10 minutos. Cada commit renova a chave do cache do service worker.
+
+A credencial Pages de deploy vence em 26/11/2027 e precisa ser renovada no cofre antes dessa data. Commits em main com mudanças em app/, scripts/ ou no workflow publicam automaticamente. Alterações apenas na documentação não disparam deploy.
