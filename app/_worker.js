@@ -835,7 +835,7 @@ async function verifiedUid(request) {
     const header = JSON.parse(new TextDecoder().decode(decodeBytes(parts[0]))), claim = JSON.parse(new TextDecoder().decode(decodeBytes(parts[1]))), now = Date.now() / 1e3;
     if (header.alg !== "RS256" || typeof header.kid !== "string" || claim.aud !== FIREBASE_PROJECT || claim.iss !== "https://securetoken.google.com/" + FIREBASE_PROJECT || typeof claim.sub !== "string" || !claim.sub || claim.sub.length > 128 || typeof claim.exp !== "number" || claim.exp <= now || typeof claim.iat !== "number" || claim.iat > now + 30 || typeof claim.auth_time !== "number" || claim.auth_time > now + 30) throw Error("auth");
     if (certificateCache.until < Date.now()) {
-      const res = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/contact@example.invalid");
+      const res = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
       if (!res.ok) throw Error("auth");
       certificateCache = { certs: await res.json(), until: Date.now() + Math.min(3600, Number(res.headers.get("Cache-Control")?.match(/max-age=(\d+)/)?.[1]) || 300) * 1e3 };
     }
