@@ -10,7 +10,7 @@ function createLouvorD1(){
  async function diskWrite(key,value){const db=await disk();if(!db)return false;return new Promise(resolve=>{try{const tx=db.transaction('collections','readwrite');tx.objectStore('collections').put(value,key);tx.oncomplete=()=>resolve(true);tx.onerror=tx.onabort=()=>resolve(false);}catch{resolve(false);}});}
  async function hydrate(collection){if(!offlineCollections.has(collection))return;const uid=owner(),key=uid+':'+collection;if(!hydrating.has(key))hydrating.set(key,(async()=>{const saved=await diskRead(key);if(owner()!==uid)return;const current=cache(collection);if(saved&&Array.isArray(saved.documents)&&(saved.savedAt||0)>(current.savedAt||0))cachesByOwner.set(key,saved);})());await hydrating.get(key);}
  function available(collection){const c=cache(collection);return offlineCollections.has(collection)&&!!(c.savedAt||c.revision>0);}
- function networkFailure(error){return !error.status&&error.code!=='permission-denied'&&error.code!=='aborted';}
+ function networkFailure(error){return (!error.status||error.status>=500||error.status===429)&&error.code!=='permission-denied'&&error.code!=='aborted';}
  function status(){return Object.fromEntries([...offlineCollections].map(name=>{const c=cache(name);return [name,{savedAt:c.savedAt||0,count:c.documents.filter(r=>r.exists).length,durable:!!c.durable}];}));}
 
  const clone=value=>value===undefined?undefined:JSON.parse(JSON.stringify(value));

@@ -31,7 +31,7 @@ jobs:
       - name: Instalar ferramenta fixada
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Testar permissões e alertas do backup
-        run: node scripts/test-backup-health.cjs
+        run: node scripts/test-backup-health.cjs && node scripts/test-group-connection.cjs
       - name: Gerar pacote e conferir sintaxe
         env:
           IEBI_BUILD_CONFIG: ${{ secrets.IEBI_BUILD_CONFIG }}
@@ -47,3 +47,4 @@ jobs:
       - name: Limpar pacote temporário
         if: always()
         run: rm -rf dist
+

@@ -474,6 +474,20 @@ async function handleData(request, env, identity) {
       if (type !== "delete" && collection === "services" && (typeof data.date !== "string" || !Array.isArray(data.songIds))) fail("Data e repert\xF3rio do culto s\xE3o obrigat\xF3rios.");
       writes.push({ collection, id, data: JSON.stringify(data), deleted: type === "delete" ? 1 : 0 });
     }
+    if(writes.some(w=>w.collection==='groups')){
+      const rows=(await env.LOUVOR_DB.prepare("SELECT collection,id,data,version FROM app_documents WHERE deleted=0 AND collection IN ('groups','services','users')").all()).results;
+      const prior=rows.filter(r=>r.collection==='groups').map(r=>({id:r.id,...JSON.parse(r.data)}));
+      const projected=new Map(prior.map(g=>[g.id,g]));
+      for(const w of writes.filter(w=>w.collection==='groups')){if(w.deleted)projected.delete(w.id);else projected.set(w.id,{id:w.id,...JSON.parse(w.data)});}
+      const key=m=>m.id||((m.role||'outro')+':'+(m.name||''));
+      const changed=new Set();for(const w of writes.filter(w=>w.collection==='groups')){const a=prior.find(g=>g.id===w.id),b=projected.get(w.id);for(const m of [...(a?.members||[]),...(b?.members||[])]){const k=key(m);const before=prior.filter(g=>!g.archived&&(g.members||[]).some(x=>key(x)===k)).map(g=>g.id).sort();const after=[...projected.values()].filter(g=>!g.archived&&(g.members||[]).some(x=>key(x)===k)).map(g=>g.id).sort();if(JSON.stringify(before)!==JSON.stringify(after))changed.add(k);}}
+      for(const row of rows){if(writes.some(w=>w.collection===row.collection&&w.id===row.id))continue;const data=JSON.parse(row.data);let dirty=false;
+        if(row.collection==='users'&&changed.has(data.memberKey)){const groups=[...projected.values()].filter(g=>!g.archived&&(g.members||[]).some(m=>key(m)===data.memberKey));data.groupId=groups[0]?.id||'';data.groupName=groups.map(g=>g.name).join(' + ');dirty=true;}
+        if(row.collection==='services'&&data.date>=new Date().toLocaleDateString('en-CA',{timeZone:'America/Sao_Paulo'})&&Array.isArray(data.members)){const ids=data.groupIds||[data.groupId];for(const k of changed){const wanted=[...projected.values()].filter(g=>!g.archived&&ids.includes(g.id)).flatMap(g=>g.members||[]).find(m=>key(m)===k);const index=data.members.findIndex(m=>key(m)===k);if(wanted&&index<0){data.members.push(wanted);dirty=true;}if(!wanted&&index>=0&&prior.some(g=>ids.includes(g.id)&&(g.members||[]).some(m=>key(m)===k))){data.members.splice(index,1);dirty=true;}}}
+        if(dirty){data.updatedAt=now;reads.push({collection:row.collection,id:row.id,version:row.version});writes.push({collection:row.collection,id:row.id,data:JSON.stringify(data),deleted:0});}
+      }
+      for(const row of rows.filter(r=>r.collection==='groups'))if(!reads.some(r=>r.collection===row.collection&&r.id===row.id))reads.push({collection:row.collection,id:row.id,version:row.version});
+    }
     const token = crypto.randomUUID();
     try {
       await env.LOUVOR_DB.batch([
