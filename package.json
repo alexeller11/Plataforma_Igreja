@@ -1,0 +1,11 @@
+{
+  "name": "iebi",
+  "private": true,
+  "version": "3.97.0",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.160.0"
+  }
+}

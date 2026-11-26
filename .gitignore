@@ -21,3 +21,6 @@ backups/
 *.ogg
 *.webm
 .DS_Store
+
+dist/
+*.secret.json

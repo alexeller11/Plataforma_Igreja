@@ -18,3 +18,9 @@ Não publique esta cópia diretamente: primeiro restaure as configurações em a
 No Cloudflare, mantenha LOUVOR_DB (D1), PUSH_STORE (KV) e os segredos necessários somente no painel/secret store: PUSH_VAPID e GEMINI_API_KEY quando usados. Nunca faça commit de .env, .dev.vars, exportações D1 ou chaves de serviço.
 
 Este repositório não altera a produção e não ativa publicação automática nem recursos pagos. O banco de dados e os logins continuam fora do GitHub.
+
+## Publicação automática
+
+O workflow `.github/workflows/deploy.yml` publica alterações da main no projeto existente ministeriolouvor. DEPLOY_ENABLED começa desativado; só ativar após verificar gastos zero e cadastrar os segredos.
+
+GitHub Actions Secrets: CLOUDFLARE_API_TOKEN (Pages:Edit na conta) e IEBI_BUILD_CONFIG (configurações, sem banco ou cadastros). Variable: CLOUDFLARE_ACCOUNT_ID. Segredos do Worker continuam na Cloudflare. Não são exportados bancos ou artefatos de build. Runner Linux padrão, tempo máximo de 10 minutos. Cada commit renova a chave do cache do service worker.

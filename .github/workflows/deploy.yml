@@ -1,0 +1,47 @@
+name: Publicar IEBI
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'scripts/**', 'package*.json', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: iebi-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'alexeller11/iebi' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verificar credenciais
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BUILD_CONFIG: ${{ secrets.IEBI_BUILD_CONFIG }}
+        run: test -n "$CF_TOKEN" && test -n "$BUILD_CONFIG"
+      - name: Preparar Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Instalar ferramenta fixada
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Gerar pacote e conferir sintaxe
+        env:
+          IEBI_BUILD_CONFIG: ${{ secrets.IEBI_BUILD_CONFIG }}
+        run: node scripts/build.mjs
+      - name: Publicar no projeto existente
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --no-install wrangler pages deploy dist --project-name ministeriolouvor --branch main --commit-hash "$GITHUB_SHA"
+      - name: Conferir publicação
+        run: node scripts/verify.mjs
+      - name: Limpar pacote temporário
+        if: always()
+        run: rm -rf dist
