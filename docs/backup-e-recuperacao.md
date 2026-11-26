@@ -34,3 +34,8 @@ Agendamento: início entre 03h e04h (Brasília); etapas continuam a cada10min en
 Para recuperar: usar o snapshot e seus objetos criptografados junto da chave ENCRYPTION_KEY, guardada somente nas propriedades do projeto Apps Script. Não apagar o projeto ou essa chave. Validar a descriptografia e os hashes antes de importar contas, regravar áudio ou restaurar banco, sempre com autorização. Os segredos e URLs administrativos privados não fazem parte deste repositório.
 
 Primeira cópia na nuvem verificada em26/11/2026, e os dois acionadores confirmados no Google. Nenhuma restauração ou alteração de senha foi realizada no teste.
+
+## Monitor no app
+
+O painel exclusivo do gestor mostra a última cópia válida, a conferência de integridade, contagens e o estado do monitor. A rotina na nuvem envia somente um resumo autenticado; arquivos e contas individuais não passam por esse indicador. Atraso é sinalizado após 07h de Brasília sem a cópia esperada, e falta de confirmação do monitor após45min. Uma consulta sem conexão não é tratada como falha da cópia. O monitor atualiza a cada10min; o painel consulta novamente a cada60s enquanto aberto e permite atualização manual.
+
