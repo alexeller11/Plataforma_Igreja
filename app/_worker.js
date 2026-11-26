@@ -1248,8 +1248,44 @@ async function notifyRegistration(request, env, actor) {
   if (!response.ok || !(await response.json()).ok) return;
   await env.LOUVOR_DB.prepare("INSERT OR IGNORE INTO registration_mail (uid) VALUES (?)").bind(actor.sub).run();
 }
+// Only backup health metadata is stored here; never accounts, files or credentials.
+function backupHealthView(data,now=Date.now()){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(p=>[p.type,p.value]));
+ const day=Date.parse(`${parts.year}-${parts.month}-${parts.day}T03:00:00-03:00`),deadline=day+4*3600000,expected=now>=deadline?day:day-86400000;
+ const last=Date.parse(data?.lastBackupAt||''),seen=Date.parse(data?.receivedAt||'');
+ const health=!data?'unconfirmed':data.phase==='failed'?'error':!Number.isFinite(seen)||now-seen>45*60000?'monitor_stale':Number.isFinite(last)&&last<expected?'overdue':data.phase==='running'?'running':!Number.isFinite(last)?'unconfirmed':'healthy';
+ return {health,lastBackupAt:data?.lastBackupAt||null,lastVerifiedAt:data?.lastVerifiedAt||null,lastAttemptAt:data?.lastAttemptAt||null,receivedAt:data?.receivedAt||null,counts:data?.counts||null,progress:data?.progress||null,schedule:'Diário, entre 3h e 4h (Brasília)',retentionDays:7};
+}
+async function backupSecretEqual(a,b){if(!a||!b||a.length>256)return false;const enc=new TextEncoder(),x=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(a))),y=new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(b)));let diff=0;for(let i=0;i<x.length;i++)diff|=x[i]^y[i];return diff===0;}
+async function handleBackupHealth(request,env,identity=d1Identity){
+ const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}}),path=new URL(request.url).pathname;
+ if(path==='/api/backup/report'){
+  if(request.method!=='POST')return out({error:'Método inválido.'},405);
+  const supplied=request.headers.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
+  if(!env.BACKUP_REPORT_SECRET||!await backupSecretEqual(supplied,env.BACKUP_REPORT_SECRET))return out({error:'Não autorizado.'},403);
+  if(Number(request.headers.get('Content-Length')||0)>4096)return out({error:'Dados inválidos.'},413);
+  const raw=await request.text();if(raw.length>4096)return out({error:'Dados inválidos.'},413);let value;try{value=JSON.parse(raw);}catch{return out({error:'Dados inválidos.'},400);}
+  const validDate=v=>v===null||(typeof v==='string'&&v.length<=40&&Number.isFinite(Date.parse(v))&&Date.parse(v)<=Date.now()+300000);
+  const integer=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+  if(!value||value.schema!==1||!['idle','running','success','failed'].includes(value.phase)||!['lastBackupAt','lastVerifiedAt','lastAttemptAt'].every(k=>validDate(value[k])))return out({error:'Resumo inválido.'},400);
+  if(value.counts!==null&&(!value.counts||!integer(value.counts.firebase,10000)||!integer(value.counts.radio,1000)||!integer(value.counts.audioBytes,1024**3)))return out({error:'Contagem inválida.'},400);
+  if(value.progress!==null&&(!value.progress||!integer(value.progress.done,1000)||!integer(value.progress.total,1000)||value.progress.done>value.progress.total))return out({error:'Progresso inválido.'},400);
+  if(value.lastBackupAt&&(!value.lastVerifiedAt||!value.counts))return out({error:'Confirmação de integridade ausente.'},400);
+  const data={phase:value.phase,lastBackupAt:value.lastBackupAt,lastVerifiedAt:value.lastVerifiedAt,lastAttemptAt:value.lastAttemptAt,counts:value.counts?{firebase:value.counts.firebase,radio:value.counts.radio,audioBytes:value.counts.audioBytes}:null,progress:value.progress?{done:value.progress.done,total:value.progress.total}:null,receivedAt:new Date().toISOString()};
+  await env.LOUVOR_DB.prepare('CREATE TABLE IF NOT EXISTS backup_health(id INTEGER PRIMARY KEY CHECK(id=1),data TEXT NOT NULL)').run();
+  await env.LOUVOR_DB.prepare('INSERT INTO backup_health(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').bind(JSON.stringify(data)).run();
+  return out({ok:true});
+ }
+ if(request.method!=='GET')return out({error:'Método inválido.'},405);
+ const actor=await identity(request);if(!actor)return out({error:'Entre novamente.'},401);if(!manager(actor))return out({error:'Área exclusiva do gestor.'},403);
+ const exists=await env.LOUVOR_DB.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='backup_health'").first();
+ const row=exists?await env.LOUVOR_DB.prepare('SELECT data FROM backup_health WHERE id=1').first():null;
+ return out(backupHealthView(row?JSON.parse(row.data):null));
+}
+
 var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   const path = new URL(request.url).pathname;
+  if (path === "/api/backup/report" || path === "/api/manager/backup") return handleBackupHealth(request,env);
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
   if (path === "/api/connection-check") return Response.json({service:"iebi",version:"3.97",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);

@@ -30,6 +30,8 @@ jobs:
           node-version: '22'
       - name: Instalar ferramenta fixada
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Testar permissões e alertas do backup
+        run: node scripts/test-backup-health.cjs
       - name: Gerar pacote e conferir sintaxe
         env:
           IEBI_BUILD_CONFIG: ${{ secrets.IEBI_BUILD_CONFIG }}
