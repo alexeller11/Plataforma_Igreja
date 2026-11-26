@@ -26,3 +26,6 @@ O workflow `.github/workflows/deploy.yml` publica alterações da main no projet
 GitHub Actions Secrets: CLOUDFLARE_API_TOKEN (Pages:Edit na conta) e IEBI_BUILD_CONFIG (configurações, sem banco ou cadastros). Variable: CLOUDFLARE_ACCOUNT_ID. Segredos do Worker continuam na Cloudflare. Não são exportados bancos ou artefatos de build. Runner Linux padrão, tempo máximo de 10 minutos. Cada commit renova a chave do cache do service worker.
 
 A credencial Pages de deploy vence em 26/11/2027 e precisa ser renovada no cofre antes dessa data. Commits em main com mudanças em app/, scripts/ ou no workflow publicam automaticamente. Alterações apenas na documentação não disparam deploy.
+
+Backup contínuo dos dados D1: veja [cobertura, retenção e recuperação](docs/backup-e-recuperacao.md).
+
