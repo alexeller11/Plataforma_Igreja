@@ -1,3 +1,4 @@
+import {handleDevotionals} from './devotionals-worker.js';
 /* Individually approved account; Firebase email_verified remains unchanged.
    UID + email must both match a signed Firebase identity; all role ACLs still apply. */
 function membershipConfirmedActor(actor){return !!actor&&(actor.email_verified===true||(actor.sub==='RADIO_EDITOR_UID_CONFIGURE_LOCALLY'&&String(actor.email||'').trim().toLowerCase()==='radio-editor@example.invalid'));}
@@ -1300,6 +1301,7 @@ async function handleBackupHealth(request,env,identity=d1Identity){
 var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   const path = new URL(request.url).pathname;
   if (path === "/api/backup/report" || path === "/api/manager/backup") return handleBackupHealth(request,env);
+  if (path === '/api/devocionais') return handleDevotionals(request,env,d1Identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor);
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
   if (path === "/api/connection-check") return Response.json({service:"iebi",version:"3.97",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);

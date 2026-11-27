@@ -1,0 +1,37 @@
+// Private, account-scoped progress and questions. No third-party AI or paid service.
+export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor){
+ const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+ try{
+ const actor=await identity(request);if(!actor)return out({error:'Entre na sua conta.'},401);
+ const db=env.LOUVOR_DB,email=String(actor.email||'').toLowerCase();
+ const manager=actor.email_verified===true&&email==='manager@example.invalid';
+ const table=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ebd_teachers'").first();
+ const assignment=table?await db.prepare("SELECT emails FROM ebd_teachers WHERE class='adolescentes'").first():null;
+ const teachers=assignment?JSON.parse(assignment.emails):[];
+ const teacher=manager||(membershipConfirmedActor(actor)&&Boolean(ebdOnlyTeacher(actor)||email==='teacher-three@example.invalid'||teachers.some(t=>(typeof t==='string'?t:t.email)===email)));
+ if(!['GET','POST'].includes(request.method))return out({error:'Método inválido.'},405);
+ if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
+ await db.batch([
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_progress(uid TEXT NOT NULL,lesson TEXT NOT NULL,completed_at TEXT NOT NULL,PRIMARY KEY(uid,lesson))'),
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_questions(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL DEFAULT \'\',created TEXT NOT NULL,answered_at TEXT)'),
+ db.prepare('CREATE INDEX IF NOT EXISTS devotional_questions_owner ON devotional_questions(uid,created)')]);
+ if(request.method==='GET'){
+ const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
+ const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ return out({completed,questions,teacher});}
+ const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='answer'){
+ if(!teacher)return out({error:'Somente professores vinculados podem responder.'},403);
+ if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
+ const result=await db.prepare('UPDATE devotional_questions SET answer=?,answered_at=? WHERE id=?').bind(body.answer.trim(),new Date().toISOString(),body.id).run();return result.meta.changes?out({ok:true}):out({error:'Pergunta não encontrada.'},404);}
+ if(!/^iebi-2co-[1-7]$/.test(body.lesson||''))return out({error:'Leitura inválida.'},400);
+ if(body.action==='progress'){
+ if(typeof body.completed!=='boolean')return out({error:'Progresso inválido.'},400);
+ await (body.completed?db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) VALUES(?,?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson,new Date().toISOString()):db.prepare('DELETE FROM devotional_progress WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
+ if(body.action==='question'){
+ if(typeof body.question!=='string'||!body.question.trim()||body.question.length>500)return out({error:'Use uma pergunta de até 500 caracteres.'},400);
+ const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_questions WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 perguntas hoje. Aguarde para enviar mais.'},429);
+ await db.prepare('INSERT INTO devotional_questions(id,uid,name,lesson,question,created) VALUES(?,?,?,?,?,?)').bind(crypto.randomUUID(),actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.question.trim(),new Date().toISOString()).run();return out({ok:true});}
+ return out({error:'Ação inválida.'},400);
+ }catch{return out({error:'Não foi possível acessar os devocionais. Tente novamente.'},503);}
+}

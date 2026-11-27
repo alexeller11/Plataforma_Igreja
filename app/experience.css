@@ -588,3 +588,5 @@ html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-play
 #app .hint{font-size:14px;line-height:1.5}body.dark #app .hint,body.dark #app small{color:#bbb8ca!important}body.dark .backup-health dt,body.dark .backup-health small{color:#bbb8ca!important}
 }
 .inline-save-status{display:block;clear:both;font-size:14px;line-height:1.5;padding:8px 0;overflow-wrap:anywhere}.inline-save-status[data-state=saved]{color:#258568}.inline-save-status[data-state=failed]{color:#bd3549}
+
+.devotional-list{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;color:inherit;cursor:pointer}.devotional-reading{max-width:720px;margin-inline:auto;line-height:1.75;text-align:left}.devotional-reading h3{margin-top:24px}#devotionalBody textarea{display:block;width:100%;box-sizing:border-box;margin:10px 0;font:inherit}#devotionalBody progress{width:100%;margin:12px 0}#devotionalBody .card{overflow-wrap:anywhere}#devotionalBody{max-width:760px;margin:auto;padding-bottom:24px}
