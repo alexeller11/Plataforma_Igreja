@@ -17,7 +17,10 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  db.prepare('CREATE INDEX IF NOT EXISTS devotional_questions_owner ON devotional_questions(uid,created)'),
  db.prepare("CREATE TABLE IF NOT EXISTS devotional_messages(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,kind TEXT NOT NULL,message TEXT NOT NULL,answer TEXT NOT NULL DEFAULT '',created TEXT NOT NULL,answered_at TEXT)"),
  db.prepare('CREATE INDEX IF NOT EXISTS devotional_messages_owner ON devotional_messages(uid,created)'),
- db.prepare('CREATE TABLE IF NOT EXISTS devotional_receipts(uid TEXT NOT NULL,message_id TEXT NOT NULL,revision TEXT NOT NULL,PRIMARY KEY(uid,message_id))')]);
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_receipts(uid TEXT NOT NULL,message_id TEXT NOT NULL,revision TEXT NOT NULL,PRIMARY KEY(uid,message_id))'),
+ db.prepare("CREATE TABLE IF NOT EXISTS devotional_reader(uid TEXT PRIMARY KEY,font INTEGER NOT NULL DEFAULT 17,theme TEXT NOT NULL DEFAULT 'auto',last_lesson TEXT)"),
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_bookmarks(uid TEXT NOT NULL,lesson TEXT NOT NULL,section INTEGER NOT NULL,fraction REAL NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(uid,lesson))'),
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_favorites(uid TEXT NOT NULL,lesson TEXT NOT NULL,PRIMARY KEY(uid,lesson))')]);
  if(request.method==='GET'&&new URL(request.url).searchParams.get('alerts')==='1'){
  const pending=manager?(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' ").first()).n:0;
  const unread=(await db.prepare("SELECT count(*) AS n FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' AND (r.revision IS NULL OR r.revision<>m.answered_at)").bind(actor.sub,actor.sub).first()).n;
@@ -28,8 +31,15 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
  const receipts=(await db.prepare('SELECT message_id,revision FROM devotional_receipts WHERE uid=?').bind(actor.sub).all()).results;
  for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;}
- return out({completed,questions,teacher,manager,messages});}
+ const preference=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first();
+ const reader=preference?{font:preference.font,theme:preference.theme,lastLesson:preference.last_lesson}:{font:17,theme:'auto',lastLesson:null};
+ const bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results;
+ const favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
+ return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='reader-settings'){
+ if(!Number.isInteger(body.font)||body.font<16||body.font>25||!['auto','light','dark','sepia'].includes(body.theme))return out({error:'Preferência de leitura inválida.'},400);
+ await db.prepare('INSERT INTO devotional_reader(uid,font,theme) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET font=excluded.font,theme=excluded.theme').bind(actor.sub,body.font,body.theme).run();return out({ok:true});}
  if(body.action==='read-message'){
  if(typeof body.id!=='string'||typeof body.revision!=='string')return out({error:'Pedido inválido.'},400);
  const row=await db.prepare("SELECT answered_at FROM devotional_messages WHERE id=? AND uid=? AND answer<>''").bind(body.id,actor.sub).first();if(!row)return out({error:'Mensagem não encontrada.'},404);if(row.answered_at!==body.revision)return out({error:'A resposta mudou. Atualize a conversa.'},409);
@@ -43,6 +53,12 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
  const result=await db.prepare('UPDATE devotional_questions SET answer=?,answered_at=? WHERE id=?').bind(body.answer.trim(),new Date().toISOString(),body.id).run();return result.meta.changes?out({ok:true}):out({error:'Pergunta não encontrada.'},404);}
  if(!/^(?:iebi-2co-[1-7]|iebi-teen-(?:0[89]|[12][0-9]|3[01]))$/.test(body.lesson||''))return out({error:'Leitura inválida.'},400);
+ if(body.action==='favorite'){
+ if(typeof body.favorite!=='boolean')return out({error:'Favorito inválido.'},400);
+ await (body.favorite?db.prepare('INSERT INTO devotional_favorites(uid,lesson) VALUES(?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson):db.prepare('DELETE FROM devotional_favorites WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
+ if(body.action==='position'){
+ if(!Number.isInteger(body.section)||body.section<0||body.section>5||typeof body.fraction!=='number'||!Number.isFinite(body.fraction)||body.fraction<0||body.fraction>1)return out({error:'Posição de leitura inválida.'},400);
+ await db.batch([db.prepare('INSERT INTO devotional_bookmarks(uid,lesson,section,fraction,updated_at) VALUES(?,?,?,?,?) ON CONFLICT(uid,lesson) DO UPDATE SET section=excluded.section,fraction=excluded.fraction,updated_at=excluded.updated_at').bind(actor.sub,body.lesson,body.section,body.fraction,new Date().toISOString()),db.prepare('INSERT INTO devotional_reader(uid,last_lesson) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET last_lesson=excluded.last_lesson').bind(actor.sub,body.lesson)]);return out({ok:true});}
  if(body.action==='progress'){
  if(typeof body.completed!=='boolean')return out({error:'Progresso inválido.'},400);
  await (body.completed?db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) VALUES(?,?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson,new Date().toISOString()):db.prepare('DELETE FROM devotional_progress WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
