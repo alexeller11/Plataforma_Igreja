@@ -637,3 +637,30 @@ html .church-portal #pg-inicio:has(> .church-ministries) .workspace-next-reading
 html .church-portal #pg-inicio:has(> .church-ministries) > .install-card{order:7}
 html .church-portal #pg-inicio:has(> .church-ministries) > .workspace-management{order:8}
 }
+
+/* Etapa 3 (disposição): listas compactas no celular. Músicas de 80px para ~59px por linha e cultos da
+   Agenda de 101px para ~65px (tipo na 1ª linha; grupo · repertório na 2ª); topos dessas telas mais baixos.
+   Botões seguem com 38px para o dedo. Computador não muda. */
+@media (max-width:700px){
+html body #pg-biblioteca .mobile-library-row{min-height:0!important;padding:8px 8px 8px 14px!important;margin-bottom:6px!important;align-items:center}
+html body #pg-biblioteca .mobile-library-row .s-title{font-size:15px;line-height:1.25}
+html body #pg-biblioteca .mobile-library-row .s-sub{margin-top:2px;font-size:12px}
+html body #pg-biblioteca .mobile-library-row .song-acts{gap:2px}
+html body #pg-biblioteca .mobile-library-row .song-acts button,html body #pg-biblioteca .mobile-library-row .music-row-more>summary{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+html body #pg-biblioteca .music-search{margin-bottom:8px!important}
+html body #pg-biblioteca .music-search input{height:44px!important;min-height:44px!important}
+html body #pg-biblioteca .music-modes{margin-bottom:8px!important;padding:3px!important}
+html body #pg-biblioteca .music-modes button{min-height:36px!important;padding-top:0!important;padding-bottom:0!important}
+html body #pg-biblioteca .music-tools{margin-bottom:10px!important;gap:8px!important}
+html body #pg-biblioteca .music-tools > *,html body #pg-biblioteca .music-tools summary,html body #pg-biblioteca .music-tools button{min-height:38px!important}
+html body #pg-cultos .agenda-heading p{display:none}
+html body #pg-cultos .agenda-heading{margin-bottom:10px!important}
+html body #pg-cultos .list-create-action{min-height:40px!important;margin-bottom:8px!important}
+html body #pg-cultos .agenda-tabs{margin-bottom:12px!important;padding:3px!important}
+html body #pg-cultos .agenda-tabs button{min-height:36px!important;padding-top:0!important;padding-bottom:0!important}
+html body #pg-cultos .agenda-event{min-height:0!important;padding:12px 14px!important}
+html body #pg-cultos .agenda-event-main{display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;align-items:baseline}
+html body #pg-cultos .agenda-kind{grid-column:1/-1}
+html body #pg-cultos .agenda-team::after{content:" ·"}
+html body #pg-cultos .agenda-team,html body #pg-cultos .agenda-repertoire{margin:0!important}
+}
