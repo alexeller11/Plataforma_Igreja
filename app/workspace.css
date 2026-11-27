@@ -2,3 +2,30 @@
 @media(min-width:700px){.workspace-personal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-heading,.workspace-notices,.workspace-inbox-actions,.workspace-status,.workspace-tabs{max-width:900px;margin-inline:auto}}
 
 .topbar .bell-wrap{display:none!important}
+/* Portal no computador: uma grade consistente para cartões, rádio e ministérios. */
+@media(min-width:701px){
+html body #app.church-portal #pg-inicio:has(> .church-ministries)>*{width:100%;max-width:1040px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+html body #app.church-portal #pg-inicio>.church-ministries{width:100%;max-width:1040px!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px!important;margin:24px auto!important}
+html body #app.church-portal #pg-inicio>.church-ministries>.church-ministry{aspect-ratio:auto!important;min-height:112px!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;padding:18px!important;text-align:left!important}
+html body #app.church-portal #pg-inicio>.church-ministries>.church-ministry:not([data-radio])>span:nth-child(2){flex:1;min-width:0}
+html body #app.church-portal #pg-inicio>.church-ministries>.church-ministry:not([data-radio]) strong{font-size:16px;line-height:1.35}
+html body #app.church-portal #pg-inicio>.church-ministries>.church-ministry:not([data-radio]) small{font-size:12px;line-height:1.5}
+html body #app.church-portal #pg-inicio>.church-ministries>button[data-radio]{grid-column:1/-1;min-height:94px!important;height:94px!important;width:100%!important;max-width:none!important}
+html body #app.church-portal #workspacePersonal .workspace-personal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:0}
+html body #app.church-portal #workspacePersonal .workspace-personal-grid>.card{display:flex;flex-direction:column;padding:20px!important;min-width:0;min-height:230px}
+html body #app.church-portal #workspacePersonal .workspace-personal-grid h3{font-size:19px;margin:12px 0 8px}
+html body #app.church-portal #workspacePersonal .workspace-personal-grid .btn{margin-top:auto}
+html body #app.church-portal #workspacePersonal .workspace-next-reading .btn.ghost{margin-top:8px}
+html body #app.church-portal #workspacePersonal .workspace-next-reading{border-top-color:#5bbf9b}
+html body #app.church-portal #workspacePersonal .workspace-next-reading .btn.p{background:var(--ps)!important;color:var(--p)!important;border-color:transparent!important;box-shadow:none!important}
+html body #app.church-portal #pg-inicio>.workspace-management{margin-top:20px!important}
+}
+@media(min-width:701px) and (max-width:1099px){
+html body #app.church-portal #workspacePersonal .workspace-my-notices{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+html body #app.church-portal #workspacePersonal .workspace-my-notices>.workspace-kicker,html body #app.church-portal #workspacePersonal .workspace-my-notices>h3,html body #app.church-portal #workspacePersonal .workspace-my-notices>p{grid-column:1}
+html body #app.church-portal #workspacePersonal .workspace-my-notices>.btn{grid-column:2;grid-row:1/4;width:auto;margin:0;min-width:200px}
+}
+@media(min-width:1100px){
+html body #app.church-portal #workspacePersonal .workspace-personal-grid,html body #app.church-portal #pg-inicio>.church-ministries{grid-template-columns:repeat(3,minmax(0,1fr))}
+html body:has(#pg-inicio>.church-ministries) #app.church-portal .topbar{padding-left:max(24px,calc((100vw - 1040px)/2))!important;padding-right:max(24px,calc((100vw - 1040px)/2))!important}
+}
