@@ -674,9 +674,9 @@ html body:has(.topbar.in-service) #pg-service > *{order:10}
 html body:has(.topbar.in-service) #pg-service > .service-heading{display:none}
 html body:has(.topbar.in-service) #pg-service > .pastoral-card{order:1}
 html body:has(.topbar.in-service) #pg-service > .experience-summary{order:2;margin-bottom:12px!important;padding:10px 14px!important}
-html body:has(.topbar.in-service) #pg-service > .service-repertoire{order:3}
-html body:has(.topbar.in-service) #pg-service > .flow-approval{order:4}
-html body:has(.topbar.in-service) #pg-service > .wardrobe-card{order:5}
+html body:has(.topbar.in-service) #pg-service > .service-repertoire{order:4}
+html body:has(.topbar.in-service) #pg-service > .flow-approval{order:5}
+html body:has(.topbar.in-service) #pg-service > .wardrobe-card{order:3}
 html body #pg-service .song-item{flex-wrap:nowrap!important;align-items:center;min-height:0!important;padding:8px 6px 8px 10px!important;gap:6px!important;margin-bottom:6px!important}
 html body #pg-service .song-item .song-meta{min-width:0;flex:1}
 html body #pg-service .song-item .song-acts{gap:2px!important;flex:none}
@@ -738,3 +738,6 @@ html body #pg-service .song-item .song-acts{gap:2px!important;flex:none}
 html body #pg-service .service-remove-song{flex:0 0 38px!important;width:38px!important;min-height:38px!important;height:38px;margin:0!important;padding:0!important;font-size:0!important;border-radius:10px!important}
 html body #pg-service .service-remove-song::before{content:"×";font-size:20px;line-height:1}
 }
+
+/* Roupa visível antes do repertório no celular, sem repetir a data do topo. */
+@media(max-width:700px){html body #pg-service > .wardrobe-card{padding:12px 14px!important;margin-bottom:12px!important;border-left:4px solid #5bbf9b}html body #pg-service > .wardrobe-card .wardrobe-date,html body #pg-service > .wardrobe-card .wardrobe-heading .badge{display:none}html body #pg-service > .wardrobe-card .wardrobe-heading h2{font-size:15px;margin:0}html body #pg-service > .wardrobe-card .wardrobe-chips{gap:8px;margin:10px 0}html body #pg-service > .wardrobe-card .wardrobe-chip{font-size:12px}html body #pg-service > .wardrobe-card .wardrobe-undefined{margin:8px 0;font-size:13px}}

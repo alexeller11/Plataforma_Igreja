@@ -32,7 +32,7 @@ e valem só abaixo de 700px de largura. No computador a aparência não muda.
 | 1. Topo enxuto | `64c6583` | IA e avisos viram botões quadrados só com ícone; o número de avisos vira uma bolinha no sino. No culto, o `‹` do topo volta para a Agenda (sai o logo e a linha "‹ Agenda"). `churchNavigation()` em `experience.js` marca o topo com `.in-service`. | Título com 69–93px e cortado ("IEB Int…", "Domin…") → 123–147px, inteiro em todas as telas |
 | 2. Tela de Ministérios | `5fcbb9f` | Ordem: saudação → próxima escala → avisos → **ministérios** → devocional → instalar o app. Ministérios em lista de linhas (antes eram quadrados de 166px). O cartão de avisos perde a frase de explicação. | Ministérios começavam a 1.316px → 602px; cada um ocupava 166px → 66px |
 | 3. Listas compactas | `dabb640` | Músicas e Agenda com linhas mais baixas. Topos dessas telas mais baixos; sai a frase "Seus próximos compromissos no louvor." | Música 80px → 59px (4 → 6 na primeira tela); culto 101px → 65px (3 → 4) |
-| 4. Tela do culto | `50c143e` | Sai o cabeçalho que repetia nome e data. Ordem: tema pastoral → resumo → **repertório** → revisão → roupa → equipe. Cada música numa linha; "Remover do culto" vira `×` (continua pedindo confirmação). O cartão de revisão passa a se chamar "Revisão do repertório" (`team-flow.js`). | Repertório começava a 427px → 78px; música 132–174px → 58–102px (2 → 5 na primeira tela) |
+| 4. Tela do culto | `50c143e` | Sai o cabeçalho que repetia nome e data. Ordem atual: tema pastoral → resumo → **roupa** → **repertório** → revisão → equipe. Cada música numa linha; "Remover do culto" vira `×` (continua pedindo confirmação). O cartão de revisão passa a se chamar "Revisão do repertório" (`team-flow.js`). | Repertório começava a 427px → 78px; música 132–174px → 58–102px (2 → 5 na primeira tela) |
 | 5. Botões com hierarquia | `2149fc7` | Um botão cheio por tela; secundários largos viram botões leves (lilás claro, sem borda, 40px). "Continuar leitura" deixa de competir com "Ver meu culto e cifras". No culto, "＋ Adicionar música" e "Baixar repertório" lado a lado. Só dentro das telas (`.page`); janelas de login e conta não mudam. | Secundários: caixas de 48px com borda, mesmo peso dos cartões → 40px leves; Ministérios tinha 2 botões cheios → 1 |
 
 ## Em andamento
@@ -87,3 +87,8 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
 - **Ministério Pastoral:** só os e-mails da lista de pastores alteram o tema do culto. A lista existe no app e no
   `_worker.js` e as duas precisam ser iguais. Neste repositório os e-mails reais são trocados por exemplos; os
   verdadeiros entram na publicação.
+
+## Correções de integração — 27/11/2026
+
+- O botão de colar usa `cifraApplyPaste` também na implementação final de `review.js`, preservando confirmação de substituição e campos já preenchidos. Coberto por `scripts/test-smart-paste.cjs`.
+- No celular, a paleta de roupa fica imediatamente após o resumo e antes do repertório. O cartão foi compactado sem ocultar nomes das cores nem orientações. O layout do computador permanece em duas colunas.
