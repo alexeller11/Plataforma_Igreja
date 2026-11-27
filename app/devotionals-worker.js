@@ -42,7 +42,7 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(!teacher)return out({error:'Somente professores vinculados podem responder.'},403);
  if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
  const result=await db.prepare('UPDATE devotional_questions SET answer=?,answered_at=? WHERE id=?').bind(body.answer.trim(),new Date().toISOString(),body.id).run();return result.meta.changes?out({ok:true}):out({error:'Pergunta não encontrada.'},404);}
- if(!/^iebi-2co-[1-7]$/.test(body.lesson||''))return out({error:'Leitura inválida.'},400);
+ if(!/^(?:iebi-2co-[1-7]|iebi-teen-(?:0[89]|[12][0-9]|3[01]))$/.test(body.lesson||''))return out({error:'Leitura inválida.'},400);
  if(body.action==='progress'){
  if(typeof body.completed!=='boolean')return out({error:'Progresso inválido.'},400);
  await (body.completed?db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) VALUES(?,?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson,new Date().toISOString()):db.prepare('DELETE FROM devotional_progress WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
