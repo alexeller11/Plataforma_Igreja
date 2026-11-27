@@ -18,7 +18,7 @@ churchRender=function(){if(churchArea==='devotionals'){devotionalRender();church
 const devotionalLocationBase=appLocation;
 appLocation=function(){return {...devotionalLocationBase(),devotionalDay:churchArea==='devotionals'?devotionalDay:-1};};
 const devotionalUrlBase=appLocationUrl;
-appLocationUrl=function(screen){return screen.area==='devotionals'?'#/devocionais/adolescentes'+(screen.devotionalDay>=0?'/'+(screen.devotionalDay+1):''):devotionalUrlBase(screen);};
+appLocationUrl=function(screen){return screen.area==='devotionals'?'#/devocionais/juventude'+(screen.devotionalDay>=0?'/'+(screen.devotionalDay+1):''):devotionalUrlBase(screen);};
 window.addEventListener('popstate',()=>{if(history.state?.louvor?.screen?.area==='devotionals'){churchArea='devotionals';devotionalDay=history.state.louvor.screen.devotionalDay??-1;devotionalRender();churchNavigation();}});
 let devotionalSessionOwner='',devotionalSessionAt=0;
 function devotionalPaintData(page,owner){devotionalDraw();devotionalMountReader();const body=page.querySelector('#devotionalBody');if(body){body.dataset.owner=owner;body.dataset.day=String(devotionalDay);body.dataset.view=typeof teenView==='undefined'?'':teenView;}}
