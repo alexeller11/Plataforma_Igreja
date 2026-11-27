@@ -21,6 +21,7 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  db.prepare("CREATE TABLE IF NOT EXISTS devotional_reader(uid TEXT PRIMARY KEY,font INTEGER NOT NULL DEFAULT 17,theme TEXT NOT NULL DEFAULT 'auto',last_lesson TEXT)"),
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_bookmarks(uid TEXT NOT NULL,lesson TEXT NOT NULL,section INTEGER NOT NULL,fraction REAL NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(uid,lesson))'),
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_favorites(uid TEXT NOT NULL,lesson TEXT NOT NULL,PRIMARY KEY(uid,lesson))')]);
+ await db.prepare('CREATE TABLE IF NOT EXISTS devotional_imports(uid TEXT NOT NULL,import_id TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(uid,import_id))').run();
  const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;
  if(!columns.some(c=>c.name==='recipient_group')){try{await db.prepare("ALTER TABLE devotional_messages ADD COLUMN recipient_group TEXT NOT NULL DEFAULT 'legacy'").run();}catch(e){const checked=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(!checked.some(c=>c.name==='recipient_group'))throw e;}}
  if(request.method==='GET'&&new URL(request.url).searchParams.get('alerts')==='1'){
@@ -42,6 +43,12 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  const favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites,deliveryMode:'test'});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='import-progress'){
+ if(typeof body.importId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.importId)||!Array.isArray(body.completed)||body.completed.length<1||body.completed.length>31||body.completed.some(id=>typeof id!=='string'||!/^(?:iebi-2co-[1-7]|iebi-teen-(?:0[89]|[12][0-9]|3[01]))$/.test(id)))return out({error:'Transferência de progresso inválida.'},400);
+ const stamp=new Date().toISOString();
+ // D1 batch is atomic. A receipt prevents a retry from re-adding a day later undone.
+ await db.batch([db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) SELECT ?,value,? FROM json_each(?) WHERE NOT EXISTS(SELECT 1 FROM devotional_imports WHERE uid=? AND import_id=?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,stamp,JSON.stringify([...new Set(body.completed)]),actor.sub,body.importId),db.prepare('INSERT INTO devotional_imports(uid,import_id,created) VALUES(?,?,?) ON CONFLICT(uid,import_id) DO NOTHING').bind(actor.sub,body.importId,stamp)]);
+ return out({ok:true,importId:body.importId});}
  if(body.action==='reader-settings'){
  if(!Number.isInteger(body.font)||body.font<16||body.font>25||!['auto','light','dark','sepia'].includes(body.theme))return out({error:'Preferência de leitura inválida.'},400);
  await db.prepare('INSERT INTO devotional_reader(uid,font,theme) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET font=excluded.font,theme=excluded.theme').bind(actor.sub,body.font,body.theme).run();return out({ok:true});}
