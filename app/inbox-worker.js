@@ -1,0 +1,44 @@
+const digest=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value))))).map(x=>x.toString(16).padStart(2,'0')).join('');
+export async function handleInbox(request,env,identity,isEbdOnly){
+ const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+ try{
+ const actor=await identity(request);if(!actor)return out({error:'Entre na sua conta.'},401);
+ const manager=actor.email_verified===true&&String(actor.email||'').toLowerCase()==='manager@example.invalid',uid=actor.sub,db=env.LOUVOR_DB;
+ if(!['GET','POST'].includes(request.method))return out({error:'Método inválido.'},405);
+ if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
+ await db.batch([db.prepare('CREATE TABLE IF NOT EXISTS app_inbox(uid TEXT NOT NULL,id TEXT NOT NULL,kind TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,service TEXT,created TEXT NOT NULL,read_at TEXT,PRIMARY KEY(uid,id))'),db.prepare('CREATE TABLE IF NOT EXISTS app_inbox_snapshots(uid TEXT NOT NULL,key TEXT NOT NULL,hash TEXT NOT NULL,PRIMARY KEY(uid,key))'),db.prepare('CREATE TABLE IF NOT EXISTS app_inbox_reads(uid TEXT NOT NULL,key TEXT NOT NULL,revision TEXT NOT NULL,PRIMARY KEY(uid,key))'),db.prepare('CREATE TABLE IF NOT EXISTS devotional_receipts(uid TEXT NOT NULL,message_id TEXT NOT NULL,revision TEXT NOT NULL,PRIMARY KEY(uid,message_id))')]);
+ const hasMessages=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='devotional_messages'").first();
+ if(request.method==='POST'){
+ const raw=await request.text();if(raw.length>512)return out({error:'Pedido inválido.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='read-all'){
+ const jobs=[db.prepare('UPDATE app_inbox SET read_at=? WHERE uid=? AND read_at IS NULL').bind(new Date().toISOString(),uid)];
+ if(hasMessages){jobs.push(db.prepare("INSERT INTO devotional_receipts(uid,message_id,revision) SELECT ?,id,answered_at FROM devotional_messages WHERE uid=? AND answer<>'' ON CONFLICT(uid,message_id) DO UPDATE SET revision=excluded.revision").bind(uid,uid));if(manager)jobs.push(db.prepare("INSERT INTO app_inbox_reads(uid,key,revision) SELECT ?,'incoming:'||id,created FROM devotional_messages WHERE answer='' ON CONFLICT(uid,key) DO UPDATE SET revision=excluded.revision").bind(uid));}
+ await db.batch(jobs);return out({ok:true});}
+ if(body.action!=='read'||typeof body.id!=='string'||body.id.length>160)return out({error:'Pedido inválido.'},400);
+ if(body.id.startsWith('reply:')&&hasMessages){const id=body.id.slice(6),row=await db.prepare("SELECT answered_at FROM devotional_messages WHERE id=? AND uid=? AND answer<>''").bind(id,uid).first();if(!row)return out({error:'Aviso não encontrado.'},404);await db.prepare('INSERT INTO devotional_receipts(uid,message_id,revision) VALUES(?,?,?) ON CONFLICT(uid,message_id) DO UPDATE SET revision=excluded.revision').bind(uid,id,row.answered_at).run();return out({ok:true});}
+ if(body.id.startsWith('incoming:')&&hasMessages){if(!manager)return out({error:'Acesso não permitido.'},403);const row=await db.prepare("SELECT created FROM devotional_messages WHERE id=? AND answer=''").bind(body.id.slice(9)).first();if(!row)return out({error:'Aviso não encontrado.'},404);await db.prepare('INSERT INTO app_inbox_reads(uid,key,revision) VALUES(?,?,?) ON CONFLICT(uid,key) DO UPDATE SET revision=excluded.revision').bind(uid,body.id,row.created).run();return out({ok:true});}
+ const changed=await db.prepare('UPDATE app_inbox SET read_at=? WHERE uid=? AND id=?').bind(new Date().toISOString(),uid,body.id).run();return changed.meta.changes?out({ok:true}):out({error:'Aviso não encontrado.'},404);
+ }
+ const hasDocuments=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='app_documents'").first();
+ if(hasDocuments&&!isEbdOnly(actor)){
+ const profileRow=await db.prepare("SELECT data FROM app_documents WHERE collection='users' AND id=? AND deleted=0").bind(uid).first(),profile=profileRow?JSON.parse(profileRow.data):{};
+ const ministries=Array.isArray(profile.ministries)?profile.ministries:String(profile.ministries||profile.ministry||'').split(','),communication=ministries.includes('comunicacao');
+ const member=profile.memberKey||'',today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date()),until=new Date(Date.parse(today+'T00:00:00Z')+14*86400000).toISOString().slice(0,10);
+ const services=(await db.prepare("SELECT id,data,version FROM app_documents WHERE collection='services' AND deleted=0 AND json_extract(data,'$.date')>=? AND json_extract(data,'$.date')<=? ORDER BY json_extract(data,'$.date'),id LIMIT 12").bind(today,until).all()).results;
+ const groups=(await db.prepare("SELECT id,data FROM app_documents WHERE collection='groups' AND deleted=0 LIMIT 30").all()).results.map(r=>({id:r.id,...JSON.parse(r.data)}));
+ const snapshots=new Map((await db.prepare('SELECT key,hash FROM app_inbox_snapshots WHERE uid=?').bind(uid).all()).results.map(r=>[r.key,r.hash]));
+ for(const row of services){const s=JSON.parse(row.data),members=Array.isArray(s.members)?s.members:groups.filter(g=>(s.groupIds||[s.groupId]).includes(g.id)).flatMap(g=>g.members||[]),mine=Boolean(member&&members.some(m=>(m.id||`${m.role||'outro'}:${m.name||''}`)===member));const wasMine=snapshots.has('scale:'+row.id);
+ if(!mine&&!communication&&!wasMine)continue;
+ const label=(s.type||'Culto')+' · '+s.date.split('-').reverse().join('/')+(s.time?' · '+s.time:'');
+ const shapes=[];if(mine||wasMine)shapes.push(['scale',{mine,date:s.date,time:s.time||'',groupIds:s.groupIds||[s.groupId],roster:members.map(m=>m.id||`${m.role}:${m.name}`).sort()},mine?'Sua escala está disponível':'Sua escala foi alterada',mine?label+' · Confira sua participação.':label+' · Você não consta na equipe atual.']);
+ if((mine||communication)&&((s.songIds||[]).length||snapshots.has('repertoire:'+row.id))){const ids=[...new Set(s.songIds)].slice(0,80),songs=ids.length?(await db.prepare("SELECT id,version FROM app_documents WHERE collection='songs' AND deleted=0 AND id IN ("+ids.map(()=>'?').join(',')+") ORDER BY id").bind(...ids).all()).results:[];shapes.push(['repertoire',[s.songIds,s.songLeads||{},s.repertoireApproval||null,songs],'Repertório disponível',label+' · '+(s.songIds||[]).length+' música(s) para conferir.']);}
+ if(mine&&((s.wardrobe&&(s.wardrobe.colors?.length||s.wardrobe.note))||snapshots.has('wardrobe:'+row.id)))shapes.push(['wardrobe',s.wardrobe||{},'Roupa do culto definida',label+' · Confira a paleta de roupas.']);
+ for(const [kind,shape,firstTitle,description]of shapes){const key=kind+':'+row.id,hash=await digest(shape);if(snapshots.get(key)===hash)continue;const id=await digest([uid,key,hash,row.version]),title=snapshots.has(key)?({scale:'Escala alterada',repertoire:'Músicas ou cifras alteradas',wardrobe:'Paleta de roupas alterada'}[kind]):firstTitle;await db.batch([db.prepare('INSERT OR IGNORE INTO app_inbox(uid,id,kind,title,body,service,created) VALUES(?,?,?,?,?,?,?)').bind(uid,id,kind,title,description,row.id,new Date().toISOString()),db.prepare('INSERT INTO app_inbox_snapshots(uid,key,hash) VALUES(?,?,?) ON CONFLICT(uid,key) DO UPDATE SET hash=excluded.hash').bind(uid,key,hash)]);}
+ }
+ }
+ const items=(await db.prepare('SELECT id,kind,title,body,service,created,read_at FROM app_inbox WHERE uid=? ORDER BY created DESC LIMIT 60').bind(uid).all()).results.map(r=>({...r,read:Boolean(r.read_at),target:'service'}));
+ if(hasMessages){const replies=(await db.prepare("SELECT m.id,m.lesson,m.answered_at,r.revision FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' ORDER BY m.answered_at DESC LIMIT 40").bind(uid,uid).all()).results;for(const r of replies)items.push({id:'reply:'+r.id,kind:'reply',title:'Alex respondeu à sua mensagem',body:'Sua resposta está disponível na conversa privada.',lesson:r.lesson,created:r.answered_at,read:r.revision===r.answered_at,target:'devotional'});
+ if(manager){const incoming=(await db.prepare("SELECT m.id,m.kind,m.lesson,m.created,r.revision FROM devotional_messages m LEFT JOIN app_inbox_reads r ON r.key='incoming:'||m.id AND r.uid=? WHERE m.answer='' ORDER BY m.created DESC LIMIT 60").bind(uid).all()).results;for(const r of incoming)items.push({id:'incoming:'+r.id,kind:r.kind==='prayer'?'prayer':'question',title:r.kind==='prayer'?'Novo pedido de oração':'Nova pergunta de devocional',body:'Abra sua caixa privada para responder.',lesson:r.lesson,created:r.created,read:r.revision===r.created,target:'devotional'});}}
+ items.sort((a,b)=>b.created.localeCompare(a.created));return out({items,unread:items.filter(n=>!n.read).length});
+ }catch{return out({error:'Não foi possível atualizar os avisos. Tente novamente.'},503);}
+}

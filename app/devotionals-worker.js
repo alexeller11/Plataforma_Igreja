@@ -25,12 +25,15 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  const pending=manager?(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' ").first()).n:0;
  const unread=(await db.prepare("SELECT count(*) AS n FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' AND (r.revision IS NULL OR r.revision<>m.answered_at)").bind(actor.sub,actor.sub).first()).n;
  return out({manager,pending,unread});}
+ if(request.method==='GET'&&new URL(request.url).searchParams.get('summary')==='1'){
+ const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson),pref=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first(),bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results,favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
+ return out({completed,reader:pref?{font:pref.font,theme:pref.theme,lastLesson:pref.last_lesson}:{font:17,theme:'auto',lastLesson:null},bookmarks,favorites,messages:[],questions:[],teacher:false,manager:false});}
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
  const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
  const receipts=(await db.prepare('SELECT message_id,revision FROM devotional_receipts WHERE uid=?').bind(actor.sub).all()).results;
- for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;}
+ for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;if(!manager&&m.kind==='prayer'){delete m.message;delete m.name;}}
  const preference=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first();
  const reader=preference?{font:preference.font,theme:preference.theme,lastLesson:preference.last_lesson}:{font:17,theme:'auto',lastLesson:null};
  const bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results;
