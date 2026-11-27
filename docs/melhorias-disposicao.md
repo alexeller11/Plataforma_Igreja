@@ -41,8 +41,6 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
 
 ## Pendências registradas
 
-- **Células:** cada data mostra um botão "Enviar PDFs" grande, visível só para quem envia as lições. Merece um
-  ajuste à parte.
 - **Versão exibida:** o app mostra sempre "3.97". A publicação automática não troca esse número; o que identifica
   a versão é o commit, em `deployment.json` no site.
 - **Arquivo sem uso:** `app/vendor/firebase-firestore-compat.js` (341 KB) não é carregado por nenhuma página.
@@ -55,6 +53,14 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
   - Colar a cifra num campo vazio preenche nome, artista e tom vazios a partir do topo do Cifra Club.
   - **Cuidado:** a linha "Tom:" precisa continuar no texto, porque a checagem de tom (`cifra-tone.js`) depende
     dela. O capotraste é lido por `cifraSyncSource`.
+
+- **Células, commit `ac7b141`:**
+  - terça sem lição vira uma linha, com a data à esquerda e "Enviar PDFs" à direita: de 132px para 66px por terça,
+    com 7 datas na primeira tela em vez de 3;
+  - terças que já têm lição não mudam;
+  - sai o "IEB Interlagos" repetido no topo.
+
+  Só abaixo de 700px.
 
 ## Decisões anteriores (contexto)
 
