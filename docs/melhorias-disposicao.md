@@ -71,8 +71,14 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
   - a barra de baixo é um bloco de 560px centralizado.
 
   O celular não muda.
-- **Próximo passo possível:** aproveitar a largura em telas com muito conteúdo. Exemplo: o culto em duas colunas,
-  com o repertório à esquerda e roupa e equipe à direita.
+- **Etapa 2, commit `7d560c0`:** culto em duas colunas, a partir de 1100px.
+  - O repertório fica à esquerda; resumo, roupa, revisão, equipe e demais seções ficam à direita.
+  - Cada música ocupa uma linha de 60px (antes 132px), com o "Remover do culto" virando ×. A remoção continua
+    pedindo confirmação.
+  - A barra "Entrar no Palco" fica centralizada.
+  - A tela do culto caiu de ~2.160px para ~1.200px.
+
+  Entre 1000 e 1100px o culto continua na coluna única.
 
 ## Decisões anteriores (contexto)
 
