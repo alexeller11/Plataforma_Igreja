@@ -664,3 +664,24 @@ html body #pg-cultos .agenda-kind{grid-column:1/-1}
 html body #pg-cultos .agenda-team::after{content:" ·"}
 html body #pg-cultos .agenda-team,html body #pg-cultos .agenda-repertoire{margin:0!important}
 }
+
+/* Etapa 4 (disposição): tela do culto no celular. Nome e data já estão no topo, então o cabeçalho
+   repetido some; o repertório vem logo após o resumo (antes vinha depois da roupa, a ~430px);
+   cada música fica numa linha só, com o "Remover do culto" virando um × (continua pedindo confirmação). */
+@media (max-width:700px){
+html body:has(.topbar.in-service) #pg-service:not(.hidden){display:flex;flex-direction:column}
+html body:has(.topbar.in-service) #pg-service > *{order:10}
+html body:has(.topbar.in-service) #pg-service > .service-heading{display:none}
+html body:has(.topbar.in-service) #pg-service > .pastoral-card{order:1}
+html body:has(.topbar.in-service) #pg-service > .experience-summary{order:2;margin-bottom:12px!important;padding:10px 14px!important}
+html body:has(.topbar.in-service) #pg-service > .service-repertoire{order:3}
+html body:has(.topbar.in-service) #pg-service > .flow-approval{order:4}
+html body:has(.topbar.in-service) #pg-service > .wardrobe-card{order:5}
+html body #pg-service .song-item{flex-wrap:nowrap!important;align-items:center;min-height:0!important;padding:8px 6px 8px 10px!important;gap:6px!important;margin-bottom:6px!important}
+html body #pg-service .song-item .song-meta{min-width:0;flex:1}
+html body #pg-service .song-item .song-acts{gap:2px!important;flex:none}
+html body #pg-service .song-item .song-acts button{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+html body #pg-service .service-remove-song{flex:0 0 38px!important;width:38px!important;min-height:38px!important;height:38px;margin:0!important;padding:0!important;font-size:0!important;border-radius:10px!important}
+html body #pg-service .service-remove-song::before{content:"×";font-size:20px;line-height:1}
+html body #pg-service .ux-repertoire-tip{font-size:12px;margin-bottom:8px!important}
+}
