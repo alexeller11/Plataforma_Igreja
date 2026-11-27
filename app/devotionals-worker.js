@@ -21,6 +21,8 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  db.prepare("CREATE TABLE IF NOT EXISTS devotional_reader(uid TEXT PRIMARY KEY,font INTEGER NOT NULL DEFAULT 17,theme TEXT NOT NULL DEFAULT 'auto',last_lesson TEXT)"),
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_bookmarks(uid TEXT NOT NULL,lesson TEXT NOT NULL,section INTEGER NOT NULL,fraction REAL NOT NULL,updated_at TEXT NOT NULL,PRIMARY KEY(uid,lesson))'),
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_favorites(uid TEXT NOT NULL,lesson TEXT NOT NULL,PRIMARY KEY(uid,lesson))')]);
+ const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;
+ if(!columns.some(c=>c.name==='recipient_group')){try{await db.prepare("ALTER TABLE devotional_messages ADD COLUMN recipient_group TEXT NOT NULL DEFAULT 'legacy'").run();}catch(e){const checked=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(!checked.some(c=>c.name==='recipient_group'))throw e;}}
  if(request.method==='GET'&&new URL(request.url).searchParams.get('alerts')==='1'){
  const pending=manager?(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' ").first()).n:0;
  const unread=(await db.prepare("SELECT count(*) AS n FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' AND (r.revision IS NULL OR r.revision<>m.answered_at)").bind(actor.sub,actor.sub).first()).n;
@@ -31,14 +33,14 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
- const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at,recipient_group FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at,recipient_group FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
  const receipts=(await db.prepare('SELECT message_id,revision FROM devotional_receipts WHERE uid=?').bind(actor.sub).all()).results;
  for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;if(!manager&&m.kind==='prayer'){delete m.message;delete m.name;}}
  const preference=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first();
  const reader=preference?{font:preference.font,theme:preference.theme,lastLesson:preference.last_lesson}:{font:17,theme:'auto',lastLesson:null};
  const bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results;
  const favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
- return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites});}
+ return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites,deliveryMode:'test'});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
  if(body.action==='reader-settings'){
  if(!Number.isInteger(body.font)||body.font<16||body.font>25||!['auto','light','dark','sepia'].includes(body.theme))return out({error:'Preferência de leitura inválida.'},400);
@@ -66,9 +68,10 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(typeof body.completed!=='boolean')return out({error:'Progresso inválido.'},400);
  await (body.completed?db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) VALUES(?,?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson,new Date().toISOString()):db.prepare('DELETE FROM devotional_progress WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
  if(body.action==='message'){
- if(!['question','prayer'].includes(body.kind)||typeof body.message!=='string'||!body.message.trim()||body.message.length>1000)return out({error:'Escreva uma mensagem de até 1.000 caracteres.'},400);
+ if(!['adolescentes','jovens','juniores'].includes(body.group))return out({error:'Escolha seu grupo.'},400);
+ if(!['question','prayer','vent'].includes(body.kind)||typeof body.message!=='string'||!body.message.trim()||body.message.length>1000)return out({error:'Escreva uma mensagem de até 1.000 caracteres.'},400);
  const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_messages WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 mensagens hoje. Aguarde para enviar mais.'},429);
- await db.prepare('INSERT INTO devotional_messages(id,uid,name,lesson,kind,message,created) VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(),actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.kind,body.message.trim(),new Date().toISOString()).run();return out({ok:true});}
+ await db.prepare('INSERT INTO devotional_messages(id,uid,name,lesson,kind,message,created,recipient_group) VALUES(?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(),actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.kind,body.message.trim(),new Date().toISOString(),body.group).run();return out({ok:true,deliveryMode:'test'});}
  if(body.action==='question'){
  if(typeof body.question!=='string'||!body.question.trim()||body.question.length>500)return out({error:'Use uma pergunta de até 500 caracteres.'},400);
  const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_questions WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 perguntas hoje. Aguarde para enviar mais.'},429);
