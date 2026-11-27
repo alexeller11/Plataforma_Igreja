@@ -23,7 +23,7 @@ e valem só abaixo de 700px de largura. No computador a aparência não muda.
 - **O principal primeiro:** o que a pessoa veio fazer aparece sem rolar. Exemplos: a próxima escala e os
   ministérios; no culto, o repertório.
 - **Listas compactas:** uma linha por item, com cerca de 60px. Botões de toque com no mínimo 38px.
-- **Um botão cheio por tela** (etapa 5, em andamento). As demais ações ficam leves.
+- **Um botão cheio por tela.** As demais ações ficam leves (lilás claro, sem borda, 40px).
 
 ## Etapas publicadas
 
@@ -33,18 +33,11 @@ e valem só abaixo de 700px de largura. No computador a aparência não muda.
 | 2. Tela de Ministérios | `5fcbb9f` | Ordem: saudação → próxima escala → avisos → **ministérios** → devocional → instalar o app. Ministérios em lista de linhas (antes eram quadrados de 166px). O cartão de avisos perde a frase de explicação. | Ministérios começavam a 1.316px → 602px; cada um ocupava 166px → 66px |
 | 3. Listas compactas | `dabb640` | Músicas e Agenda com linhas mais baixas. Topos dessas telas mais baixos; sai a frase "Seus próximos compromissos no louvor." | Música 80px → 59px (4 → 6 na primeira tela); culto 101px → 65px (3 → 4) |
 | 4. Tela do culto | `50c143e` | Sai o cabeçalho que repetia nome e data. Ordem: tema pastoral → resumo → **repertório** → revisão → roupa → equipe. Cada música numa linha; "Remover do culto" vira `×` (continua pedindo confirmação). O cartão de revisão passa a se chamar "Revisão do repertório" (`team-flow.js`). | Repertório começava a 427px → 78px; música 132–174px → 58–102px (2 → 5 na primeira tela) |
+| 5. Botões com hierarquia | `2149fc7` | Um botão cheio por tela; secundários largos viram botões leves (lilás claro, sem borda, 40px). "Continuar leitura" deixa de competir com "Ver meu culto e cifras". No culto, "＋ Adicionar música" e "Baixar repertório" lado a lado. Só dentro das telas (`.page`); janelas de login e conta não mudam. | Secundários: caixas de 48px com borda, mesmo peso dos cartões → 40px leves; Ministérios tinha 2 botões cheios → 1 |
 
 ## Em andamento
 
-**Etapa 5. Botões com hierarquia.** Por enquanto só em prévia, não publicada.
-
-- **Regra:** um botão cheio por tela. Os secundários largos e com borda passam a botões leves, com fundo lilás
-  bem claro, sem borda e 40px de altura.
-- **Exemplos:** "Ver meu desafio do dia", "Abrir central de avisos", "Ver culto da noite" e
-  "Copiar texto para projeção".
-- **Ministérios:** "Continuar leitura" deixa de competir com "Ver meu culto e cifras".
-- **Culto:** "＋ Adicionar música" e "Baixar repertório" ficam lado a lado.
-- **Escopo:** só dentro das telas (`.page`). Janelas de login e conta não mudam.
+Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/11/2026.
 
 ## Pendências registradas
 
