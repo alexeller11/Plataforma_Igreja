@@ -1,4 +1,4 @@
-/* Reference layout: orange masthead, clear cards and four mobile sections. IEBI content and identity. */
+/* Reference layout: IEBI masthead, clear cards and four mobile sections. IEBI content and identity. */
 let teenView='today';
 const teenIcons={today:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/>',days:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>',reminder:'<path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 9H3c0-2 3-2 3-9m4 12h4"/>',talk:'<path d="M21 11a9 9 0 0 1-9 9H4l-2 2 1-7a9 9 0 1 1 18-4z"/>'};
 function teenMasthead(title,kicker='IEBI · ADOLESCENTES',reference=''){return `<header class="teen-ref-hero"><img src="/ieb-interlagos.png" width="568" height="335" alt="IEB Interlagos"><div><span>${esc(kicker)}</span><h2>${esc(title)}</h2>${reference?'<p>'+esc(reference)+'</p>':''}</div></header>`;}
