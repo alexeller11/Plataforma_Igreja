@@ -14,13 +14,19 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  await db.batch([
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_progress(uid TEXT NOT NULL,lesson TEXT NOT NULL,completed_at TEXT NOT NULL,PRIMARY KEY(uid,lesson))'),
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_questions(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL DEFAULT \'\',created TEXT NOT NULL,answered_at TEXT)'),
- db.prepare('CREATE INDEX IF NOT EXISTS devotional_questions_owner ON devotional_questions(uid,created)')]);
+ db.prepare('CREATE INDEX IF NOT EXISTS devotional_questions_owner ON devotional_questions(uid,created)'),
+ db.prepare("CREATE TABLE IF NOT EXISTS devotional_messages(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,kind TEXT NOT NULL,message TEXT NOT NULL,answer TEXT NOT NULL DEFAULT '',created TEXT NOT NULL,answered_at TEXT)"),
+ db.prepare('CREATE INDEX IF NOT EXISTS devotional_messages_owner ON devotional_messages(uid,created)')]);
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
- const phone=String(env.DEVOTIONAL_CONTACT_PHONE||'').replace(/\D/g,'');
- return out({completed,questions,teacher,contact: /^55\d{10,11}$/.test(phone)?'https://wa.me/'+phone:null});}
+ const messages=(await (manager?db.prepare('SELECT id,name,lesson,kind,message,answer,created FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,kind,message,answer,created FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ return out({completed,questions,teacher,manager,messages});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='answer-message'){
+ if(!manager)return out({error:'Somente Alex pode responder a estas mensagens.'},403);
+ if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
+ const result=await db.prepare('UPDATE devotional_messages SET answer=?,answered_at=? WHERE id=?').bind(body.answer.trim(),new Date().toISOString(),body.id).run();return result.meta.changes?out({ok:true}):out({error:'Mensagem não encontrada.'},404);}
  if(body.action==='answer'){
  if(!teacher)return out({error:'Somente professores vinculados podem responder.'},403);
  if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
@@ -29,6 +35,10 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(body.action==='progress'){
  if(typeof body.completed!=='boolean')return out({error:'Progresso inválido.'},400);
  await (body.completed?db.prepare('INSERT INTO devotional_progress(uid,lesson,completed_at) VALUES(?,?,?) ON CONFLICT(uid,lesson) DO NOTHING').bind(actor.sub,body.lesson,new Date().toISOString()):db.prepare('DELETE FROM devotional_progress WHERE uid=? AND lesson=?').bind(actor.sub,body.lesson)).run();return out({ok:true});}
+ if(body.action==='message'){
+ if(!['question','prayer'].includes(body.kind)||typeof body.message!=='string'||!body.message.trim()||body.message.length>1000)return out({error:'Escreva uma mensagem de até 1.000 caracteres.'},400);
+ const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_messages WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 mensagens hoje. Aguarde para enviar mais.'},429);
+ await db.prepare('INSERT INTO devotional_messages(id,uid,name,lesson,kind,message,created) VALUES(?,?,?,?,?,?,?)').bind(crypto.randomUUID(),actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.kind,body.message.trim(),new Date().toISOString()).run();return out({ok:true});}
  if(body.action==='question'){
  if(typeof body.question!=='string'||!body.question.trim()||body.question.length>500)return out({error:'Use uma pergunta de até 500 caracteres.'},400);
  const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_questions WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 perguntas hoje. Aguarde para enviar mais.'},429);
