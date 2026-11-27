@@ -5,6 +5,6 @@ if(!health.ok || (await health.json()).ok!==true)throw Error('Worker não respon
 const home=await fetch(origin+'/',{cache:'no-store'});
 const html=await home.text();
 if(!home.ok||/CONFIGURE_LOCALLY/.test(html)||!html.includes('firebase.initializeApp'))throw Error('Configuração do frontend inválida');
-const sw=await fetch(origin+'/sw.js',{cache:'no-store'});const text=await sw.text();
-if(!sw.ok||!text.includes(expected.slice(0,12)))throw Error('Cache do service worker não corresponde ao commit');
+let cacheConfirmed=false;for(let i=0;i<12;i++){const sw=await fetch(origin+'/sw.js',{cache:'no-store'});const text=await sw.text();if(sw.ok&&text.includes(expected.slice(0,12))){cacheConfirmed=true;break;}await new Promise(resolve=>setTimeout(resolve,5000));}
+if(!cacheConfirmed)throw Error('Cache do service worker não corresponde ao commit');
 console.log('Frontend, Worker e cache conferidos sem consultar cadastros.');
