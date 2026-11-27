@@ -312,7 +312,7 @@ function installPlatform(){const ua=navigator.userAgent||'';const ios=/iPhone|iP
 function installHintHidden(kind){try{const at=Number(localStorage.getItem('louvor_hint_'+kind)||0);return at&&Date.now()-at<30*864e5;}catch{return false;}}
 function installHintHide(kind){try{localStorage.setItem('louvor_hint_'+kind,String(Date.now()));}catch{}document.querySelector('.install-card[data-kind="'+kind+'"]')?.remove();}
 async function installRun(){if(!installPromptEvent)return;installPromptEvent.prompt();const choice=await installPromptEvent.userChoice.catch(()=>null);installPromptEvent=null;if(choice?.outcome==='accepted')installHintHide('install');else churchRender();}
-function installCopyLink(){copyText(location.origin+'/','Link copiado! Abra o Safari e cole na barra de endereço.');}
+function installCopyLink(){copyText('https://iebi.pages.dev/','Link copiado! Abra o Safari e cole na barra de endereço.');}
 const INSTALL_ICON_SHARE='<svg class="install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
 const INSTALL_ICON_ADD='<svg class="install-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>';
 const INSTALL_ICON_MENU='<svg class="install-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>';

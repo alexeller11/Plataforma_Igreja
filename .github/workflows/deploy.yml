@@ -2,7 +2,7 @@ name: Publicar IEBI
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'scripts/**', 'package*.json', '.github/workflows/deploy.yml']
+    paths: ['app/**', 'scripts/**', 'hosting/**', 'package*.json', '.github/workflows/deploy.yml', '.github/scripts/build-iebi.mjs']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,20 +31,30 @@ jobs:
       - name: Instalar ferramenta fixada
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Testar permissões e alertas do backup
-        run: node scripts/test-backup-health.cjs && node scripts/test-group-connection.cjs && node scripts/test-devotionals.cjs && node scripts/test-html.cjs && node scripts/test-devotional-month.cjs && node scripts/test-workspace.cjs && node scripts/test-devotional-offline.cjs && node scripts/test-devotional-reference.cjs && node scripts/test-devotional-tabs.cjs && node scripts/test-cifra-tone.cjs && node scripts/test-smart-paste.cjs && node scripts/test-ui-consistency.cjs && node scripts/test-devotional-youth.cjs && node scripts/test-devotional-transfer.cjs
+        run: node scripts/test-backup-health.cjs && node scripts/test-group-connection.cjs && node scripts/test-devotionals.cjs && node scripts/test-html.cjs && node scripts/test-devotional-month.cjs && node scripts/test-workspace.cjs && node scripts/test-devotional-offline.cjs && node scripts/test-devotional-reference.cjs && node scripts/test-devotional-tabs.cjs && node scripts/test-cifra-tone.cjs && node scripts/test-smart-paste.cjs && node scripts/test-ui-consistency.cjs && node scripts/test-devotional-youth.cjs && node scripts/test-devotional-transfer.cjs && node scripts/test-iebi-proxy.cjs
       - name: Gerar pacote e conferir sintaxe
         env:
           IEBI_BUILD_CONFIG: ${{ secrets.IEBI_BUILD_CONFIG }}
-        run: node scripts/build.mjs
+        run: node scripts/build.mjs && node .github/scripts/build-iebi.mjs
       - name: Publicar no projeto existente
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_SEND_METRICS: 'false'
         run: npx --no-install wrangler pages deploy dist --project-name ministeriolouvor --branch main --commit-hash "$GITHUB_SHA"
+      - name: Publicar no novo endereço, usando os mesmos dados
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: npx --no-install wrangler pages deploy dist-iebi --project-name iebi --branch main --commit-hash "$GITHUB_SHA"
       - name: Conferir publicação
+        run: node scripts/verify.mjs
+      - name: Conferir novo endereço
+        env:
+          IEBI_VERIFY_ORIGIN: https://iebi.pages.dev
         run: node scripts/verify.mjs
       - name: Limpar pacote temporário
         if: always()
-        run: rm -rf dist
+        run: rm -rf dist dist-iebi
 

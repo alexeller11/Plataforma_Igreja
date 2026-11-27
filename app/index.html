@@ -1986,7 +1986,7 @@ function authErrorMessage(err){
   if(code.includes('too-many-requests'))return 'Muitas tentativas seguidas. Aguarde alguns minutos e tente novamente.';
   if(code.includes('popup-blocked'))return 'O navegador bloqueou a janela do Google. Permita pop-ups para este site.';
   if(code.includes('web-storage-unsupported')||code.includes('operation-not-supported'))return 'Este navegador está bloqueando o armazenamento do login (modo privado ou navegador interno). Abra no Chrome ou Safari normal.'+authShortCode(err);
-  if(code.includes('unauthorized-domain'))return 'Este endereço não está autorizado no login. Use https://ministeriolouvor.pages.dev.'+authShortCode(err);
+  if(code.includes('unauthorized-domain'))return 'Este endereço não está autorizado no login. Use https://iebi.pages.dev.'+authShortCode(err);
   if(code.includes('account-exists-with-different-credential'))return 'Este email já existe com outro método de entrada. Entre pelo método usado antes.';
   return 'Não foi possível concluir. Confira os dados e tente novamente.'+authShortCode(err);
 }
@@ -2151,7 +2151,7 @@ function whatsappScaleText(member,service){
   const d=fmtDate(service.date);
   const role=ROLE_LABEL[member.role]||member.role||'ministério';
   const period=servicePeriodLabel(service.type);
-  const url=`${location.origin}${location.pathname}?setlist=${service.id}`;
+  const url='https://iebi.pages.dev/?setlist='+encodeURIComponent(service.id);
   return `${member.name}, você está escalado(a) para ${role} no ${service.type}, ${d.full}${period?' '+period:''}.\n\nConfirme sua presença no app Louvor:\n${url}`;
 }
 function openScaleWhatsApp(sid,memberKeyValue){
@@ -3007,7 +3007,7 @@ ${members.map(m=>{const st=memberStatus(s,m);return`<div class="member">
   <div style="flex:1"><div style="font-weight:600">${m.name}</div><div class="role">${ROLE_LABEL[m.role]||m.role||'Outro'}</div></div>
   <span class="status ${st}">${statusLabel[st]||st}</span>
 </div>`;}).join('')}`:''}
-<div class="footer">Gerado pelo Louvor · Repertório — ministeriolouvor.pages.dev</div>
+<div class="footer">Gerado pela IEBI · Repertório — iebi.pages.dev</div>
 <button class="print-btn" onclick="window.print()">🖨 Imprimir / Salvar como PDF</button>
 </body></html>`);
   w.document.close();
@@ -3495,7 +3495,7 @@ function metroToggle(){
 /* ════════════ LINK DE CONVITE ════════════ */
 function shareSetlist(sid){
   const s=state.services.find(x=>x.id===sid); if(!s)return;
-  const url=`${location.origin}${location.pathname}?setlist=${sid}`;
+  const url='https://iebi.pages.dev/?setlist='+encodeURIComponent(sid);
   if(navigator.share){
     navigator.share({title:`Setlist — ${s.type}`,text:`Setlist do culto:\n${url}`,url})
       .catch(err=>{if(err?.name!=='AbortError')copyLink(url);});
