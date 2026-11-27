@@ -62,6 +62,18 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
 
   Só abaixo de 700px.
 
+## Computador
+
+- **Etapa 1, commit `637f87e`:** antes tudo se esticava a ~1.300px de largura (linhas, cartões e botões de ponta a
+  ponta) e a barra de baixo atravessava a tela. Agora, a partir de 1000px:
+  - o conteúdo fica numa coluna centralizada de até 760px;
+  - o topo acompanha essa largura;
+  - a barra de baixo é um bloco de 560px centralizado.
+
+  O celular não muda.
+- **Próximo passo possível:** aproveitar a largura em telas com muito conteúdo. Exemplo: o culto em duas colunas,
+  com o repertório à esquerda e roupa e equipe à direita.
+
 ## Decisões anteriores (contexto)
 
 - **Confirmação de presença:** foi desligada durante a fase de teste (chave `PRESENCE_ON` em `index.html`).
