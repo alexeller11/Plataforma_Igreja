@@ -43,15 +43,18 @@ Nenhuma etapa em andamento. As 5 etapas do plano inicial foram publicadas em 27/
 
 - **Células:** cada data mostra um botão "Enviar PDFs" grande, visível só para quem envia as lições. Merece um
   ajuste à parte.
-- **Cifra, o "ajuste 43" da cópia antiga:** existia só na pasta local antiga (v3.64) e não está neste repositório.
-  - A busca no Cifra Club e no YouTube usava o nome e o artista digitados no editor.
-  - Ao colar uma cifra, o app preenchia sozinho nome, artista, tom e capo.
-
-  Precisa ser refeito aqui, se ainda for desejado.
 - **Versão exibida:** o app mostra sempre "3.97". A publicação automática não troca esse número; o que identifica
   a versão é o commit, em `deployment.json` no site.
 - **Arquivo sem uso:** `app/vendor/firebase-firestore-compat.js` (341 KB) não é carregado por nenhuma página.
 - **Token de publicação:** a credencial do Cloudflare usada pelo GitHub vence em 26/11/2027.
+
+## Outras melhorias publicadas
+
+- **Ajuste 43 (cifra), commit `ae6fa4f`:** refeito sobre o código atual em `app/cifra-import.js`.
+  - "Abrir no Cifra Club" e "Buscar no YouTube ↗" usam o nome e o artista digitados.
+  - Colar a cifra num campo vazio preenche nome, artista e tom vazios a partir do topo do Cifra Club.
+  - **Cuidado:** a linha "Tom:" precisa continuar no texto, porque a checagem de tom (`cifra-tone.js`) depende
+    dela. O capotraste é lido por `cifraSyncSource`.
 
 ## Decisões anteriores (contexto)
 
