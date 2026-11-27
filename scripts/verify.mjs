@@ -1,5 +1,6 @@
-const expected=process.env.GITHUB_SHA;let ok=false;for(let i=0;i<12;i++){const r=await fetch('https://ministeriolouvor.pages.dev/deployment.json?t='+Date.now(),{cache:'no-store'});if(r.ok){try{if((await r.json()).commit===expected){ok=true;break;}}catch{}}await new Promise(resolve=>setTimeout(resolve,5000));}if(!ok)throw Error('Commit publicado ainda não confirmado');console.log('Commit confirmado em produção.');
-const origin='https://ministeriolouvor.pages.dev';
+const origin=process.env.IEBI_VERIFY_ORIGIN||'https://ministeriolouvor.pages.dev';
+if(!['https://ministeriolouvor.pages.dev','https://iebi.pages.dev'].includes(origin))throw Error('Destino de verificação inválido');
+const expected=process.env.GITHUB_SHA;let ok=false;for(let i=0;i<12;i++){const r=await fetch(origin+'/deployment.json?t='+Date.now(),{cache:'no-store'});if(r.ok){try{if((await r.json()).commit===expected){ok=true;break;}}catch{}}await new Promise(resolve=>setTimeout(resolve,5000));}if(!ok)throw Error('Commit publicado ainda não confirmado');console.log('Commit confirmado em produção.');
 const health=await fetch(origin+'/api/connection-check',{cache:'no-store'});
 if(!health.ok || (await health.json()).ok!==true)throw Error('Worker não respondeu ao teste de conexão');
 const home=await fetch(origin+'/',{cache:'no-store'});
