@@ -596,3 +596,18 @@ html body #app #pg-inicio .church-ministries button[data-radio] .radio-home-play
 .devotional-contact-actions{display:grid;gap:12px;margin-block:16px}.devotional-contact-actions button{white-space:normal;min-height:48px;text-align:center}#devotionalMessageForm[hidden]{display:none}.devotional-message-text{white-space:pre-wrap}.devotional-reading h2{font-size:24px;line-height:1.25}.devotional-reading p{font-size:17px}#devotionalBody textarea:focus{outline:3px solid var(--p);outline-offset:2px}
 
 #devotionalAlertBell{min-width:44px;min-height:44px;white-space:nowrap}#devotionalAlertBell[hidden]{display:none}.devotional-alert-card{border-left:4px solid var(--p);margin:16px 0}.devotional-alert-card h2{font-size:20px}.devotional-alert-card p{margin:12px 0}@media(max-width:480px){.topbar:has(#devotionalAlertBell:not([hidden])) #churchMinistriesBack span:last-child{display:none}.topbar:has(#devotionalAlertBell:not([hidden])) #churchMinistriesBack{min-width:44px;padding-inline:10px}.topbar:has(#devotionalAlertBell:not([hidden]))>div{min-width:0}}
+
+/* Etapa 1 (disposição): topo enxuto no celular. IA e avisos viram botões quadrados só com ícone,
+   para o título caber inteiro; no culto o ‹ do topo volta para a Agenda, no lugar do logo e da linha "‹ Agenda". */
+html body .topbar{gap:6px}
+html body .topbar .tb-right{gap:4px}
+html body .topbar .tb-title-wrap{min-width:0;flex:1}
+html body .topbar .ai-top-btn{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;gap:0;font-size:0;justify-content:center;border-radius:12px}
+html body .topbar .ai-top-btn span{font-size:17px}
+html body .topbar #devotionalAlertBell{position:relative;width:40px;min-width:40px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0}
+html body .topbar #devotionalAlertBell[hidden]{display:none}
+html body .topbar #devotionalAlertBell svg{width:20px;height:20px}
+html body .topbar #devotionalAlertBell span{position:absolute;top:3px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;font-size:10px;line-height:16px;background:var(--p);color:#fff;font-weight:800}
+html body .topbar.in-service .header-brand{display:none}
+html body .topbar.in-service #churchMinistriesBack span:last-child{display:none}
+body:has(.topbar.in-service) #pg-service .service-back{display:none}
