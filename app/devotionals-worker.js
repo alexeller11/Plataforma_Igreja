@@ -16,13 +16,24 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  db.prepare('CREATE TABLE IF NOT EXISTS devotional_questions(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,question TEXT NOT NULL,answer TEXT NOT NULL DEFAULT \'\',created TEXT NOT NULL,answered_at TEXT)'),
  db.prepare('CREATE INDEX IF NOT EXISTS devotional_questions_owner ON devotional_questions(uid,created)'),
  db.prepare("CREATE TABLE IF NOT EXISTS devotional_messages(id TEXT PRIMARY KEY,uid TEXT NOT NULL,name TEXT NOT NULL,lesson TEXT NOT NULL,kind TEXT NOT NULL,message TEXT NOT NULL,answer TEXT NOT NULL DEFAULT '',created TEXT NOT NULL,answered_at TEXT)"),
- db.prepare('CREATE INDEX IF NOT EXISTS devotional_messages_owner ON devotional_messages(uid,created)')]);
+ db.prepare('CREATE INDEX IF NOT EXISTS devotional_messages_owner ON devotional_messages(uid,created)'),
+ db.prepare('CREATE TABLE IF NOT EXISTS devotional_receipts(uid TEXT NOT NULL,message_id TEXT NOT NULL,revision TEXT NOT NULL,PRIMARY KEY(uid,message_id))')]);
+ if(request.method==='GET'&&new URL(request.url).searchParams.get('alerts')==='1'){
+ const pending=manager?(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' ").first()).n:0;
+ const unread=(await db.prepare("SELECT count(*) AS n FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' AND (r.revision IS NULL OR r.revision<>m.answered_at)").bind(actor.sub,actor.sub).first()).n;
+ return out({manager,pending,unread});}
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
- const messages=(await (manager?db.prepare('SELECT id,name,lesson,kind,message,answer,created FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,kind,message,answer,created FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ const receipts=(await db.prepare('SELECT message_id,revision FROM devotional_receipts WHERE uid=?').bind(actor.sub).all()).results;
+ for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;}
  return out({completed,questions,teacher,manager,messages});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='read-message'){
+ if(typeof body.id!=='string'||typeof body.revision!=='string')return out({error:'Pedido inválido.'},400);
+ const row=await db.prepare("SELECT answered_at FROM devotional_messages WHERE id=? AND uid=? AND answer<>''").bind(body.id,actor.sub).first();if(!row)return out({error:'Mensagem não encontrada.'},404);if(row.answered_at!==body.revision)return out({error:'A resposta mudou. Atualize a conversa.'},409);
+ await db.prepare('INSERT INTO devotional_receipts(uid,message_id,revision) VALUES(?,?,?) ON CONFLICT(uid,message_id) DO UPDATE SET revision=excluded.revision').bind(actor.sub,body.id,body.revision).run();return out({ok:true});}
  if(body.action==='answer-message'){
  if(!manager)return out({error:'Somente Alex pode responder a estas mensagens.'},403);
  if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
