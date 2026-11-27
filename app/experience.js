@@ -101,7 +101,7 @@ mobileAccount=function(){experienceAccountBase();const page=document.getElementB
 if(appReady)rerender();
 
 /* Mobile reading area and unobstructed list actions. */
-function experienceListAction(pageId,label,action){const page=document.getElementById(pageId);if(!page||!canEdit()||page.querySelector('.list-create-action'))return;const button=document.createElement('button');button.className='btn ghost list-create-action';button.textContent=label;button.setAttribute('onclick',action);const heading=page.querySelector(pageId==='pg-cultos'?'.agenda-heading':'h2');if(heading)heading.after(button);}
+function experienceListAction(pageId,label,action){const page=document.getElementById(pageId);if(!page||!canEdit()||page.querySelector('.list-create-action'))return;const button=document.createElement('button');button.className='btn ghost list-create-action';button.textContent=label;button.setAttribute('onclick',action);const heading=page.querySelector(pageId==='pg-cultos'?'.agenda-heading':'h2');if(!heading)return;if(pageId==='pg-cultos'){const copy=document.createElement('div');copy.className='agenda-heading-copy';while(heading.firstChild)copy.append(heading.firstChild);heading.append(copy,button);}else heading.after(button);}
 const experienceListAgendaBase=renderCultos;
 renderCultos=function(...args){experienceListAgendaBase(...args);experienceListAction('pg-cultos','＋ Novo culto','modalNovoCulto()');};
 const experienceListMusicBase=renderBiblioteca;
