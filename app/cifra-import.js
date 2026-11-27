@@ -59,3 +59,56 @@ saveSong=function(song){
  if(prefix)cifraSyncSource(prefix);
  return sourceSaveBase(song);
 };
+
+/* Ajuste 43 (refeito em 27/11/2026 sobre o código atual):
+   - "Abrir no Cifra Club" e "Buscar no YouTube" usam o nome e o artista DIGITADOS (antes usava só o nome salvo,
+     então numa música nova a busca ia vazia). Se a música já tem link de referência salvo, ele é usado.
+   - Ao colar a cifra num campo vazio, o topo copiado do Cifra Club preenche nome, artista e tom que estiverem vazios.
+     A linha "Tom:" FICA no texto: a checagem de tom (cifra-tone.js) depende dela. O capotraste já é lido por
+     cifraSyncSource. Só as linhas de nome/artista acima de "Tom:" saem do texto da cifra.
+   O app nunca baixa nada do site: a pessoa copia e cola. */
+const CIFRA_FIELDS={nm:{title:'nmTitle',artist:'nmArtist',key:'nmKey',text:'nmChord',yt:'nmYt'},imp:{title:'impTitle',artist:'impArtist',key:'impKey',text:'impText',yt:'impYoutube'}};
+function cifraParseHeader(text){
+ const lines=String(text||'').replace(/\r/g,'').split('\n'),out={text:''},drop=new Set();
+ const tomAt=lines.slice(0,12).findIndex(l=>/^\s*tom\s*:\s*[A-G]/i.test(l));
+ if(tomAt>=0){
+  const m=lines[tomAt].match(/^\s*tom\s*:\s*([A-G](?:#|b)?m?)(?![a-z])/i);
+  if(m)out.key=m[1][0].toUpperCase()+m[1].slice(1);
+  const before=lines.slice(0,tomAt).map((l,i)=>({t:l.trim(),i})).filter(x=>x.t);
+  const plain=x=>x.t.length<=80&&!/^[\[{(]/.test(x.t)&&!/capo|tom\s*:/i.test(x.t)&&!(typeof isChordLine==='function'&&isChordLine(x.t));
+  if(before.length&&before.length<=2&&before.every(plain)){out.title=before[0].t;if(before[1])out.artist=before[1].t;before.forEach(x=>drop.add(x.i));}
+ }
+ out.text=lines.filter((_,i)=>!drop.has(i)).join('\n').replace(/^\s*\n+/,'');
+ return out;
+}
+function cifraApplyPaste(prefix,text){
+ const f=CIFRA_FIELDS[prefix],el=id=>document.getElementById(id),info=cifraParseHeader(text),filled=[];
+ const fill=(id,value,label)=>{const input=el(id);if(input&&value&&!input.value.trim()){input.value=value;filled.push(label);}};
+ fill(f.title,info.title,'nome');fill(f.artist,info.artist,'artista');fill(f.key,info.key,'tom '+info.key);
+ const field=el(f.text);if(field)field.value=info.text||text;
+ return filled;
+}
+function cifraPasteMessage(filled){return 'Texto colado.'+(filled.length?' Preenchi: '+filled.join(', ')+'.':'')+' Confira as linhas, os acordes, o tom e o capotraste antes de salvar.';}
+function cifraQuery(prefix,song){const f=CIFRA_FIELDS[prefix],v=id=>(document.getElementById(id)?.value||'').trim();return [v(f.title)||song?.title||'',v(f.artist)||song?.artist||''].join(' ').trim();}
+function cifraSearch(prefix,site,id){
+ const song=id?byId(id):null,q=cifraQuery(prefix,song);
+ if(site==='cifra'){const saved=normalizeImportUrl(document.getElementById('impUrl')?.value||song?.sourceUrl||'');if(!saved&&!q)return mobileNotice('Escreva o nome da música primeiro.');window.open(saved||'https://www.cifraclub.com.br/?q='+encodeURIComponent(q),'_blank','noopener');return;}
+ if(!q)return mobileNotice('Escreva o nome da música primeiro.');
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(q),'_blank','noopener');
+}
+function cifraYoutubeButton(prefix,id){const input=document.getElementById(CIFRA_FIELDS[prefix].yt);if(!input||document.getElementById(prefix+'YtSearch'))return;input.insertAdjacentHTML('afterend',`<button id="${prefix}YtSearch" class="btn ghost sm cifra-yt-search" type="button" onclick="cifraSearch('${prefix}','youtube',${jsArg(id||'')})">Buscar no YouTube ↗</button>`);}
+function cifraSearchLink(prefix,id){const link=document.querySelector('#sheet .cifra-paste-guide a.btn');if(!link||link.dataset.typedSearch)return;link.dataset.typedSearch='1';link.addEventListener('click',e=>{e.preventDefault();cifraSearch(prefix,'cifra',id);});}
+function cifraWatchPaste(prefix){
+ const field=document.getElementById(CIFRA_FIELDS[prefix].text);if(!field||field.dataset.smartPaste)return;field.dataset.smartPaste='1';
+ field.addEventListener('paste',e=>{if(field.value.trim())return;const text=e.clipboardData?.getData('text/plain')||'';if(!text.trim())return;e.preventDefault();const filled=cifraApplyPaste(prefix,text);cifraPastePreview(prefix);mobileCaptureDraft();const status=document.getElementById(prefix+'PasteStatus');if(status)status.textContent=cifraPasteMessage(filled);});
+}
+cifraPaste=async function(prefix){
+ const field=document.getElementById(CIFRA_FIELDS[prefix].text),status=document.getElementById(prefix+'PasteStatus');if(!field)return;
+ try{if(!navigator.clipboard?.readText)throw Error('clipboard');const text=await navigator.clipboard.readText();if(!text.trim())throw Error('empty');if(!field.isConnected)return;const filled=cifraApplyPaste(prefix,text);cifraPastePreview(prefix);mobileCaptureDraft();if(status)status.textContent=cifraPasteMessage(filled);field.focus();}
+ catch{if(field.isConnected){field.focus();if(status)status.textContent='Toque e segure no campo da cifra e escolha Colar. O texto atual foi mantido.';}}
+};
+function cifraSmartEditor(prefix,id){cifraSearchLink(prefix,id);cifraWatchPaste(prefix);cifraYoutubeButton(prefix,id);}
+const smartNewSongBase=modalNovaMusica;
+modalNovaMusica=function(id){const result=smartNewSongBase(id);setTimeout(()=>cifraSmartEditor('nm',id),0);return result;};
+const smartImportBase=modalImportCifra;
+modalImportCifra=function(id){const result=smartImportBase(id);setTimeout(()=>cifraSmartEditor('imp',id),0);return result;};
