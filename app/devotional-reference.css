@@ -7,3 +7,7 @@
 .teen-reference-active #pg-inicio .btn.p{background:#302b49!important;color:#111!important;border-color:#302b49!important;box-shadow:none!important}.teen-reference-active #pg-inicio .btn.ghost{background:#fff!important;color:#222!important;border-color:#dedbd7!important}.teen-reference-active #pg-inicio .teen-share{color:#222!important;background:#fff!important}
 
 .teen-reference-active .topbar #topTitle,.teen-reference-active .topbar #topSub,.teen-reference-active .topbar{color:#fff!important}.teen-ref-hero,.teen-ref-hero h2,.teen-ref-hero p{color:#fff!important}.teen-reference-active #pg-inicio .btn.p,.teen-reference-page .teen-completed button{color:#fff!important}.teen-reference-page .teen-reading-section h3:before,.teen-ref-section h3{border-color:#5bbf9b}.teen-reference-page .teen-reading-section h3:before{background:#5bbf9b}.teen-local-nav [aria-current=page]{color:#302b49}.teen-ref-progress progress{accent-color:#5bbf9b}
+
+.teen-reading-time{display:block;font-size:11px;font-weight:500;text-transform:none;margin-top:8px}.teen-finish-challenge{padding:16px;border-left:4px solid #5bbf9b;background:#e6f5ed;border-radius:10px;color:#302b49!important}.teen-refresh-note{font-size:12px;padding:10px 14px;color:#555;background:#eeebf5;border-radius:12px}.teen-reference-active .topbar{min-height:60px}.teen-reference-active .topbar #topTitle{font-size:14px!important}.teen-reference-active .topbar #topSub{font-size:11px!important}
+
+.teen-ready-status{color:#23674b;font-size:12px;margin:0 0 16px;padding:8px 12px;background:#e6f5ed;border-radius:10px}
