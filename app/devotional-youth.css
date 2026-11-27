@@ -2,3 +2,6 @@
 html body #app #devotionalBody .youth-group[aria-pressed=true]{background:#efecfa!important;border:2px solid #6653c7!important;box-shadow:inset 4px 0 #6653c7!important;color:#302b49!important}
 html body #app #devotionalBody .youth-group span{color:#5d596d!important}
 html body #app #devotionalBody .youth-test-note{background:#f0edf8!important;color:#302b49!important;border-left-color:#5bbf9b!important}
+
+/* Public devotional entry has no ministry navigation; account sign-in remains available. */
+html body.youth-guest #app .topbar #churchMinistriesBack{display:none!important}
