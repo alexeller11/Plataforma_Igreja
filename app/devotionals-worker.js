@@ -18,7 +18,8 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
- return out({completed,questions,teacher});}
+ const phone=String(env.DEVOTIONAL_CONTACT_PHONE||'').replace(/\D/g,'');
+ return out({completed,questions,teacher,contact: /^55\d{10,11}$/.test(phone)?'https://wa.me/'+phone:null});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
  if(body.action==='answer'){
  if(!teacher)return out({error:'Somente professores vinculados podem responder.'},403);
