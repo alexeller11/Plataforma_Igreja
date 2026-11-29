@@ -5,7 +5,7 @@ const db={prepare(sql){let args=[];return{bind(...v){args=v;return this;},async 
 let actor=null,approved=['leader@test.invalid','second@test.invalid'];
 const c={Response,URL,console,Date,d1Identity:async()=>actor,membershipConfirmedActor:a=>a.email_verified===true,manager:a=>a.email==='manager@test.invalid',actorEmail:a=>a.email,loadPermissions:async()=>({cells:approved})};
 vm.createContext(c);vm.runInContext(fs.readFileSync('app/cells-text-worker.js','utf8').replaceAll('export ',''),c);
-const worker=fs.readFileSync('app/_worker.js','utf8');vm.runInContext(worker.slice(worker.indexOf('async function cellsAccess'),worker.indexOf('/* Ajuste 36:',worker.indexOf('async function cellsAccess'))),c);
+const worker=fs.readFileSync('app/_worker.js','utf8');assert(worker.includes('path.startsWith("/api/celulas/texto/")')); vm.runInContext(worker.slice(worker.indexOf('async function cellsAccess'),worker.indexOf('/* Ajuste 36:',worker.indexOf('async function cellsAccess'))),c);
 const env={LOUVOR_DB:db,PUSH_STORE:{delete:async()=>{}}};
 function call(method='GET',body,origin='https://test.invalid'){return c.handleCells(new Request('https://test.invalid/api/celulas/texto/'+id,{method,headers:{Origin:origin},body:body?JSON.stringify(body):undefined}),env);}
 const payload={revision:0,text:'Texto reconhecido de uma lição para compartilhar.',engine:'test',pageCount:2,ocr:true};

@@ -1320,7 +1320,7 @@ var push_worker_302_entry_default = { async fetch(request, env, ctx) {
     if (isEbdOnly(actor)) return Response.json({error:"Acesso limitado a EBD Adolescentes."}, {status:403});
   }
   if (path === "/api/ebd") return handleEbd(request, env, d1Identity);
-  if (path === "/api/celulas" || path.startsWith("/api/celulas/arquivo/")) return handleCells(request, env);
+  if (path === "/api/celulas" || path.startsWith("/api/celulas/arquivo/") || path.startsWith("/api/celulas/texto/")) return handleCells(request, env);
   if (path === "/api/ministerio") return handleMinistry(request, env);
   if (path.startsWith("/api/data/")) return handleData(request, env, d1Identity);
   if (path.startsWith("/api/push/")) return pushApi(request, env);
