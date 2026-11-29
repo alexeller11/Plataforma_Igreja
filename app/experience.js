@@ -510,7 +510,7 @@ function cellsLessonHtml(lines){
 async function cellsRead(id){const f=(cellsData?.files||[]).find(x=>x.id===id);if(!f)return;
  cellsReading=id;try{history.pushState({...history.state,cellsReader:id},'',location.hash);}catch{}window.scrollTo(0,0);
  delete cellsReadErrors[id];
- if(cellsSavedText(id)){churchRender();return;}
+ if(cellsSavedText(id)&&!navigator.onLine){churchRender();return;}
  churchRender();
  try{await cellsPrepare(id);}
  catch(err){console.warn('cells read',err);cellsReadErrors[id]=`<p class="hint">${navigator.onLine?'Não foi possível preparar a leitura agora. '+esc(err?.message||''):'Sem internet. Esta lição ainda não foi aberta neste aparelho; abra com internet uma vez para ela ficar disponível offline.'}</p>`;}

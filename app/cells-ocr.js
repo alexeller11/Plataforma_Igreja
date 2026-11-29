@@ -115,7 +115,7 @@ cellsPrepare=function(id,options={}){
    job.loading=lib.getDocument({url:'/api/celulas/arquivo/'+encodeURIComponent(id),httpHeaders:{Authorization:'Bearer '+token},verbosity:0,isEvalSupported:false});
    pdf=await cellsOcrTimed(job,job.loading.promise,60000);job.total=pdf.numPages;
    if(pdf.numPages>80)throw Error('Este PDF tem mais de 80 páginas. Use uma lição menor para a leitura.');
-   if(!record||record.total!==pdf.numPages)record={key:cacheKey,total:pdf.numPages,pages:[],complete:false};
+   if(!record||record.total!==pdf.numPages)record={key:cacheKey,total:pdf.numPages,pages:[],complete:false,cloudRevision:options.cloudRevision};
    let saved=true;
    for(let p=1;p<=pdf.numPages;p++){
     cellsOcrCheck(job);job.page=p;
@@ -135,7 +135,7 @@ cellsPrepare=function(id,options={}){
    const text=record.pages.map(p=>p.text).join('\n\n');
    if(text.replace(/[^\p{L}\p{N}]/gu,'').length<5)throw Error('Não consegui reconhecer texto legível neste PDF. Confira a imagem original e tente novamente.');
    const html=cellsLessonHtml(text.split(/\r?\n/));
-   record.html=html;record.complete=true;record.ocr=record.pages.some(p=>p.source==='ocr');
+   record.html=html;record.text=text;record.complete=true;record.ocr=record.pages.some(p=>p.source==='ocr');
    saved=await cellsOcrCache('put',cacheKey,record);const localSaved=cellsSaveText(id,html);
    cellsOcrProgress(job,(record.ocr?'Texto reconhecido automaticamente · confira com o original. ':'Texto do PDF preparado. ')+(saved||localSaved?'Salvo neste aparelho; não precisa processar novamente.':'Não foi possível guardar neste aparelho; a leitura está disponível nesta sessão.'),100);
    return html;

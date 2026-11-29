@@ -1,3 +1,4 @@
+import {handleCellsText,cellsSharedRead,CELLS_TEXT_SCHEMA} from './cells-text-worker.js';
 import {ECOSYSTEM_HELP} from './assistant-guide.js';
 import {handleInbox} from './inbox-worker.js';
 import {handleDevotionals} from './devotionals-worker.js';
@@ -1388,7 +1389,10 @@ async function assistantCellsContext(request,env,value){
  const db=env.LOUVOR_DB,exists=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='cell_files'").first();
  const file=exists&&await db.prepare('SELECT id,name,date FROM cell_files WHERE id=?').bind(value.id).first();
  if(!file)return {status:404,error:'Essa lição não está mais disponível.'};
- return {context:{id:file.id,title:file.name,date:file.date,text:value.text.slice(0,24000),truncated:value.truncated===true||value.text.length>24000}};
+ const shared=await cellsSharedRead(env,file.id);
+ if(shared&&shared.revision>0&&!shared.text)return {status:409,error:'O gestor está refazendo esta lição. Abra a lição novamente para atualizar o texto antes de perguntar.'};
+ const text=shared?.text||value.text;
+ return {context:{id:file.id,title:file.name,date:file.date,text:text.slice(0,24000),truncated:text.length>24000||(!shared?.text&&value.truncated===true)}};
 }
 async function handleCells(request, env) {
   const url = new URL(request.url), headers = { "Cache-Control": "no-store" };
@@ -1397,6 +1401,7 @@ async function handleCells(request, env) {
     const access=await cellsAccess(request,env);if(access.error)return out({error:access.error},access.status);
     const {actor,editor}=access;
     const db = env.LOUVOR_DB;
+    if(url.pathname.startsWith("/api/celulas/texto/"))return handleCellsText(request,env,access);
     if (url.pathname.startsWith("/api/celulas/arquivo/")) {
       const id = url.pathname.slice("/api/celulas/arquivo/".length);
       if (request.method !== "GET" || !/^[0-9a-f-]{36}$/.test(id)) return out({ error: "Arquivo não encontrado." }, 404);
@@ -1417,7 +1422,8 @@ async function handleCells(request, env) {
       const id = url.searchParams.get("id") || "";
       if (!/^[0-9a-f-]{36}$/.test(id)) return out({ error: "Arquivo inválido." }, 400);
       await db.prepare(cellsSchema).run();
-      await db.prepare("DELETE FROM cell_files WHERE id=?").bind(id).run();
+      await db.prepare(CELLS_TEXT_SCHEMA).run();
+      await db.batch([db.prepare("DELETE FROM cell_files WHERE id=?").bind(id),db.prepare("DELETE FROM cell_texts WHERE file_id=?").bind(id)]);
       await env.PUSH_STORE.delete("cell-file:" + id);
       return out({ ok: true });
     }
