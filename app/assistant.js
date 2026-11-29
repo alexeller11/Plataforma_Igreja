@@ -29,14 +29,14 @@ function aiCatalogue(q){const ranked=q?assistantLocal(q).map(x=>x.id):[],order=n
 function aiExamples(){const s=aiContext().service;return s?[`Monte um repertório para este culto${s.theme?' com o tema "'+s.theme+'"':''}`,'Sugira uma música de abertura','Que música combina para a ceia?']:['Músicas sobre gratidão','Músicas sobre o Espírito Santo','Como ativo as notificações?','Como monto a escala do meu ministério?'];}
 function aiOpen(q){if(!currentUser)return modalAccount();if(typeof q==='string'){aiDraftQuestion=q;aiReply=null;aiError='';}
  const s=aiContext().service;
- flowSheet('✦ Assistente IA',`<p class="hint">${s?'Você está no culto '+esc(s.title)+' de '+esc(fmtDate(s.date).full)+'. Peça músicas ou um repertório completo.':'Pergunte sobre as músicas do repertório, peça um repertório ou tire dúvidas sobre o app.'}</p><form onsubmit="event.preventDefault();aiAsk()"><div class="field"><label for="aiQuestionInput">Sua pergunta</label><textarea id="aiQuestionInput" rows="3" maxlength="500" oninput="aiDraftQuestion=this.value" placeholder="Ex.: músicas sobre fé para domingo à noite">${esc(aiDraftQuestion)}</textarea></div><div class="assistant-examples">${aiExamples().map(t=>`<button class="btn ghost sm" type="button" onclick="aiDraftQuestion=${jsArg(t)};document.getElementById('aiQuestionInput').value=aiDraftQuestion;aiAsk()">${esc(t)}</button>`).join('')}</div><button class="btn p full" type="submit" id="aiSend"${aiBusy?' disabled':''}>${aiBusy?'Pensando…':'Perguntar'}</button></form><div id="aiOutput" aria-live="polite">${aiOutputHtml()}</div><p class="hint ai-privacy">Vão para a IA (Google Gemini, plano gratuito): sua pergunta, o culto aberto e os títulos e trechos das músicas. Não vão contatos nem dados da equipe. A IA sugere; você confere antes de usar.</p>`);}
+ flowSheet('✦ Assistente IA',`<p class="hint">${s?'Você está no culto '+esc(s.title)+' de '+esc(fmtDate(s.date).full)+'. Pergunte sobre este culto ou qualquer área do app.':'Seu assistente para todo o ecossistema: ministérios, EBD, devocionais, Rádio 70x7 e uso do app.'}</p><form onsubmit="event.preventDefault();aiAsk()"><div class="field"><label for="aiQuestionInput">Sua pergunta</label><textarea id="aiQuestionInput" rows="3" maxlength="500" oninput="aiDraftQuestion=this.value" placeholder="Ex.: como preparo uma aula da EBD?">${esc(aiDraftQuestion)}</textarea></div><div class="assistant-examples">${aiExamples().map(t=>`<button class="btn ghost sm" type="button" onclick="aiDraftQuestion=${jsArg(t)};document.getElementById('aiQuestionInput').value=aiDraftQuestion;aiAsk()">${esc(t)}</button>`).join('')}</div><button class="btn p full" type="submit" id="aiSend"${aiBusy?' disabled':''}>${aiBusy?'Pensando…':'Perguntar'}</button></form><div id="aiOutput" aria-live="polite">${aiOutputHtml()}</div><p class="hint ai-privacy">Vão para a IA (Google Gemini, plano gratuito): sua pergunta, o culto aberto, títulos e trechos das músicas e o texto da lição da EBD aberta (até 6.000 caracteres). Escalas são consultadas no app. Contatos, orações, desabafos e conversas privadas não são enviados automaticamente. A IA sugere; você confere antes de usar.</p>`);}
 function aiOutputHtml(){if(aiBusy)return '<p class="hint" role="status">Pensando…</p>';if(aiError)return `<p class="hint" role="alert">${esc(aiError)}</p>`;if(!aiReply)return '';
  const cards=aiReply.songs.map(r=>{const s=byId(r.id);if(!s)return '';return `<article class="card assistant-result">${r.part?`<div class="home-section-label">${esc(r.part)}</div>`:''}<h3>${esc(s.title)}</h3><p class="hint">${esc(s.artist||'Artista não informado')} · Tom ${esc(s.key||'não informado')}</p>${r.reason?`<p>${esc(r.reason)}</p>`:''}<button class="btn ghost full" type="button" onclick="openSongModal(${jsArg(s.id)})">Abrir cifra</button></article>`;}).join('');
  return `${aiReply.answer?`<div class="card ai-answer">${esc(aiReply.answer).replace(/\n/g,'<br>')}</div>`:''}${cards}${aiReply.model==='reserva'?'<p class="hint">Resposta da IA reserva: o Gemini não respondeu agora.</p>':aiReply.model==='local'?'<p class="hint">Busca sem IA, por palavras.</p>':''}${!aiReply.answer&&!cards?'<p class="hint">Não encontrei nada para essa pergunta. Tente com outras palavras.</p>':''}`;}
 function aiRender(){const o=document.getElementById('aiOutput');if(o)o.innerHTML=aiOutputHtml();const b=document.getElementById('aiSend');if(b){b.disabled=aiBusy;b.textContent=aiBusy?'Pensando…':'Perguntar';}}
 async function aiAsk(){if(aiBusy||!currentUser)return;const input=document.getElementById('aiQuestionInput');if(input)aiDraftQuestion=input.value;const q=String(aiDraftQuestion||'').trim();if(!q)return mobileNotice('Escreva sua pergunta.');
  aiBusy=true;aiError='';aiReply=null;aiRender();const owner=currentUser.uid;
- try{const serviceAnswer=aiServiceAnswer(q);if(serviceAnswer!==null){aiReply={answer:serviceAnswer,songs:[],model:'dados'};return;}const scaleAnswer=await aiScaleAnswer(q);if(scaleAnswer!==null){aiReply={answer:scaleAnswer,songs:[],model:'dados'};return;}if(!navigator.onLine)throw Error('Sem internet.');const token=await currentUser.getIdToken();
+ try{const ecosystemAnswer=typeof aiEcosystemAnswer==='function'?await aiEcosystemAnswer(q):null;if(currentUser?.uid!==owner)return;if(ecosystemAnswer!==null){aiReply={answer:ecosystemAnswer,songs:[],model:'dados'};return;}const serviceAnswer=aiServiceAnswer(q);if(serviceAnswer!==null){aiReply={answer:serviceAnswer,songs:[],model:'dados'};return;}const scaleAnswer=await aiScaleAnswer(q);if(currentUser?.uid!==owner)return;if(scaleAnswer!==null){aiReply={answer:scaleAnswer,songs:[],model:'dados'};return;}if(!navigator.onLine)throw Error('Sem internet.');const token=await currentUser.getIdToken();
   const r=await fetch('/api/assistente',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({question:q,context:aiContext(),songs:aiCatalogue(q)}),signal:AbortSignal.timeout(50000)});
   const data=await r.json().catch(()=>({}));if(!r.ok)throw Error((data.error||'A IA não respondeu.')+(data.geminiProblem?' Detalhe: '+data.geminiProblem:''));
   if(currentUser?.uid!==owner)return;aiReply={answer:String(data.answer||''),songs:(Array.isArray(data.songs)?data.songs:[]).filter(x=>byId(x.id)),model:data.model};}
@@ -52,18 +52,18 @@ if(appReady)rerender();
 
 async function aiScaleAnswer(question){
  const q=question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
- if(!/escala|escalad/.test(q)||!/domingo/.test(q))return null;
+ if(!/escala|escalad/.test(q)||/como.*(?:mont|cri|cadastr|alter|edit)|montar|criar|cadastrar|alterar|editar/.test(q))return null;
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
  const date=new Date(today+'T12:00:00Z');
  date.setUTCDate(date.getUTCDate()+(7-date.getUTCDay())%7);
- const sunday=date.toISOString().slice(0,10);
+ const sunday=typeof aiQuestionDay==='function'?aiQuestionDay(q):date.toISOString().slice(0,10);
  let services=state.services.filter(s=>s.date===sunday&&!s.archived);
- if(/noite/.test(q))services=services.filter(s=>parseInt(s.time||'0')>=12);
- if(/manha/.test(q))services=services.filter(s=>parseInt(s.time||'0')<12);
- if(!services.length)return 'Não encontrei culto cadastrado para domingo, '+fmtDate(sunday).full+'.';
- const communication=/comunicacao|storymaker|fotografia|datashow/.test(q);
+ if(/noite/.test(q))services=services.filter(s=>parseInt(s.time||'0')>=12||/noite/i.test(s.type||''));
+ if(/manha/.test(q))services=services.filter(s=>parseInt(s.time||'0')<12&&!/noite/i.test(s.type||''));
+ if(!services.length)return 'Não encontrei culto cadastrado para '+fmtDate(sunday).full+'.';
+ const ministry=/\bsom\b/.test(q)?'som':/comunicacao|storymaker|fotografia|datashow/.test(q)?'comunicacao':/pastoral/.test(q)?'pastoral':/juniores/.test(q)?'juniores':/jovens/.test(q)?'jovens':/adolescentes/.test(q)?'adolescentes':null;const communication=!!ministry;
  let doc;
- if(communication){try{doc=await ministryApi('comunicacao');}catch{return 'Não consegui consultar a escala de Comunicação agora. Confira sua conexão e tente novamente.';}}
+ if(communication){try{doc=await ministryApi(ministry);}catch{return 'Não consegui consultar a escala desse ministério agora. Confira sua conexão e tente novamente.';}}
  return services.map(service=>{
    const heading=(service.title||service.type||'Culto')+' · '+churchServiceWhen(service);
    if(communication){const slots=doc.scales?.[service.id]||{};return heading+'\n'+doc.roles.map(role=>role+' · '+((slots[role]||[]).join(', ')||'A definir')).join('\n');}
@@ -75,15 +75,15 @@ async function aiScaleAnswer(question){
 function aiServiceAnswer(question){
  const q=question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const clothes=/roupa|paleta|vestir|cores/.test(q), songs=/quais.*music|que.*music|repertorio.*(domingo|culto)|tocaremos|vamos tocar/.test(q);
- if(!clothes&&!songs)return null;
- if(songs&&!clothes&&!/domingo|hoje|culto|tocaremos|vamos tocar/.test(q))return null;
+ const theme=/tema|texto biblico|pregacao/.test(q)&&/culto|domingo|hoje|amanha|quarta/.test(q);if(!clothes&&!songs&&!theme)return null;
+ if(songs&&!clothes&&!/domingo|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado|culto|tocaremos|vamos tocar/.test(q))return null;
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
  let services=[];
- if(!/domingo|hoje/.test(q)&&route==='service'&&openSvcId)services=state.services.filter(s=>s.id===openSvcId);
+ if(!/domingo|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado/.test(q)&&route==='service'&&openSvcId)services=state.services.filter(s=>s.id===openSvcId);
  else{
    const date=new Date(today+'T12:00:00Z');
    if(!/hoje/.test(q))date.setUTCDate(date.getUTCDate()+(7-date.getUTCDay())%7);
-   const day=date.toISOString().slice(0,10);
+   const day=typeof aiQuestionDay==='function'?aiQuestionDay(q):date.toISOString().slice(0,10);
    services=state.services.filter(s=>s.date===day&&!s.archived);
    if(!services.length)return 'Não encontrei culto cadastrado para '+fmtDate(day).full+'.';
  }
@@ -94,7 +94,7 @@ function aiServiceAnswer(question){
  return services.map(service=>{
    const lines=[(service.title||service.type||'Culto')+' · '+churchServiceWhen(service)];
    if(songs){const list=serviceSongs(service);lines.push('Músicas'+(list.length?'\n'+list.map((song,i)=>(i+1)+'. '+song.title).join('\n'):' · Repertório ainda não cadastrado.'));}
-   if(clothes){const colors=wardrobeColors(service);lines.push('Roupas · '+(colors.length?colors.map(c=>c.name).join(', '):'Paleta ainda não definida.'));if(service.wardrobe?.note)lines.push('Orientação · '+service.wardrobe.note);}
+   if(theme){const p=service.pastoral||{};lines.push('Tema · '+(p.theme||'Ainda não definido.'));if(p.verse)lines.push('Texto bíblico · '+p.verse);if(p.note)lines.push('Orientação · '+p.note);}if(clothes){const colors=wardrobeColors(service);lines.push('Roupas · '+(colors.length?colors.map(c=>c.name).join(', '):'Paleta ainda não definida.'));if(service.wardrobe?.note)lines.push('Orientação · '+service.wardrobe.note);}
    return lines.join('\n');
  }).join('\n\n');
 }

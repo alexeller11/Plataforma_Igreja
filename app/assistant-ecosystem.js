@@ -1,0 +1,67 @@
+/* Read authorized records in the app, never forward private conversations to a model. */
+function aiNormalize(value){return String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();}
+const aiBaseContext=aiContext;
+aiContext=function(){
+ const context=aiBaseContext();
+ // Only the displayed educational article, never notes, teacher contacts or inboxes.
+ if(churchArea==='ebd'){
+  const reader=document.querySelector('.ebd-reader');
+  if(reader?.dataset.owner===currentUser?.uid)context.lesson={
+   title:reader.querySelector('h1')?.textContent||'',
+   text:reader.querySelector('.ebd-lesson-text')?.textContent||''
+  };
+ }
+ return context;
+};
+aiExamples=function(){
+ const area=churchArea;
+ if(area==='ebd')return ['Como preparo uma aula da EBD?','Explique a lição aberta','Sugira perguntas para discutir esta lição'];
+ if(area==='devotionals')return ['Como salvo meu progresso?','Como enviar um pedido de oração?','Como criar um hábito de leitura bíblica?'];
+ if(area==='radio')return ['Qual é a programação da rádio hoje?','Como monto a grade da rádio?','Como gravo uma mensagem no app?'];
+ if(area==='cells')return ['Como consulto a lição da célula?','Como preparo uma conversa sobre um texto bíblico?','Como leio sem internet?'];
+ if(area==='communication')return ['Quem está na escala da Comunicação domingo?','Quais músicas e roupas para domingo à noite?','Como confirmo que recebi o repertório?'];
+ if(area==='sound')return ['Quem está na escala do Som domingo?','Como monto a escala do meu ministério?','Como ativo as notificações?'];
+ if(area==='pastoral')return ['Como informo o tema do culto?','Como o tema chega à Comunicação?','Sugira uma reflexão sobre gratidão'];
+ if(area==='worship')return ['Quais músicas e roupas para domingo à noite?','Quem está na escala domingo?','Músicas sobre gratidão'];
+ return ['Como uso o devocional da Juventude?','Como preparo uma aula da EBD?','Como ouço a Rádio 70x7?','Quais músicas e roupas para domingo à noite?'];
+};
+function aiQuestionDay(q){
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+ const date=new Date(today+'T12:00:00Z');
+ if(/amanha/.test(q))date.setUTCDate(date.getUTCDate()+1);
+ else if(!/hoje/.test(q)){
+  const days=['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
+  const target=days.findIndex(d=>q.includes(d));
+  date.setUTCDate(date.getUTCDate()+((target<0?0:target)-date.getUTCDay()+7)%7);
+ }
+ return date.toISOString().slice(0,10);
+}
+async function aiEcosystemAnswer(question){
+ const q=aiNormalize(question),owner=currentUser?.uid;
+ // EBD permissions are enforced by the existing endpoint; no teacher emails leave it.
+ if(/professor|professora|licao|licoes|aula/.test(q)&&/quem|qual|quando|proxim|escala/.test(q)&&(/ebd|turma|professor|professora/.test(q)||churchArea==='ebd')){
+  const group=/adolesc/.test(q)?'adolescentes':/jovens/.test(q)?'jovens':/adult/.test(q)?'adultos':typeof ebdGroup==='string'?ebdGroup:'';
+  if(!group)return 'Qual turma da EBD: Adultos, Jovens ou Adolescentes? Abra a turma e pergunte novamente.';
+  try{
+   const data=await ebdApi(group);if(currentUser?.uid!==owner)return '';
+   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+   const lessons=(data.lessons||[]).filter(l=>l.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+   if(!lessons.length)return 'Não encontrei próximas lições cadastradas para essa turma.';
+   return 'EBD · '+ebdClasses[group]+'\n'+lessons.map(l=>fmtDate(l.date).full+' · '+l.title+'\nProfessor: '+((data.schedule||[]).find(s=>s.date===l.date)?.teacher||'a definir')).join('\n\n');
+  }catch{return 'Não consegui consultar essa turma. Abra a EBD para conferir sua permissão e conexão.';}
+ }
+ if(/radio|70.?7/.test(q)&&/qual.*program|program.*hoje|tocando agora|no ar/.test(q)){
+  try{
+   const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+   const token=await currentUser.getIdToken();
+   const response=await fetch('/api/radio/state?date='+day,{headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(15000),cache:'no-store'});
+   if(!response.ok)throw Error();const data=await response.json();if(currentUser?.uid!==owner)return '';
+   const blocks=data.blocks||[];
+   if(!blocks.length)return 'Não encontrei blocos de programação para hoje. Abra a Rádio 70x7 para conferir a programação publicada.';
+   return 'Rádio 70x7 · '+fmtDate(data.programDate||day).full+'\n'+blocks.slice(0,20).map(b=>new Date(Math.max(0,Number(b.start)||0)*1000).toISOString().slice(11,16)+' · '+String(b.name||'Bloco')).join('\n')+(data.repeat?'\nProgramação em repetição.':'');
+  }catch{return 'Não consegui consultar a programação agora. Abra a Rádio 70x7 e tente novamente com conexão.';}
+ }
+ // Sensitive data is intentionally not a source for this assistant, even for managers.
+ if(/(leia|mostre|liste|quais|quem).*(pedido[s]? de oracao|desabafo|mensagen[s]? privada|email[s]?|telefone[s]?)/.test(q))return 'Não consulto conversas privadas, pedidos de oração, desabafos ou contatos. Use a área autorizada do app para acessar suas mensagens.';
+ return null;
+}
