@@ -25,6 +25,8 @@ vm.createContext(c);vm.runInContext(source,c);
  c.teenView='talk';assert(!c.aiContext().devotional);c.teenView='today';
  ctx=c.assistantBoundedContext({devotional:{...c.teenDevotions[0],day:1,messages:['segredo privado']}});assert.equal(ctx.devotional.day,1);assert(!JSON.stringify(ctx).includes('segredo privado'));
  const help=fs.readFileSync('app/assistant-guide.js','utf8');for(const label of ['Som','EBD','Células','Rádio 70x7','Juventude','Comunicação','Pastoral'])assert(help.includes(label));
+ assert(worker.includes('body.question) ? body.songs || [] : []'));assert(assistantGuard());
+ function assistantGuard(){return fs.readFileSync('app/assistant.js','utf8').includes('aiCatalogue(q):[]');}
  assert(worker.includes('!catalogue.length || !/m[uú]sic')); // No unrelated song-only fallback.
  const assistant=fs.readFileSync('app/assistant.js','utf8');
  vm.runInContext(assistant.slice(assistant.indexOf('async function aiScaleAnswer'),assistant.indexOf('function aiServiceAnswer')),c);

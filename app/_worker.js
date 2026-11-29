@@ -1635,7 +1635,7 @@ async function handleAssistant(request, env) {
   if (typeof body?.question !== "string" || !body.question.trim() || body.question.length > 500) return responseJson({ error: "Escreva uma pergunta de at\xE9 500 caracteres." }, 400);
   let catalogue;
   try {
-    catalogue = assistantBoundedCatalogue(body.songs || []);
+    catalogue = assistantBoundedCatalogue(/m[uú]sic|repert[oó]rio|can[cç][aã]o|louvor|cifra/i.test(body.question) ? body.songs || [] : []);
   } catch {
     return responseJson({ error: "Repert\xF3rio inv\xE1lido." }, 400);
   }
