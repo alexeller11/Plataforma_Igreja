@@ -15,6 +15,10 @@ aiContext=function(){
   const d=teenDevotions[devotionalDay];
   if(d)context.devotional={day:devotionalDay+1,title:d.title,reading:d.reading,story:d.story||'',text:d.text,reflection:d.reflection,mission:d.mission,prayer:d.prayer};
  }
+ if(churchArea==='cells'&&typeof cellsReading==='string'&&cellsReading&&cellsOwner===currentUser?.uid&&cellsAllowed()){
+  const file=(cellsData?.files||[]).find(f=>f.id===cellsReading),text=aiCellsText(cellsReading);
+  if(file&&text)context.cells={id:file.id,text:text.slice(0,24000),truncated:text.length>24000};
+ }
  return context;
 };
 aiExamples=function(){
@@ -22,7 +26,7 @@ aiExamples=function(){
  if(area==='ebd')return ['Como preparo uma aula da EBD?','Explique a lição aberta','Sugira perguntas para discutir esta lição'];
  if(area==='devotionals')return ['Como salvo meu progresso?','Como enviar um pedido de oração?','Como criar um hábito de leitura bíblica?'];
  if(area==='radio')return ['Qual é a programação da rádio hoje?','Como monto a grade da rádio?','Como gravo uma mensagem no app?'];
- if(area==='cells')return ['Como consulto a lição da célula?','Como preparo uma conversa sobre um texto bíblico?','Como leio sem internet?'];
+ if(area==='cells')return ['Resuma a lição de Células aberta','Sugira perguntas para discutir esta lição','Como aplicamos esta lição durante a semana?'];
  if(area==='communication')return ['Quem está na escala da Comunicação domingo?','Quais músicas e roupas para domingo à noite?','Como confirmo que recebi o repertório?'];
  if(area==='sound')return ['Quem está na escala do Som domingo?','Como monto a escala do meu ministério?','Como ativo as notificações?'];
  if(area==='pastoral')return ['Como informo o tema do culto?','Como o tema chega à Comunicação?','Sugira uma reflexão sobre gratidão'];
@@ -73,4 +77,20 @@ async function aiEcosystemAnswer(question){
  // Sensitive data is intentionally not a source for this assistant, even for managers.
  if(/(leia|mostre|liste|quais|quem).*(pedido[s]? de oracao|desabafo|mensagen[s]? privada|email[s]?|telefone[s]?)/.test(q))return 'Não consulto conversas privadas, pedidos de oração, desabafos ou contatos. Use a área autorizada do app para acessar suas mensagens.';
  return null;
+}
+
+function aiCellsText(id){
+ const html=cellsSavedText(id);if(!html)return '';const box=document.createElement('div');box.innerHTML=html;
+ if(box.querySelector('.hint'))return '';return (box.innerText||box.textContent||'').trim();
+}
+async function aiPrepareCells(){
+ if(churchArea!=='cells'||!cellsReading)return;
+ const owner=currentUser?.uid,id=cellsReading;if(!owner||!cellsAllowed())throw Error('Seu acesso às Células precisa estar aprovado.');
+ // Refresh authorization even when the selected PDF has already been cached offline.
+ const data=await cellsApi('GET');if(currentUser?.uid!==owner)throw Error('A conta foi alterada.');
+ if(!(data.files||[]).some(f=>f.id===id))throw Error('Essa lição não está mais disponível.');
+ cellsData=data;cellsOwner=owner;
+ if(!cellsSavedText(id))await cellsPrepare(id);
+ if(currentUser?.uid!==owner||cellsReading!==id||churchArea!=='cells')throw Error('A lição ou a conta foi alterada. Pergunte novamente.');
+ if(!aiCellsText(id))throw Error('Este PDF não tem texto extraível; pode ser uma imagem digitalizada. Abra o original. A IA não recebeu conteúdo para analisar.');
 }
