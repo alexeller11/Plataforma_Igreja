@@ -1,0 +1,2 @@
+# Keep pinned OCR assets byte-for-byte identical for integrity checks on all OSes.
+app/vendor/tesseract-6.0.1/** -text
