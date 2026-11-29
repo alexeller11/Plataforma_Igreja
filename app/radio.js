@@ -1,6 +1,7 @@
 /* IEBI radio: persistent cloud library, daily UTC-03 schedule, local 48h audio cache. */
 (function(){
  let data=null,live=null,day=radioToday(),draft=[],repeat=false,version=0,dirty=false,busy=false,playing=false,activeId='',blobUrl='',sequence=0,clockOffset=0,loadedOwner='',internalPause=false,inGap=false;
+ window.radioUpdateBusy=()=>playing||busy||dirty||voice.pending||voice.saving||!!voice.blob||voice.recorder?.state==='recording';
  const audio=document.createElement('audio');audio.controls=true;audio.preload='metadata';audio.id='radioAudio';
  const player=document.createElement('aside');player.id='radioPlayer';player.hidden=true;player.setAttribute('aria-label','Player da Rádio 70x7');player.innerHTML='<div><strong>Rádio 70x7</strong><span id="radioNow"></span><button type="button" class="btn ghost sm" onclick="radioStop()">Parar</button></div>';player.append(audio);document.body.append(player);
  function radioToday(){return new Date(Date.now()-10800000).toISOString().slice(0,10);}

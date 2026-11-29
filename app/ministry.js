@@ -1,5 +1,5 @@
 /* Explicit source chord reference, mandatory sign-in and ministry calendar. */
-const MINISTRY_VERSION='3.98';
+const MINISTRY_VERSION='3.99';
 ROLE_LABEL.coordenacao='Coordenação';ROLE_ICONS.coordenacao='◎';ROLE_ORDER.unshift('coordenacao');
 ROLE_LABEL.violao_guitarra='Violão / guitarra';ROLE_ICONS.violao_guitarra='♩';ROLE_ORDER.push('violao_guitarra');
 const ministryLegacyKey=m=>`${m.role||'outro'}:${m.name||''}`;
@@ -58,11 +58,12 @@ for(const name of ['modalNovoCulto','modalEditCulto']){const original=window[nam
 /* Version checks do not reload forms or interrupt stage mode. */
 let ministryUpdateVersion=null,ministryUpdating=false;
 const updateBanner=document.createElement('div');updateBanner.id='ministryUpdate';updateBanner.hidden=true;updateBanner.setAttribute('role','status');document.body.append(updateBanner);
-function ministryUpdateVisible(){const stage=!!document.querySelector('#perf.open,#apres.open');updateBanner.hidden=!ministryUpdateVersion||stage;}
+function ministryUpdateVisible(){if(typeof appAutoCheck==='function'){updateBanner.hidden=true;return;}const stage=!!document.querySelector('#perf.open,#apres.open');updateBanner.hidden=!ministryUpdateVersion||stage;}
 function ministryNewerVersion(remote,local){const a=remote.split('.').map(Number),b=local.split('.').map(Number);for(let i=0;i<Math.max(a.length,b.length);i++){if((a[i]||0)!==(b[i]||0))return(a[i]||0)>(b[i]||0);}return false;}
-async function ministryCheckVersion(){if(ministryUpdating)return;try{const response=await fetch('/version.json?check='+Date.now(),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(typeof data.version!=='string'||!/^\d+\.\d+(?:\.\d+)?$/.test(data.version))return;if(ministryNewerVersion(data.version,MINISTRY_VERSION)){ministryUpdateVersion=data.version;updateBanner.innerHTML=`<span>Nova versão disponível</span><button class="btn p sm" onclick="ministryUpdateNow()">Atualizar</button><button class="btn ghost sm" onclick="this.parentElement.hidden=true">Depois</button>`;ministryUpdateVisible();}else{ministryUpdateVersion='';updateBanner.hidden=true;}}catch{}}
+async function ministryCheckVersion(){if(typeof appAutoCheck==='function')return appAutoCheck();if(ministryUpdating)return;try{const response=await fetch('/version.json?check='+Date.now(),{cache:'no-store'});if(!response.ok)return;const data=await response.json();if(typeof data.version!=='string'||!/^\d+\.\d+(?:\.\d+)?$/.test(data.version))return;if(ministryNewerVersion(data.version,MINISTRY_VERSION)){ministryUpdateVersion=data.version;updateBanner.innerHTML=`<span>Nova versão disponível</span><button class="btn p sm" onclick="ministryUpdateNow()">Atualizar</button><button class="btn ghost sm" onclick="this.parentElement.hidden=true">Depois</button>`;ministryUpdateVisible();}else{ministryUpdateVersion='';updateBanner.hidden=true;}}catch{}}
 
 async function ministryUpdateNow(){
+ if(typeof appAutoCheck==='function')return appAutoCheck(true);
  if(ministryUpdating)return;if(document.querySelector('#perf.open,#apres.open'))return mobileNotice('Saia do modo palco para atualizar.');
  mobileCaptureDraft();if(mobileDraftSession?.changed&&!mobileStore.get(mobileDraftSession.key,null))return mobileNotice('Não foi possível guardar o rascunho. Copie o texto antes de atualizar.');
  ministryUpdating=true;updateBanner.hidden=false;updateBanner.textContent='Baixando e instalando atualização… Mantenha o app aberto.';

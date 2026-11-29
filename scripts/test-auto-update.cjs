@@ -1,0 +1,22 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('app/auto-update.js','utf8'),local='a'.repeat(40),remote='b'.repeat(40),cacheName='louvor-v399-'+remote.slice(0,12);
+let now=100000,blocked=false,focused=false,radio=false,reloads=0,updates=0,media=[],race=false,metadata=remote,writeResolve;
+const session=new Map([['login-fixture','kept']]),events={};
+const c={console,Date:{now:()=>now},navigator:{onLine:true,serviceWorker:{addEventListener(){},getRegistration:async()=>({update:async()=>updates++}),controller:{postMessage:(msg,ports)=>{ports[0].postMessage({build:remote,cache:cacheName});ports[0].close();}}}},document:{visibilityState:'visible',activeElement:{matches:()=>focused},querySelector:()=>blocked?{}:null,querySelectorAll:()=>media,addEventListener:(name,fn)=>events[name]=fn},appReady:true,churchArea:'church',route:'inicio',mobileDraftSession:null,aiBusy:false,cellsOcrActive:null,cellsCloudTasks:new Map(),radioUpdateBusy:()=>radio,location:{reload:()=>reloads++},AbortSignal,Promise,MessageChannel:require('node:worker_threads').MessageChannel,setTimeout:(fn,ms)=>{const t=setTimeout(fn,ms);t.unref();return t;},clearTimeout,setInterval(){},addEventListener(){},sessionStorage:{getItem:k=>session.get(k)||null,setItem:(k,v)=>session.set(k,v)},caches:{keys:async()=>[cacheName,'iebi-radio-audio-v1'],open:async()=>({match:async()=>{if(race)events.pointerdown({type:'pointerdown'});return {};}})},fetch:async(input,options)=>{if(options?.method==='POST')return new Promise(resolve=>writeResolve=resolve);return{ok:true,json:async()=>({commit:metadata})};}};c.window=c;
+vm.createContext(c);vm.runInContext(source.replace('__IEB_BUILD_COMMIT__',local),c);const idle=()=>vm.runInContext('appAutoState.lastActivity=0',c);
+(async()=>{
+ idle();blocked=true;await c.appAutoCheck(true);assert.equal(updates,1);assert.equal(reloads,0);blocked=false;
+ for(const area of ['ebd','cells','devotionals','radio','communication']){c.churchArea=area;assert.equal(c.appAutoSafe(),false);}c.churchArea='church';
+ focused=true;assert.equal(c.appAutoSafe(),false);focused=false;radio=true;assert.equal(c.appAutoSafe(),false);radio=false;
+ media=[{paused:false,ended:false}];assert.equal(c.appAutoSafe(),false);media=[];
+ c.cellsOcrActive={done:false};assert.equal(c.appAutoSafe(),false);c.cellsOcrActive=null;c.aiBusy=true;assert.equal(c.appAutoSafe(),false);c.aiBusy=false;
+ c.mobileDraftSession={changed:true};assert.equal(c.appAutoSafe(),false);c.mobileDraftSession=null;
+ const field={matches:()=>true,isConnected:true,hidden:false,getClientRects:()=>[{}]};events.input({type:'input',target:field});idle();assert.equal(c.appAutoSafe(),false);field.isConnected=false;assert.equal(c.appAutoSafe(),true);
+ const write=c.fetch('/api/data',{method:'POST'});assert.equal(c.appAutoSafe(),false);writeResolve({ok:true});await write;assert.equal(c.appAutoSafe(),true);
+ race=true;await c.appAutoApply();assert.equal(reloads,0);race=false;idle();await c.appAutoApply();assert.equal(reloads,1);await c.appAutoApply();assert.equal(reloads,1);assert.equal(session.get('login-fixture'),'kept');
+ c.document.visibilityState='hidden';assert.equal(c.appAutoSafe(),false);c.document.visibilityState='visible';c.navigator.onLine=false;assert.equal(c.appAutoSafe(),false);c.navigator.onLine=true;
+ metadata=local;await c.appAutoCheck(true);assert.equal(vm.runInContext('appAutoState.pending',c),null);
+ assert(fs.readFileSync('app/index.html','utf8').includes('/auto-update.js'));assert(fs.readFileSync('app/sw.js','utf8').includes('/auto-update.js'));
+ assert(!source.includes('localStorage.clear'));assert(!source.includes('indexedDB.deleteDatabase'));assert(!source.includes('signOut'));
+ console.log('PASS: background download during use; only idle home reloads; stage/modal/edit/radio/media/OCR/AI/write/hidden/offline guards; recheck after async race; one reload per commit; rollback cancels pending build; no account or offline storage deletion.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

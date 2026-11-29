@@ -12,7 +12,7 @@
   if(!('serviceWorker' in navigator))throw Error('Este navegador não permite preparar o app offline. Use um navegador com suporte a aplicativos instaláveis.');
   await db.prepareOffline();
   let timer;try{await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('A instalação offline ainda não terminou. Aguarde um pouco com internet e tente novamente.')),15000);})]);}finally{clearTimeout(timer);}
-  const keys=await caches.keys(),activeKey=keys.filter(k=>k.startsWith('louvor-v398')).at(-1);if(!activeKey)throw Error('A atualização offline ainda está sendo instalada. Feche e reabra o app com internet e tente novamente.');
+  const keys=await caches.keys(),activeKey=keys.filter(k=>k.startsWith('louvor-v399')).at(-1);if(!activeKey)throw Error('A atualização offline ainda está sendo instalada. Feche e reabra o app com internet e tente novamente.');
   const cache=await caches.open(activeKey);for(const path of ['/index.html','/data-client.js','/experience.js','/vendor/firebase-auth-compat.js'])if(!await cache.match(path))throw Error('Faltam arquivos do app. Reabra com internet e tente novamente.');
   await devotionalOffline.prepare({silent:true});progress('Pronto para usar sem internet. 31 devocionais preparados. '+report()+' Mantenha sua conta conectada. Vídeos e IA precisam de internet.');mobileNotice('Download concluído. Cifras e escalas prontas para uso offline.');
  }catch(e){progress('Download não confirmado. '+(e.message||'Tente novamente com internet.'));mobileNotice(downloadMessage);}finally{preparing=false;progress(downloadMessage);}};
