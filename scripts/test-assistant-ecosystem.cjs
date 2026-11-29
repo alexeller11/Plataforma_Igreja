@@ -14,8 +14,16 @@ vm.createContext(c);vm.runInContext(source,c);
  assert.equal(await c.aiEcosystemAnswer('Explique Romanos 12'),null);
  for(const area of ['ebd','radio','sound','communication','cells','devotionals','pastoral','church']){c.churchArea=area;assert(c.aiExamples().length>=3);}
  const worker=fs.readFileSync('app/_worker.js','utf8');const bounded=worker.slice(worker.indexOf('function assistantBoundedContext'),worker.indexOf('async function geminiJson'));
- vm.runInContext(bounded,c);ctx=c.assistantBoundedContext({screen:'ebd',lesson:{title:'t'.repeat(500),text:'x'.repeat(10000),teacherEmail:'secret'},messages:['secret'],prayers:['secret'],contacts:['secret']});
- assert.equal(ctx.lesson.title.length,160);assert.equal(ctx.lesson.text.length,6000);assert(!JSON.stringify(ctx).includes('secret'));
+ vm.runInContext(bounded,c);ctx=c.assistantBoundedContext({screen:'ebd',lesson:{title:'t'.repeat(500),text:'x'.repeat(30000),teacherEmail:'secret'},messages:['secret'],prayers:['secret'],contacts:['secret']});
+ assert.equal(ctx.lesson.title.length,160);assert.equal(ctx.lesson.text.length,24000);assert(!JSON.stringify(ctx).includes('secret'));assert.equal(ctx.lesson.truncated,true);
+ assert.equal(await c.aiEcosystemAnswer('Qual é o objetivo desta lição?'),null);
+ assert.equal(await c.aiEcosystemAnswer('Quem foi Elimas nesta lição?'),null);
+ assert.equal(await c.aiEcosystemAnswer('Quais perguntas posso fazer aos alunos sobre esta lição?'),null);
+ c.churchArea='devotionals';c.teenView='today';c.devotionalDay=0;c.teenDevotions=[{title:'Leitura pública',reading:'2 Coríntios 1:3–7',mission:'Reserve cinco minutos',prayer:'Oração publicada'}];c.devotionalData={messages:[{message:'segredo privado'}],completed:['x']};
+ ctx=c.aiContext();assert.equal(ctx.devotional.title,'Leitura pública');assert(!JSON.stringify(ctx).includes('segredo privado'));
+ assert((await c.aiEcosystemAnswer('Qual é o desafio do devocional que estou lendo?')).includes('Reserve cinco minutos'));
+ c.teenView='talk';assert(!c.aiContext().devotional);c.teenView='today';
+ ctx=c.assistantBoundedContext({devotional:{...c.teenDevotions[0],day:1,messages:['segredo privado']}});assert.equal(ctx.devotional.day,1);assert(!JSON.stringify(ctx).includes('segredo privado'));
  const help=fs.readFileSync('app/assistant-guide.js','utf8');for(const label of ['Som','EBD','Células','Rádio 70x7','Juventude','Comunicação','Pastoral'])assert(help.includes(label));
  assert(worker.includes('!catalogue.length || !/m[uú]sic')); // No unrelated song-only fallback.
  const assistant=fs.readFileSync('app/assistant.js','utf8');

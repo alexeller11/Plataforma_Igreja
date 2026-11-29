@@ -8,8 +8,12 @@ aiContext=function(){
   const reader=document.querySelector('.ebd-reader');
   if(reader?.dataset.owner===currentUser?.uid)context.lesson={
    title:reader.querySelector('h1')?.textContent||'',
-   text:reader.querySelector('.ebd-lesson-text')?.textContent||''
+   text:reader.querySelector('.ebd-lesson-text')?.innerText||reader.querySelector('.ebd-lesson-text')?.textContent||''
   };
+ }
+ if(churchArea==='devotionals'&&typeof teenView!=='undefined'&&teenView==='today'&&typeof devotionalDay==='number'&&devotionalDay>=0){
+  const d=teenDevotions[devotionalDay];
+  if(d)context.devotional={day:devotionalDay+1,title:d.title,reading:d.reading,story:d.story||'',text:d.text,reflection:d.reflection,mission:d.mission,prayer:d.prayer};
  }
  return context;
 };
@@ -38,15 +42,20 @@ function aiQuestionDay(q){
 }
 async function aiEcosystemAnswer(question){
  const q=aiNormalize(question),owner=currentUser?.uid;
+ const devotion=aiContext().devotional;
+ if(devotion&&/qual.*desafio|qual.*leitura|qual.*titulo/.test(q)&&/devocional|lendo|leitura|dia/.test(q))return 'Dia '+devotion.day+' · '+devotion.title+'\n'+(/desafio/.test(q)?'Desafio · '+devotion.mission:/titulo/.test(q)?'': 'Leitura bíblica · '+devotion.reading);
+
  // EBD permissions are enforced by the existing endpoint; no teacher emails leave it.
- if(/professor|professora|licao|licoes|aula/.test(q)&&/quem|qual|quando|proxim|escala/.test(q)&&(/ebd|turma|professor|professora/.test(q)||churchArea==='ebd')){
+ if((/escala.*ebd|ebd.*escala/.test(q)||/professor|professora/.test(q)&&/quem|qual|quando|escala/.test(q)&&!/perguntas|atividade|dinamica|objetivo|explique/.test(q)||/(?:proxima[s]?.*(?:licao|licoes|aula)|(?:qual|quais).*(?:licao|licoes).*(?:domingo|hoje|amanha))/.test(q))&&(/ebd|turma|professor|professora/.test(q)||churchArea==='ebd')){
   const group=/adolesc/.test(q)?'adolescentes':/jovens/.test(q)?'jovens':/adult/.test(q)?'adultos':typeof ebdGroup==='string'?ebdGroup:'';
   if(!group)return 'Qual turma da EBD: Adultos, Jovens ou Adolescentes? Abra a turma e pergunte novamente.';
   try{
    const data=await ebdApi(group);if(currentUser?.uid!==owner)return '';
    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
-   const lessons=(data.lessons||[]).filter(l=>l.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
-   if(!lessons.length)return 'Não encontrei próximas lições cadastradas para essa turma.';
+   const reader=churchArea==='ebd'?document.querySelector('.ebd-reader'):null;
+   const selected=/desta|dessa|aberta/.test(q)&&reader?.dataset.owner===owner?reader.dataset.date:/domingo|hoje|amanha/.test(q)?aiQuestionDay(q):null;
+   const lessons=(data.lessons||[]).filter(l=>selected?l.date===selected:l.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+   if(!lessons.length)return 'Não encontrei lições cadastradas para essa turma e período.';
    return 'EBD · '+ebdClasses[group]+'\n'+lessons.map(l=>fmtDate(l.date).full+' · '+l.title+'\nProfessor: '+((data.schedule||[]).find(s=>s.date===l.date)?.teacher||'a definir')).join('\n\n');
   }catch{return 'Não consegui consultar essa turma. Abra a EBD para conferir sua permissão e conexão.';}
  }
