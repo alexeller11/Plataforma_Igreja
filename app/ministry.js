@@ -1,5 +1,5 @@
 /* Explicit source chord reference, mandatory sign-in and ministry calendar. */
-const MINISTRY_VERSION='3.97';
+const MINISTRY_VERSION='3.98';
 ROLE_LABEL.coordenacao='Coordenação';ROLE_ICONS.coordenacao='◎';ROLE_ORDER.unshift('coordenacao');
 ROLE_LABEL.violao_guitarra='Violão / guitarra';ROLE_ICONS.violao_guitarra='♩';ROLE_ORDER.push('violao_guitarra');
 const ministryLegacyKey=m=>`${m.role||'outro'}:${m.name||''}`;
@@ -77,7 +77,7 @@ async function ministryUpdateNow(){
   while(Date.now()<deadline){
    registration.waiting?.postMessage({type:'SKIP_WAITING'});
    const installed=await new Promise(resolve=>{const worker=navigator.serviceWorker.controller;if(!worker)return resolve(null);const channel=new MessageChannel(),t=setTimeout(()=>{channel.port1.close();resolve(null);},700);channel.port1.onmessage=e=>{clearTimeout(t);channel.port1.close();resolve(e.data?.version);};worker.postMessage({type:'GET_VERSION'},[channel.port2]);});
-   if(installed===version&&(await caches.keys()).includes('louvor-v'+version.replaceAll('.',''))){if(sessionStorage.getItem('iebi-last-update-reload')===version){ministryUpdateVersion='';ministryUpdating=false;updateBanner.textContent='A atualização já foi instalada. Feche e abra o app para concluir.';return;}sessionStorage.setItem('iebi-last-update-reload',version);mobileDraftSession=null;updateBanner.textContent='Atualização concluída. Reabrindo…';location.reload();return;}
+   if(installed===version&&(await caches.keys()).some(key=>key==='louvor-v'+version.replaceAll('.','')||key.startsWith('louvor-v'+version.replaceAll('.','')+'-'))){if(sessionStorage.getItem('iebi-last-update-reload')===version){ministryUpdateVersion='';ministryUpdating=false;updateBanner.textContent='A atualização já foi instalada. Feche e abra o app para concluir.';return;}sessionStorage.setItem('iebi-last-update-reload',version);mobileDraftSession=null;updateBanner.textContent='Atualização concluída. Reabrindo…';location.reload();return;}
    await new Promise(resolve=>setTimeout(resolve,250));
   }
   throw Error('A nova versão ainda não foi ativada. Feche e reabra o app com internet.');

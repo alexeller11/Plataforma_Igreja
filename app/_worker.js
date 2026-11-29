@@ -1308,7 +1308,7 @@ var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   if (path === '/api/inbox') return handleInbox(request,env,d1Identity,isEbdOnly);
   if (path === '/api/devocionais') return handleDevotionals(request,env,d1Identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor);
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
-  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"3.97",ok:true}, {headers:{"Cache-Control":"no-store"}});
+  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"3.98",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);
   if (path === "/api/account-area") {
     const actor = await d1Identity(request);
