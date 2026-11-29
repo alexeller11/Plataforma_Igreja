@@ -74,6 +74,7 @@ async function aiScaleAnswer(question){
 
 function aiServiceAnswer(question){
  const q=question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ if(/como.*(?:chega|inform|defin|escolh|alter|edit|cadastr|salv|confirm|mont)|onde.*(?:inform|defin|alter|edit|cadastr|salv|confirm)/.test(q))return null;
  const clothes=/roupa|paleta|vestir|cores/.test(q), songs=/quais.*music|que.*music|repertorio.*(domingo|culto)|tocaremos|vamos tocar/.test(q);
  const theme=/tema|texto biblico|pregacao/.test(q)&&/culto|domingo|hoje|amanha|quarta/.test(q);if(!clothes&&!songs&&!theme)return null;
  if(songs&&!clothes&&!/domingo|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado|culto|tocaremos|vamos tocar/.test(q))return null;

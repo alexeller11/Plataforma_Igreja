@@ -31,6 +31,7 @@ vm.createContext(c);vm.runInContext(source,c);
  const day=c.aiQuestionDay('quarta');assert.equal(new Date(day+'T12:00Z').getUTCDay(),3);
  c.state={services:[{id:'s',date:c.aiQuestionDay('domingo'),type:'Domingo Noite'}]};c.churchServiceWhen=s=>s.date;c.ministryApi=async m=>{assert.equal(m,'som');return{roles:['Mesa'],scales:{s:{Mesa:['Técnico']}}}};
  answer=await c.aiScaleAnswer('Quem está na escala do som domingo à noite?');assert(answer.includes('Mesa · Técnico'));
+ vm.runInContext(assistant.slice(assistant.indexOf('function aiServiceAnswer')),c);assert.equal(c.aiServiceAnswer('Como o tema do culto informado pela Pastoral chega ao Louvor e à Comunicação?'),null);assert.equal(c.aiServiceAnswer('Como escolho as roupas do culto?'),null);
  assert(fs.readFileSync('app/sw.js','utf8').includes('/assistant-ecosystem.js'));
  assert(fs.readFileSync('app/index.html','utf8').includes('/assistant-ecosystem.js'));
  console.log('PASS: ecosystem examples, authorized EBD/radio consultation, denied access, owner isolation, safe bounded context, private conversation exclusion and sound scale at night.');
