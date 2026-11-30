@@ -13,7 +13,12 @@ export async function handleDevotionalRecipients(request,env,identity){
  if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
  const db=env.LOUVOR_DB,current=await getDevotionalRouting(env);
  const accounts=(await db.prepare("SELECT id AS uid,json_extract(data,'$.email') AS email,COALESCE(json_extract(data,'$.memberName'),json_extract(data,'$.displayName'),'Integrante') AS name FROM app_documents WHERE collection='users' AND deleted=0 ORDER BY name,id").all()).results;
- if(request.method==='GET')return out({...current,accounts});
+ if(request.method==='GET'){
+ const tables=(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('devotional_messages','devotional_mail')").all()).results.map(r=>r.name);
+ let deliveries=[];
+ if(tables.includes('devotional_messages')){const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(columns.some(c=>c.name==='recipient_uid')){const rows=(await db.prepare("SELECT m.id,m.recipient_group,m.recipient_uid,m.created,"+(tables.includes('devotional_mail')?"e.status":"NULL")+" AS email_status FROM devotional_messages m "+(tables.includes('devotional_mail')?"LEFT JOIN devotional_mail e ON e.message_id=m.id ":"")+"WHERE m.recipient_uid IS NOT NULL ORDER BY m.created DESC LIMIT 15").all()).results;deliveries=rows.map(r=>({id:r.id,group:r.recipient_group,created:r.created,appAssigned:current.routes.some(t=>t.group===r.recipient_group&&t.uid===r.recipient_uid),emailStatus:r.email_status||'unavailable'}));}}
+ return out({...current,accounts,deliveries});
+ }
  let body;try{const raw=await request.text();if(raw.length>4096)return out({error:'Pedido muito grande.'},413);body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
  if(!Number.isInteger(body.version)||body.version<0||!Array.isArray(body.routes)||body.routes.length!==3)return out({error:'Confira os três grupos.'},400);
  const routes=[];
