@@ -1,5 +1,5 @@
 // Private, account-scoped progress and questions. No third-party AI or paid service.
-export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor){
+export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor,options={}){
  const out=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
  try{
  const actor=await identity(request);if(!actor)return out({error:'Entre na sua conta.'},401);
@@ -8,6 +8,11 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  const table=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='ebd_teachers'").first();
  const assignment=table?await db.prepare("SELECT emails FROM ebd_teachers WHERE class='adolescentes'").first():null;
  const teachers=assignment?JSON.parse(assignment.emails):[];
+ const routes=options.routes||[],routeVersion=options.version||0;
+ const receivingGroups=actor.email_verified===true?routes.filter(r=>r.uid===actor.sub&&r.email===email).map(r=>r.group):[];
+ const receiveSql="((recipient_uid IS NULL AND ?=1) OR (recipient_uid=? AND recipient_group IN (SELECT value FROM json_each(?))))";
+ const receiveArgs=[manager?1:0,actor.sub,JSON.stringify(receivingGroups)];
+ const canReceive=m=>!m.recipient_uid?manager:m.recipient_uid===actor.sub&&receivingGroups.includes(m.recipient_group);
  const teacher=manager||(membershipConfirmedActor(actor)&&Boolean(ebdOnlyTeacher(actor)||email==='teacher-three@example.invalid'||teachers.some(t=>(typeof t==='string'?t:t.email)===email)));
  if(!['GET','POST'].includes(request.method))return out({error:'Método inválido.'},405);
  if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
@@ -24,24 +29,25 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  await db.prepare('CREATE TABLE IF NOT EXISTS devotional_imports(uid TEXT NOT NULL,import_id TEXT NOT NULL,created TEXT NOT NULL,PRIMARY KEY(uid,import_id))').run();
  const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;
  if(!columns.some(c=>c.name==='recipient_group')){try{await db.prepare("ALTER TABLE devotional_messages ADD COLUMN recipient_group TEXT NOT NULL DEFAULT 'legacy'").run();}catch(e){const checked=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(!checked.some(c=>c.name==='recipient_group'))throw e;}}
+ if(!columns.some(c=>c.name==='recipient_uid')){try{await db.prepare('ALTER TABLE devotional_messages ADD COLUMN recipient_uid TEXT').run();}catch(e){const checked=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(!checked.some(c=>c.name==='recipient_uid'))throw e;}}
  if(request.method==='GET'&&new URL(request.url).searchParams.get('alerts')==='1'){
- const pending=manager?(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' ").first()).n:0;
+ const pending=(await db.prepare("SELECT count(*) AS n FROM devotional_messages WHERE answer='' AND "+receiveSql).bind(...receiveArgs).first()).n;
  const unread=(await db.prepare("SELECT count(*) AS n FROM devotional_messages m LEFT JOIN devotional_receipts r ON r.message_id=m.id AND r.uid=? WHERE m.uid=? AND m.answer<>'' AND (r.revision IS NULL OR r.revision<>m.answered_at)").bind(actor.sub,actor.sub).first()).n;
- return out({manager,pending,unread});}
+ return out({manager:manager||receivingGroups.length>0,pending,unread});}
  if(request.method==='GET'&&new URL(request.url).searchParams.get('summary')==='1'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson),pref=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first(),bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results,favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  return out({completed,reader:pref?{font:pref.font,theme:pref.theme,lastLesson:pref.last_lesson}:{font:17,theme:'auto',lastLesson:null},bookmarks,favorites,messages:[],questions:[],teacher:false,manager:false});}
  if(request.method==='GET'){
  const completed=(await db.prepare('SELECT lesson FROM devotional_progress WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
  const questions=(await (teacher?db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,name,lesson,question,answer,created FROM devotional_questions WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
- const messages=(await (manager?db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at,recipient_group FROM devotional_messages ORDER BY created DESC LIMIT 200'):db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at,recipient_group FROM devotional_messages WHERE uid=? ORDER BY created DESC LIMIT 200').bind(actor.sub)).all()).results;
+ const messages=(await db.prepare('SELECT id,uid,name,lesson,kind,message,answer,created,answered_at,recipient_group,recipient_uid FROM devotional_messages WHERE uid=? OR '+receiveSql+' ORDER BY created DESC LIMIT 200').bind(actor.sub,...receiveArgs).all()).results;
  const receipts=(await db.prepare('SELECT message_id,revision FROM devotional_receipts WHERE uid=?').bind(actor.sub).all()).results;
- for(const m of messages){m.own=m.uid===actor.sub;m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;if(!manager&&m.kind==='prayer'){delete m.message;delete m.name;}}
+ for(const m of messages){m.own=m.uid===actor.sub;m.canAnswer=canReceive(m);m.deliveryMode=m.recipient_uid?'group':'test';m.unread=Boolean(m.own&&m.answer&&!receipts.some(r=>r.message_id===m.id&&r.revision===m.answered_at));delete m.uid;delete m.recipient_uid;if(!m.canAnswer&&m.kind==='prayer'){delete m.message;delete m.name;}}
  const preference=await db.prepare('SELECT font,theme,last_lesson FROM devotional_reader WHERE uid=?').bind(actor.sub).first();
  const reader=preference?{font:preference.font,theme:preference.theme,lastLesson:preference.last_lesson}:{font:17,theme:'auto',lastLesson:null};
  const bookmarks=(await db.prepare('SELECT lesson,section,fraction FROM devotional_bookmarks WHERE uid=?').bind(actor.sub).all()).results;
  const favorites=(await db.prepare('SELECT lesson FROM devotional_favorites WHERE uid=?').bind(actor.sub).all()).results.map(r=>r.lesson);
- return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites,deliveryMode:'test'});}
+ return out({completed,questions,teacher,manager,messages,reader,bookmarks,favorites,deliveryMode:routes.length===3?'groups':'test',routingVersion:routeVersion,receiver:receivingGroups.length>0,receivingGroups});}
  const raw=await request.text();if(raw.length>4096)return out({error:'Mensagem muito longa.'},413);let body;try{body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
  if(body.action==='import-progress'){
  if(typeof body.importId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.importId)||!Array.isArray(body.completed)||body.completed.length<1||body.completed.length>31||body.completed.some(id=>typeof id!=='string'||!/^(?:iebi-2co-[1-7]|iebi-teen-(?:0[89]|[12][0-9]|3[01]))$/.test(id)))return out({error:'Transferência de progresso inválida.'},400);
@@ -57,7 +63,8 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  const row=await db.prepare("SELECT answered_at FROM devotional_messages WHERE id=? AND uid=? AND answer<>''").bind(body.id,actor.sub).first();if(!row)return out({error:'Mensagem não encontrada.'},404);if(row.answered_at!==body.revision)return out({error:'A resposta mudou. Atualize a conversa.'},409);
  await db.prepare('INSERT INTO devotional_receipts(uid,message_id,revision) VALUES(?,?,?) ON CONFLICT(uid,message_id) DO UPDATE SET revision=excluded.revision').bind(actor.sub,body.id,body.revision).run();return out({ok:true});}
  if(body.action==='answer-message'){
- if(!manager)return out({error:'Somente Alex pode responder a estas mensagens.'},403);
+ const row=typeof body.id==='string'?await db.prepare('SELECT recipient_group,recipient_uid FROM devotional_messages WHERE id=?').bind(body.id).first():null;
+ if(!row||!canReceive(row))return out({error:'Somente o responsável desta conversa pode responder.'},403);
  if(typeof body.id!=='string'||typeof body.answer!=='string'||!body.answer.trim()||body.answer.length>2000)return out({error:'Resposta inválida.'},400);
  const result=await db.prepare('UPDATE devotional_messages SET answer=?,answered_at=? WHERE id=?').bind(body.answer.trim(),new Date().toISOString(),body.id).run();return result.meta.changes?out({ok:true}):out({error:'Mensagem não encontrada.'},404);}
  if(body.action==='answer'){
@@ -78,7 +85,11 @@ export async function handleDevotionals(request,env,identity,isEbdOnly,ebdOnlyTe
  if(!['adolescentes','jovens','juniores'].includes(body.group))return out({error:'Escolha seu grupo.'},400);
  if(!['question','prayer','vent'].includes(body.kind)||typeof body.message!=='string'||!body.message.trim()||body.message.length>1000)return out({error:'Escreva uma mensagem de até 1.000 caracteres.'},400);
  const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_messages WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 mensagens hoje. Aguarde para enviar mais.'},429);
- await db.prepare('INSERT INTO devotional_messages(id,uid,name,lesson,kind,message,created,recipient_group) VALUES(?,?,?,?,?,?,?,?)').bind(crypto.randomUUID(),actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.kind,body.message.trim(),new Date().toISOString(),body.group).run();return out({ok:true,deliveryMode:'test'});}
+ const recipient=body.routingVersion===undefined?null:routes.find(r=>r.group===body.group);
+ if(body.routingVersion!==undefined&&(!recipient||body.routingVersion!==routeVersion))return out({error:'O responsável mudou. Atualize a conversa antes de enviar.'},409);
+ const id=crypto.randomUUID();await db.prepare('INSERT INTO devotional_messages(id,uid,name,lesson,kind,message,created,recipient_group,recipient_uid) VALUES(?,?,?,?,?,?,?,?,?)').bind(id,actor.sub,String(actor.name||'Integrante').slice(0,80),body.lesson,body.kind,body.message.trim(),new Date().toISOString(),body.group,recipient?.uid||null).run();
+ if(recipient?.emailNotify&&options.notify){const task=Promise.resolve(options.notify({id,group:body.group,recipient})).catch(()=>{});if(options.waitUntil)options.waitUntil(task);else await task;}
+ return out({ok:true,deliveryMode:recipient?'groups':'test'});}
  if(body.action==='question'){
  if(typeof body.question!=='string'||!body.question.trim()||body.question.length>500)return out({error:'Use uma pergunta de até 500 caracteres.'},400);
  const since=new Date(Date.now()-86400000).toISOString();const count=await db.prepare('SELECT count(*) AS n FROM devotional_questions WHERE uid=? AND created>=?').bind(actor.sub,since).first();if(count.n>=10)return out({error:'Você já enviou 10 perguntas hoje. Aguarde para enviar mais.'},429);

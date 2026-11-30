@@ -1,0 +1,44 @@
+const groups=['adolescentes','jovens','juniores'];
+export async function getDevotionalRouting(env){
+ const db=env.LOUVOR_DB;
+ await db.prepare("CREATE TABLE IF NOT EXISTS devotional_routing(id INTEGER PRIMARY KEY,data TEXT NOT NULL,version INTEGER NOT NULL)").run();
+ const row=await db.prepare('SELECT data,version FROM devotional_routing WHERE id=1').first();
+ return {routes:row?JSON.parse(row.data):[],version:row?.version||0};
+}
+export async function handleDevotionalRecipients(request,env,identity){
+ const out=(d,s=200)=>Response.json(d,{status:s,headers:{'Cache-Control':'private, no-store'}});
+ const actor=await identity(request);
+ if(!actor||actor.email_verified!==true||String(actor.email||'').toLowerCase()!=='manager@example.invalid')return out({error:'Área exclusiva do gestor.'},403);
+ if(!['GET','POST'].includes(request.method))return out({error:'Método inválido.'},405);
+ if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
+ const db=env.LOUVOR_DB,current=await getDevotionalRouting(env);
+ const accounts=(await db.prepare("SELECT id AS uid,json_extract(data,'$.email') AS email,COALESCE(json_extract(data,'$.memberName'),json_extract(data,'$.displayName'),'Integrante') AS name FROM app_documents WHERE collection='users' AND deleted=0 ORDER BY name,id").all()).results;
+ if(request.method==='GET')return out({...current,accounts});
+ let body;try{const raw=await request.text();if(raw.length>4096)return out({error:'Pedido muito grande.'},413);body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(!Number.isInteger(body.version)||body.version<0||!Array.isArray(body.routes)||body.routes.length!==3)return out({error:'Confira os três grupos.'},400);
+ const routes=[];
+ for(const group of groups){
+  const value=body.routes.find(r=>r?.group===group),account=accounts.find(a=>a.uid===value?.uid);
+  if(!account||typeof account.email!=='string'||!account.email||typeof value.emailNotify!=='boolean')return out({error:'Escolha uma conta cadastrada para cada grupo.'},400);
+  routes.push({group,uid:account.uid,email:account.email.trim().toLowerCase(),emailNotify:value.emailNotify});
+ }
+ await db.prepare("INSERT INTO devotional_routing(id,data,version) VALUES(1,'[]',0) ON CONFLICT(id) DO NOTHING").run();
+ const result=await db.prepare('UPDATE devotional_routing SET data=?,version=version+1 WHERE id=1 AND version=?').bind(JSON.stringify(routes),body.version).run();
+ if(!result.meta.changes)return out({error:'A configuração mudou. Reabra antes de salvar.'},409);
+ return out({ok:true,routes,version:body.version+1});
+}
+export async function notifyDevotionalMail(env,message){
+ if(!message.recipient?.emailNotify||!env.IEBI_MAIL_URL||!env.IEBI_MAIL_SECRET)return;
+ const destination=new URL(env.IEBI_MAIL_URL);
+ if(destination.origin!=='https://script.google.com'||!destination.pathname.startsWith('/macros/s/')||!destination.pathname.endsWith('/exec'))return;
+ const db=env.LOUVOR_DB;
+ await db.prepare('CREATE TABLE IF NOT EXISTS devotional_mail(message_id TEXT PRIMARY KEY,status TEXT NOT NULL,at TEXT NOT NULL)').run();
+ const claim=await db.prepare("INSERT INTO devotional_mail(message_id,status,at) VALUES(?,'pending',?) ON CONFLICT(message_id) DO NOTHING").bind(message.id,new Date().toISOString()).run();
+ if(!claim.meta.changes)return;
+ let status='failed';
+ try{
+  const response=await fetch(destination,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(15000),body:JSON.stringify({secret:env.IEBI_MAIL_SECRET,mode:'broadcast',recipients:[message.recipient.email],message:'Nova conversa privada no Devocional da Juventude · '+({adolescentes:'Adolescentes (Alex e Lívia)',jovens:'Jovens (Leandro e Cris)',juniores:'Juniores (Daniel e Morgana)'}[message.group]||'Seu grupo')+'. Entre no app para ler e responder: https://iebi.pages.dev/#/devocionais/juventude/falar'})});
+  const result=await response.json();if(response.ok&&result.ok===true&&result.count===1)status='sent';
+ }catch{}
+ await db.prepare('UPDATE devotional_mail SET status=?,at=? WHERE message_id=?').bind(status,new Date().toISOString(),message.id).run();
+}
