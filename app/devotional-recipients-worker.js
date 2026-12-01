@@ -12,14 +12,21 @@ export async function handleDevotionalRecipients(request,env,identity){
  if(!['GET','POST'].includes(request.method))return out({error:'Método inválido.'},405);
  if(request.method==='POST'&&request.headers.get('Origin')!==new URL(request.url).origin)return out({error:'Origem inválida.'},403);
  const db=env.LOUVOR_DB,current=await getDevotionalRouting(env);
+ await db.prepare('CREATE TABLE IF NOT EXISTS devotional_test_archive(id TEXT PRIMARY KEY,archived_at TEXT NOT NULL)').run();
  const accounts=(await db.prepare("SELECT id AS uid,json_extract(data,'$.email') AS email,COALESCE(json_extract(data,'$.memberName'),json_extract(data,'$.displayName'),'Integrante') AS name FROM app_documents WHERE collection='users' AND deleted=0 ORDER BY name,id").all()).results;
  if(request.method==='GET'){
  const tables=(await db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('devotional_messages','devotional_mail')").all()).results.map(r=>r.name);
  let deliveries=[];
- if(tables.includes('devotional_messages')){const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(columns.some(c=>c.name==='recipient_uid')){const rows=(await db.prepare("SELECT m.id,m.recipient_group,m.recipient_uid,m.created,"+(tables.includes('devotional_mail')?"e.status":"NULL")+" AS email_status FROM devotional_messages m "+(tables.includes('devotional_mail')?"LEFT JOIN devotional_mail e ON e.message_id=m.id ":"")+"WHERE m.recipient_uid IS NOT NULL ORDER BY m.created DESC LIMIT 15").all()).results;deliveries=rows.map(r=>({id:r.id,group:r.recipient_group,created:r.created,appAssigned:current.routes.some(t=>t.group===r.recipient_group&&t.uid===r.recipient_uid),emailStatus:r.email_status||'unavailable'}));}}
+ if(tables.includes('devotional_messages')){const columns=(await db.prepare('PRAGMA table_info(devotional_messages)').all()).results;if(columns.some(c=>c.name==='recipient_uid')){const rows=(await db.prepare("SELECT m.id,m.recipient_group,m.recipient_uid,m.created,"+(tables.includes('devotional_mail')?"e.status":"NULL")+" AS email_status FROM (SELECT * FROM devotional_messages WHERE id NOT IN (SELECT id FROM devotional_test_archive)) m "+(tables.includes('devotional_mail')?"LEFT JOIN devotional_mail e ON e.message_id=m.id ":"")+"WHERE m.recipient_uid IS NOT NULL ORDER BY m.created DESC LIMIT 15").all()).results;deliveries=rows.map(r=>({id:r.id,group:r.recipient_group,created:r.created,appAssigned:current.routes.some(t=>t.group===r.recipient_group&&t.uid===r.recipient_uid),emailStatus:r.email_status||'unavailable'}));}}
  return out({...current,accounts,deliveries});
  }
  let body;try{const raw=await request.text();if(raw.length>4096)return out({error:'Pedido muito grande.'},413);body=JSON.parse(raw);}catch{return out({error:'Pedido inválido.'},400);}
+ if(body.action==='archive-tests'||body.action==='restore-tests'){
+ const exists=await db.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='devotional_messages'").first();if(!exists)return out({ok:true,count:0});
+ const match="uid=? AND (message LIKE '[TESTE TÉCNICO]%' OR message LIKE '[TESTE AUTOMÁTICO 30/11]%')";
+ const result=body.action==='archive-tests'?await db.prepare('INSERT INTO devotional_test_archive(id,archived_at) SELECT id,? FROM devotional_messages WHERE '+match+' ON CONFLICT(id) DO NOTHING').bind(new Date().toISOString(),actor.sub).run():await db.prepare('DELETE FROM devotional_test_archive WHERE id IN (SELECT id FROM devotional_messages WHERE '+match+')').bind(actor.sub).run();
+ return out({ok:true,count:result.meta.changes});
+ }
  if(!Number.isInteger(body.version)||body.version<0||!Array.isArray(body.routes)||body.routes.length!==3)return out({error:'Confira os três grupos.'},400);
  const routes=[];
  for(const group of groups){
