@@ -11,7 +11,7 @@
  };
  window.connectionCheckRun=async function(){
   if(busy)return;busy=true;
-  const out=document.getElementById('connectionResults'),button=document.getElementById('connectionRun'),lines=['IEB Interlagos 3.99 · '+new Date().toLocaleString('pt-BR')],user=auth.currentUser;
+  const out=document.getElementById('connectionResults'),button=document.getElementById('connectionRun'),lines=['IEB Interlagos 4.00 · '+new Date().toLocaleString('pt-BR')],user=auth.currentUser;
   if(!out){busy=false;return;}if(button)button.disabled=true;
   const write=line=>{lines.push(line);out.textContent=lines.join('\n');};
   let server=false,login=false,api=false,token;
