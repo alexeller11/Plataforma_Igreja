@@ -1,0 +1,199 @@
+/* Approved IEB Interlagos visual system. Reading sizes and stage fitting remain user controlled. */
+html body.design-refresh {
+  --p:#6550bf;--p2:#7963d4;--ps:#f0ecfa;--ink:#302a46;--sub:#716a80;--muted:#827a91;
+  --line:#ebe7f0;--bg:#faf9fc;--card:#fff;--nav:#fff;--ok:#34705c;--r:18px;--iebi-radius:12px;
+  --design-mint:#edf5f0;--design-mint-ink:#34705c;--design-action:#6550bf;
+  background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html[data-dark] body.design-refresh,html body.design-refresh[data-dark],html [data-dark] body.design-refresh {
+  --p:#c4b6f2;--p2:#c4b6f2;--ps:#2e2642;--ink:#f0edf7;--sub:#b8b1c7;--muted:#a59bb7;
+  --line:#35303f;--bg:#17151f;--card:#201d2b;--nav:#201d2b;--ok:#9bd0b6;
+  --design-mint:#20322b;--design-mint-ink:#9bd0b6;--design-action:#7963d4;
+}
+html body.design-refresh #app .page .btn,html body.design-refresh .sheet .btn {
+  min-height:46px;border-radius:12px;box-shadow:none;font-weight:650;letter-spacing:0;font-size:14px;
+}
+html body.design-refresh #app .page .btn.p,html body.design-refresh .sheet .btn.p {background:var(--design-action);border-color:transparent;color:#fff;box-shadow:none}
+html body.design-refresh #app .page .btn.ghost,html body.design-refresh .sheet .btn.ghost {background:transparent;color:var(--p);border-color:var(--line)}
+html body.design-refresh #app .page .card {border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:none}
+html body.design-refresh #app .page h1,html body.design-refresh #app .page h2,html body.design-refresh #app .page h3 {color:var(--ink);letter-spacing:-.5px}
+html body.design-refresh #app .page h1 {font-size:26px;line-height:1.25}
+html body.design-refresh #app .page h2 {font-size:20px;line-height:1.35}
+html body.design-refresh #app .page p {line-height:1.65}
+html body.design-refresh .topbar {background:var(--card)!important;border-bottom:1px solid var(--line)!important;box-shadow:none;gap:10px}
+html body.design-refresh .topbar .tb-title {color:var(--ink)!important;font-size:17px!important;letter-spacing:-.5px}
+html body.design-refresh .topbar .tb-sub {color:var(--sub)!important;font-size:11px!important;letter-spacing:0}
+html body.design-refresh .topbar button,html body.design-refresh .topbar #aiTopBtn {border:1px solid var(--line)!important;background:transparent!important;color:var(--p)!important;border-radius:12px;box-shadow:none;min-width:44px;min-height:44px}
+html body.design-refresh .topbar .header-brand {width:38px;height:38px;object-fit:contain;border-radius:10px;padding:0;background:#fff}
+html body.design-refresh .topbar #churchMinistriesBack {max-width:130px;font-size:12px;padding-inline:10px}
+html body.design-refresh .bnav {background:var(--nav);border-color:var(--line);box-shadow:none}
+html body.design-refresh .bnav button {color:var(--sub)}
+html body.design-refresh .bnav button.on {color:var(--p)}
+html body.design-refresh input:not([type=checkbox]):not([type=radio]):not([type=range]),html body.design-refresh textarea,html body.design-refresh select {border-color:var(--line);background:var(--card);color:var(--ink);border-radius:12px}
+html body.design-refresh .sheet {background:var(--bg);color:var(--ink);border-color:var(--line);border-radius:22px 22px 0 0}
+html body.design-refresh .iebi-breadcrumbs {font-size:12px;color:var(--sub);margin-bottom:18px}
+
+/* Home: existing personal data on the left, compact destinations on the right. */
+html body.design-refresh #app.church-portal #pg-inicio.design-home {padding:20px 18px calc(100px + env(safe-area-inset-bottom,0px))!important;max-width:1080px!important;width:100%;margin-inline:auto;box-sizing:border-box}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading {margin:0 0 22px!important;padding:0!important;max-width:none!important}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading h1 {font-size:26px!important;line-height:1.25!important;margin:0 0 6px!important}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading p {font-size:13px!important;margin:0;color:var(--sub)}
+html body.design-refresh #app #pg-inicio.design-home>.app-name-notice {display:none!important}
+.design-home-layout {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+html body.design-refresh #app #pg-inicio.design-home>.design-home-layout {max-width:none!important;width:100%!important;margin-inline:0!important}
+.design-home-main,.design-home-aside {min-width:0}
+html body.design-refresh #app #workspacePersonal {margin:0!important;padding:0!important;max-width:none!important}
+html body.design-refresh #app .workspace-personal-heading {margin:0 0 12px!important;min-height:32px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+html body.design-refresh #app .workspace-personal-heading h2 {font-size:12px!important;font-weight:550;color:var(--sub);letter-spacing:0;margin:0}
+html body.design-refresh #app .workspace-personal-heading>.btn {min-height:32px!important;padding:4px 0!important;font-size:12px!important;border:0;background:none}
+html body.design-refresh #app .workspace-personal-grid {display:flex!important;flex-direction:column;gap:12px!important}
+html body.design-refresh #app .workspace-personal-grid>.card {margin:0!important;padding:20px!important;min-height:0!important;box-shadow:none!important;border:1px solid var(--line)!important;display:block!important}
+html body.design-refresh #app .workspace-personal-grid>.card h3 {font-size:20px!important;line-height:1.35;margin:10px 0 8px!important;letter-spacing:-.45px}
+html body.design-refresh #app .workspace-personal-grid>.card p {font-size:13px;line-height:1.6;color:var(--sub);margin:5px 0}
+html body.design-refresh #app .workspace-personal-grid>.card .btn {margin-top:16px!important}
+html body.design-refresh #app .workspace-kicker {font-size:10px!important;font-weight:700;letter-spacing:.8px;color:var(--p)}
+html body.design-refresh #app .workspace-personal-grid>.workspace-next-service {background:var(--ps)!important;border-color:transparent!important;position:relative;overflow:hidden}
+.design-date {float:right;display:flex;flex-direction:column;align-items:center;justify-content:center;width:55px;min-height:68px;margin:5px 0 8px 12px;background:var(--card);border-radius:13px;color:var(--p)}
+.design-date strong {font-size:27px;line-height:1.1;letter-spacing:-1px}
+.design-date small {font-size:10px;text-transform:uppercase;margin-top:4px;font-weight:700}
+html body.design-refresh #app .workspace-personal-grid>.workspace-my-notices {position:relative;min-height:68px!important;padding:15px 40px 15px 17px!important;cursor:pointer}
+html body.design-refresh #app .workspace-my-notices .workspace-kicker {display:none}
+html body.design-refresh #app .workspace-personal-grid>.workspace-my-notices h3 {font-size:14px!important;margin:0!important;letter-spacing:0}
+html body.design-refresh #app .workspace-my-notices p {font-size:12px!important;margin:3px 0 0!important}
+html body.design-refresh #app .workspace-personal-grid>.workspace-my-notices>.btn.ghost.full {position:absolute;inset:0;border:0!important;border-radius:18px!important;background:transparent!important;color:transparent!important;margin:0!important;font-size:0!important;width:100%!important;height:100%!important;padding:0!important}
+.workspace-my-notices::after {content:'›';position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--p);pointer-events:none}
+html body.design-refresh #app .workspace-personal-grid>.workspace-next-reading {background:var(--design-mint)!important;border-color:transparent!important}
+html body.design-refresh #app .workspace-next-reading .workspace-kicker {color:var(--design-mint-ink)}
+html body.design-refresh #app .workspace-personal-grid>.workspace-next-reading h3 {font-size:18px!important}
+html body.design-refresh #app #pg-inicio .workspace-personal-grid>.workspace-next-reading>.btn.p {min-height:42px!important;background:transparent!important;color:var(--design-mint-ink)!important;padding:8px 0!important;text-align:left;width:auto!important;border:0;display:inline-flex}
+html body.design-refresh #app #pg-inicio .workspace-personal-grid>.workspace-next-reading>.btn.ghost.full {font-size:12px!important;min-height:36px!important;padding:6px 0!important;margin-top:4px!important;display:block;width:auto!important;border:0!important;color:var(--design-mint-ink)!important;background:transparent!important}
+html body.design-refresh #app .design-home-aside>.design-ministry-heading {font-size:15px!important;margin:20px 0 12px!important;letter-spacing:-.2px}
+html body.design-refresh #app .design-home-aside>.church-ministries {width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important;padding:0!important}
+html body.design-refresh #app .design-home-aside .church-ministries>.church-ministry {display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important;min-height:137px!important;aspect-ratio:auto!important;width:100%!important;padding:16px!important;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;text-align:left!important}
+html body.design-refresh #app .design-home-aside .church-ministry>span:last-child[aria-hidden=true] {display:none}
+html body.design-refresh #app .design-home-aside .church-ministry-icon {width:37px!important;height:37px!important;min-width:37px!important;border-radius:11px!important;background:var(--ps)!important;color:var(--p)!important}
+html body.design-refresh #app .design-home-aside [data-min=comunicacao] .church-ministry-icon {background:#eaf1fc!important;color:#4a79b2!important}
+html body.design-refresh #app .design-home-aside [data-cells] .church-ministry-icon {background:#faf0e6!important;color:#a77347!important}
+html body.design-refresh #app .design-home-aside [data-ebd] .church-ministry-icon {background:var(--design-mint)!important;color:var(--design-mint-ink)!important}
+html body.design-refresh #app .design-home-aside .church-ministry strong {font-size:14px!important;line-height:1.4!important;color:var(--ink)!important;letter-spacing:0!important}
+html body.design-refresh #app .design-home-aside .church-ministry small {display:block;font-size:11px!important;line-height:1.5!important;margin-top:5px;color:var(--sub)!important}
+html body.design-refresh #app .design-home-aside .church-ministry-icon svg {width:21px;height:21px}
+html body.design-refresh #app .design-home-aside .church-ministry.design-duplicate-reading {display:none!important}
+html body.design-refresh #app .design-home-aside>[data-radio] {display:flex!important;align-items:center;gap:14px;min-height:82px!important;width:100%!important;max-width:none!important;padding:15px 18px!important;border:0!important;border-radius:17px!important;aspect-ratio:auto!important;background:linear-gradient(105deg,#5e44ad,#7854bb)!important;color:#fff!important;box-shadow:none!important;margin:0!important;text-align:left}
+html body.design-refresh #app .design-home-aside>[data-radio]>span:nth-child(2) {flex:1}
+html body.design-refresh #app .design-home-aside>[data-radio] strong {font-size:25px!important;letter-spacing:-.7px;line-height:1.1!important;color:#fff!important}
+html body.design-refresh #app .design-home-aside>[data-radio] small {font-size:10px!important;color:#eee9fc!important;display:block;margin:4px 0 0}
+html body.design-refresh #app .design-home-aside>[data-radio] .radio-home-label {font-size:8px!important;letter-spacing:1.4px;margin:0 0 3px}
+html body.design-refresh #app .radio-home-play {display:grid!important;place-items:center;width:36px!important;height:36px!important;border-radius:50%!important;background:#f4df8a!important;color:#59438c!important;font-size:14px!important;box-shadow:none!important}
+html body.design-refresh #app .radio-home-art {width:29px!important;height:35px!important;gap:3px!important;margin:0!important}
+.design-ai-entry {display:flex;width:100%;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:16px;border-radius:16px;text-align:left;cursor:pointer;margin-top:12px;min-height:74px}
+.design-ai-entry>span:first-child {font-size:25px;color:var(--p)}
+.design-ai-entry>span:nth-child(2) {flex:1}
+.design-ai-entry strong {display:block;font-size:14px}
+.design-ai-entry small {display:block;font-size:11px;color:var(--sub);margin-top:5px;line-height:1.5}
+html body.design-refresh #app .workspace-management {margin:14px 0 0!important;border:0!important;background:transparent!important;padding:0!important;width:100%!important;max-width:none!important}
+html body.design-refresh #app .workspace-management>summary {min-height:44px;color:var(--sub);font-size:12px}
+
+/* Culto: calm rows, visible wardrobe, all original actions in one accessible menu. */
+html body.design-refresh #app #pg-service.design-service {max-width:1080px;margin-inline:auto;padding:16px 18px calc(150px + env(safe-area-inset-bottom,0px))!important}
+html body.design-refresh #app #pg-service .experience-summary {background:var(--ps);border:0;padding:16px 18px;margin-bottom:16px;border-radius:16px}
+html body.design-refresh #app #pg-service .wardrobe-card {background:var(--design-mint)!important;border:0!important;border-radius:16px;padding:18px!important;margin:0 0 22px!important;color:var(--ink)}
+html body.design-refresh #app #pg-service .wardrobe-card h2 {font-size:16px!important}
+html body.design-refresh #app #pg-service .wardrobe-card .btn {min-height:36px!important;font-size:12px!important}
+html body.design-refresh #app #pg-service .service-repertoire {overflow:visible;border:0!important;background:transparent!important;padding:0!important;margin:0 0 22px}
+html body.design-refresh #app #pg-service .organized-repertoire-title {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+html body.design-refresh #app #pg-service .organized-repertoire-title h2 {font-size:18px!important}
+html body.design-refresh #app #pg-service .song-item {position:relative;display:flex;align-items:center;gap:12px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;padding:16px 0!important;margin:0!important;min-height:78px;overflow:visible}
+html body.design-refresh #app #pg-service .song-num {width:27px;min-width:27px;height:30px;background:transparent!important;color:var(--sub);font-size:12px}
+html body.design-refresh #app #pg-service .song-meta {min-width:0;flex:1}
+html body.design-refresh #app #pg-service .s-title {display:block!important;-webkit-line-clamp:unset!important;font-size:15px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;color:var(--ink)}
+html body.design-refresh #app #pg-service .s-sub {font-size:12px!important;line-height:1.5;color:var(--sub);margin-top:5px}
+html body.design-refresh #app #pg-service .song-meta .pill {background:var(--ps);color:var(--p);padding:2px 7px;border-radius:6px}
+.design-song-menu {position:relative;flex:0 0 44px;align-self:center}
+.design-song-menu>summary {list-style:none;display:grid;place-items:center;border:0;border-radius:11px;width:44px;min-height:44px;font-size:24px;font-weight:600;color:var(--sub);cursor:pointer;background:transparent;line-height:1}
+.design-song-menu>summary::-webkit-details-marker {display:none}
+.design-song-menu[open] {z-index:20}
+.design-song-menu[open]>summary {color:var(--p);background:var(--ps)}
+.design-song-actions {position:absolute;right:0;top:48px;z-index:20;min-width:216px;max-width:calc(100vw - 54px);background:var(--card);padding:7px;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px #15102018}
+.design-menu-up>.design-song-actions {top:auto;bottom:48px}
+html body.design-refresh #app #pg-service .design-song-actions .song-acts {display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;flex-wrap:nowrap!important;width:100%}
+html body.design-refresh #app #pg-service .design-song-actions button,html body.design-refresh #app #pg-service .design-song-actions .service-remove-song {width:100%!important;min-width:0!important;height:auto!important;min-height:44px!important;display:flex!important;align-items:center;justify-content:flex-start!important;gap:10px!important;border:0!important;background:transparent!important;border-radius:9px!important;padding:10px!important;white-space:normal;color:var(--p);font-size:14px!important;margin:0!important}
+html body.design-refresh #app #pg-service .design-song-actions button:hover {background:var(--ps)!important}
+html body.design-refresh #app #pg-service .design-song-actions .service-remove-song {color:#b45463!important}
+.design-song-actions svg {width:18px!important;height:18px!important;flex-shrink:0}
+.design-action-label {font:600 13px/1.4 system-ui,sans-serif;letter-spacing:0}
+html body.design-refresh #app #pg-service .service-repertoire>.btn {margin-top:16px!important}
+html body.design-refresh #experienceStageDock {background:var(--card);border-color:var(--line);box-shadow:none}
+html body.design-refresh #experienceStageDock .btn {background:var(--design-action);color:#fff;border:0;border-radius:12px;min-height:46px;box-shadow:none}
+html body.design-refresh #pg-service details.organized-section,html body.design-refresh #pg-service .organized-more {border:1px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:12px}
+
+/* Cifra chrome only: never override preformatted alignment or the fitting engine. */
+html body.design-refresh .music-sheet {background:var(--bg)}
+html body.design-refresh .music-sheet .s-title,html body.design-refresh .music-sheet h2 {color:var(--ink)}
+html body.design-refresh .music-reading-controls {border-color:var(--line);background:var(--card);border-radius:14px;padding:12px}
+html body.design-refresh .music-sheet .cif-box {border-color:var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+html body.design-refresh .music-sheet .cif-box .chord {color:var(--p)}
+html body.design-refresh .music-sheet .capo-info {background:var(--design-mint);color:var(--design-mint-ink);border-color:transparent}
+html body.design-refresh .music-sheet .font-grp,html body.design-refresh .music-sheet .key-grp {border-color:var(--line);border-radius:12px;background:var(--card)}
+html body.design-refresh .music-sheet .fbtn {color:var(--p)}
+
+/* Devotional: a continuous page, quieter masthead, explicit reader themes retained. */
+html body.design-refresh #app .teen-reference-page {--p:inherit;--ink:inherit;--sub:inherit;--line:inherit;--card:inherit;background:var(--bg)!important;color:var(--ink)!important;padding-top:18px!important}
+html body.design-refresh #app .teen-reference-page #devotionalBody {max-width:720px;color:var(--ink)!important}
+html body.design-refresh .teen-ref-hero {padding:22px!important;margin:0 0 22px!important;background:var(--ps)!important;color:var(--ink)!important;border-radius:18px;gap:0;box-shadow:none}
+html body.design-refresh .teen-ref-hero>img {display:none}
+html body.design-refresh .teen-ref-hero>div>span {color:var(--p);font-size:10px!important;font-weight:700;letter-spacing:.9px}
+html body.design-refresh #app .teen-ref-hero h2 {font-family:inherit!important;font-size:26px!important;line-height:1.25!important;letter-spacing:-.7px!important;font-weight:730!important;text-transform:none!important;color:var(--ink)!important;margin:12px 0!important}
+html body.design-refresh .teen-ref-hero p {font-size:12px!important;text-transform:none;text-align:left;margin:12px 0 0;color:var(--sub)!important;font-weight:550}
+html body.design-refresh .teen-reading-time {color:var(--sub);font-size:11px;margin-top:6px}
+html body.design-refresh #app .teen-reference-page .teen-reader-tools {background:var(--card)!important;border:1px solid var(--line);border-radius:12px;color:var(--ink)!important}
+html body.design-refresh #app .teen-reference-page .teen-reader-tools summary {color:var(--ink)!important;font-size:13px}
+html body.design-refresh #app .teen-reference-page .teen-reader-tools p,html body.design-refresh #app .teen-reference-page .teen-reader-tools summary span {color:var(--sub)!important}
+html body.design-refresh #app .teen-reference-page .teen-reading[data-reading-theme=auto] {--teen-reader-bg:var(--card);--teen-reader-ink:var(--ink);--teen-reader-sub:var(--sub);--teen-reader-line:var(--line);--teen-reader-accent:var(--design-mint-ink)}
+html body.design-refresh #app .teen-reference-page .teen-reading {background:var(--teen-reader-bg)!important;color:var(--teen-reader-ink)!important;border:1px solid var(--teen-reader-line)!important;border-radius:18px!important;padding:0!important;overflow:hidden!important}
+html body.design-refresh #app .teen-reference-page .teen-reading-content {padding:22px!important}
+html body.design-refresh #app .teen-reference-page .teen-reading-section {margin:0 0 26px!important;padding:0!important;border-bottom:0!important}
+html body.design-refresh #app .teen-reference-page .teen-reading-section h3 {font-family:inherit!important;font-size:14px!important;font-weight:700;text-transform:none!important;letter-spacing:0!important;line-height:1.5;color:var(--teen-reader-ink)!important;margin:0 0 12px}
+html body.design-refresh #app .teen-reference-page .teen-reading-section h3::before {width:3px;background:var(--teen-reader-accent)}
+html body.design-refresh #app .teen-reference-page .teen-reading-section p {font-family:inherit!important;font-size:var(--teen-reading-font,17px)!important;line-height:1.85!important;color:var(--teen-reader-ink)!important;margin:0 0 16px}
+html body.design-refresh #app .teen-reference-page .teen-challenge {padding:18px!important;border:0!important;border-radius:14px!important;background:var(--design-mint)!important;margin-block:24px!important}
+html body.design-refresh #app .teen-reference-page .teen-challenge h3,html body.design-refresh #app .teen-reference-page .teen-challenge p {color:var(--design-mint-ink)!important}
+html body.design-refresh #app .teen-reference-page .teen-completed,html body.design-refresh #app .teen-reference-page .teen-finish-challenge {background:var(--design-mint)!important;color:var(--design-mint-ink)!important;border-radius:14px;border-color:var(--design-mint-ink)}
+html body.design-refresh #app .teen-reference-page .teen-completed h3,html body.design-refresh #app .teen-reference-page .teen-completed p {color:var(--design-mint-ink)!important}
+html body.design-refresh #app .teen-reference-page .teen-completed button {background:var(--design-action)!important;color:#fff!important}
+html body.design-refresh #app .teen-reference-page .teen-ref-section,html body.design-refresh #app .teen-reference-page .teen-ref-progress,html body.design-refresh #app .teen-reference-page .teen-ref-days,html body.design-refresh #app .teen-reference-page .teen-inbox,html body.design-refresh #app .teen-reference-page .devotional-contact,html body.design-refresh #app .teen-reference-page .devotional-message {background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;border-radius:18px}
+html body.design-refresh #app .teen-reference-page .teen-ref-section h3,html body.design-refresh #app .teen-reference-page .devotional-contact h2,html body.design-refresh #app .teen-reference-page .devotional-message h3,html body.design-refresh #app .teen-reference-page .teen-conversation-group h2 {color:var(--ink)!important;text-transform:none;letter-spacing:0}
+html body.design-refresh #app .teen-reference-page .teen-ref-section p,html body.design-refresh #app .teen-reference-page .devotional-contact p,html body.design-refresh #app .teen-reference-page .devotional-message p {color:var(--sub)!important}
+html body.design-refresh #app .teen-reference-page .teen-day {color:var(--ink)!important;border-color:var(--line)!important}
+html body.design-refresh #app .teen-reference-page .teen-day-number {background:var(--ps);color:var(--p)}
+html body.design-refresh .teen-local-nav {background:var(--nav)!important;border-color:var(--line)!important;box-shadow:none;column-gap:4px}
+html body.design-refresh .teen-local-nav button {color:var(--sub)!important;font-family:inherit;font-size:11px}
+html body.design-refresh .teen-local-nav button[aria-current=page],html body.design-refresh .teen-local-nav button[aria-current=page] span {color:var(--p)!important}
+html body.design-refresh .teen-local-nav button[aria-current=page] {background:var(--ps);border-radius:12px}
+html body.design-refresh .teen-local-nav svg {width:21px;height:21px}
+
+@media(min-width:900px) {
+  .design-home-layout {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
+  html body.design-refresh #app .topbar {padding-left:max(24px,calc((100vw - 1044px)/2))!important;padding-right:max(24px,calc((100vw - 1044px)/2))!important}
+  html body.design-refresh #app.church-portal #pg-inicio.design-home {padding-top:28px!important}
+  html body.design-refresh #app .design-home-aside>[data-radio] {margin-top:44px!important}
+  html body.design-refresh #app .design-home-aside .church-ministries>.church-ministry {min-height:140px!important}
+  html body.design-refresh #app #pg-service.design-service:not(.hidden) {display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 32px}
+  html body.design-refresh #app #pg-service.design-service>* {grid-column:1/-1;min-width:0}
+  html body.design-refresh #app #pg-service.design-service>.experience-summary {grid-column:1/-1}
+  html body.design-refresh #app #pg-service.design-service>.wardrobe-card {grid-column:2;grid-row:auto/span 2;align-self:start}
+  html body.design-refresh #app #pg-service.design-service>.service-repertoire {grid-column:1;grid-row:span 3}
+  html body.design-refresh #experienceStageDock {max-width:1080px;margin-inline:auto;border-radius:16px 16px 0 0}
+  html body.design-refresh .sheet {border-radius:22px}
+  html body.design-refresh #app .teen-ref-hero h2 {font-size:30px!important;max-width:560px}
+}
+@media(max-width:480px) {
+  html body.design-refresh .topbar {gap:8px;padding-inline:16px!important}
+  html body.design-refresh .topbar .tb-title {font-size:15px!important}
+  html body.design-refresh .topbar #churchMinistriesBack {font-size:0!important;min-width:40px;width:40px;padding:0}
+  html body.design-refresh .topbar #churchMinistriesBack::before {content:'‹';font-size:25px}
+  html body.design-refresh .topbar .tb-right {gap:5px}
+  html body.design-refresh #app .teen-ref-hero h2 {font-size:25px!important}
+  html body.design-refresh #app .teen-reference-page .teen-reading-content {padding:20px!important}
+}
+@media(prefers-reduced-motion:reduce) {.design-home-layout * {scroll-behavior:auto!important}}
