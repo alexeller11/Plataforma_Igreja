@@ -139,6 +139,8 @@ html body.design-refresh .music-sheet .fbtn {color:var(--p)}
 
 /* Devotional: a continuous page, quieter masthead, explicit reader themes retained. */
 html body.design-refresh #app .teen-reference-page {--p:inherit;--ink:inherit;--sub:inherit;--line:inherit;--card:inherit;background:var(--bg)!important;color:var(--ink)!important;padding-top:18px!important}
+html body.design-refresh #app .teen-reference-page .app-name-notice {display:none!important}
+html body.design-refresh #app #pg-inicio.teen-reference-page .btn.p {background:var(--design-action)!important;color:#fff!important;border-color:transparent!important}
 html body.design-refresh #app .teen-reference-page #devotionalBody {max-width:720px;color:var(--ink)!important}
 html body.design-refresh .teen-ref-hero {padding:22px!important;margin:0 0 22px!important;background:var(--ps)!important;color:var(--ink)!important;border-radius:18px;gap:0;box-shadow:none}
 html body.design-refresh .teen-ref-hero>img {display:none}
@@ -148,6 +150,9 @@ html body.design-refresh .teen-ref-hero p {font-size:12px!important;text-transfo
 html body.design-refresh .teen-reading-time {color:var(--sub);font-size:11px;margin-top:6px}
 html body.design-refresh #app .teen-reference-page .teen-reader-tools {background:var(--card)!important;border:1px solid var(--line);border-radius:12px;color:var(--ink)!important}
 html body.design-refresh #app .teen-reference-page .teen-reader-tools summary {color:var(--ink)!important;font-size:13px}
+html body.design-refresh #app .teen-reference-page .teen-reader-tools summary::before {color:var(--p)!important}
+html body.design-refresh #app #devotionalFavorite {background:var(--card)!important;color:var(--p)!important;border:1px solid var(--line)!important;border-radius:12px}
+html body.design-refresh #app #devotionalFavorite[aria-pressed=true] {background:var(--ps)!important;border-color:var(--p)!important}
 html body.design-refresh #app .teen-reference-page .teen-reader-tools p,html body.design-refresh #app .teen-reference-page .teen-reader-tools summary span {color:var(--sub)!important}
 html body.design-refresh #app .teen-reference-page .teen-reading[data-reading-theme=auto] {--teen-reader-bg:var(--card);--teen-reader-ink:var(--ink);--teen-reader-sub:var(--sub);--teen-reader-line:var(--line);--teen-reader-accent:var(--design-mint-ink)}
 html body.design-refresh #app .teen-reference-page .teen-reading {background:var(--teen-reader-bg)!important;color:var(--teen-reader-ink)!important;border:1px solid var(--teen-reader-line)!important;border-radius:18px!important;padding:0!important;overflow:hidden!important}
@@ -164,6 +169,12 @@ html body.design-refresh #app .teen-reference-page .teen-completed button {backg
 html body.design-refresh #app .teen-reference-page .teen-ref-section,html body.design-refresh #app .teen-reference-page .teen-ref-progress,html body.design-refresh #app .teen-reference-page .teen-ref-days,html body.design-refresh #app .teen-reference-page .teen-inbox,html body.design-refresh #app .teen-reference-page .devotional-contact,html body.design-refresh #app .teen-reference-page .devotional-message {background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important;border-radius:18px}
 html body.design-refresh #app .teen-reference-page .teen-ref-section h3,html body.design-refresh #app .teen-reference-page .devotional-contact h2,html body.design-refresh #app .teen-reference-page .devotional-message h3,html body.design-refresh #app .teen-reference-page .teen-conversation-group h2 {color:var(--ink)!important;text-transform:none;letter-spacing:0}
 html body.design-refresh #app .teen-reference-page .teen-ref-section p,html body.design-refresh #app .teen-reference-page .devotional-contact p,html body.design-refresh #app .teen-reference-page .devotional-message p {color:var(--sub)!important}
+html body.design-refresh #app .teen-reference-page .teen-ref-progress p,html body.design-refresh #app .teen-reference-page .teen-ref-section .hint,html body.design-refresh #app .teen-reference-page .teen-day small,html body.design-refresh #app .teen-reference-page .teen-ref-person small {color:var(--sub)!important}
+html body.design-refresh #app #pg-inicio.teen-reference-page .youth-group {background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:13px;box-shadow:none!important}
+html body.design-refresh #app #pg-inicio.teen-reference-page .youth-group strong {color:var(--ink)!important}
+html body.design-refresh #app #pg-inicio.teen-reference-page .youth-group span {color:var(--sub)!important}
+html body.design-refresh #app #pg-inicio.teen-reference-page .youth-group[aria-pressed=true] {background:var(--ps)!important;border-color:var(--p)!important}
+html body.design-refresh #app .teen-reference-page :is(.youth-privacy,.youth-test-note) {background:var(--ps)!important;color:var(--sub)!important;border-color:var(--design-mint-ink)!important}
 html body.design-refresh #app .teen-reference-page .teen-day {color:var(--ink)!important;border-color:var(--line)!important}
 html body.design-refresh #app .teen-reference-page .teen-day-number {background:var(--ps);color:var(--p)}
 html body.design-refresh .teen-local-nav {background:var(--nav)!important;border-color:var(--line)!important;box-shadow:none;column-gap:4px}
