@@ -223,19 +223,22 @@
     page.classList.add('design-library');
     const title = page.querySelector('h2');
     if (title && !title.closest('.design-library-heading')) {
-      const heading = document.createElement('header');
-      heading.className = 'design-library-heading';
-      title.before(heading); heading.append(title);
+      const existing = title.parentElement?.matches('.music-head') ? title.parentElement : null;
+      const heading = existing || document.createElement('header');
+      heading.classList.add('design-library-heading');
+      if (!existing) { title.before(heading); heading.append(title); }
       const add = page.querySelector('.list-create-action');
-      if (add) heading.append(add);
+      if (add && add.parentElement !== heading) heading.append(add);
     }
     // Never move, replace or refocus the search input: typing may be in progress.
     const filters = page.querySelector('.organized-filters');
     const assistant = page.querySelector('.assistant-library');
     if (filters && assistant && !filters.closest('.design-library-tools')) {
-      const tools = document.createElement('div');
-      tools.className = 'design-library-tools';
-      filters.before(tools); tools.append(filters, assistant);
+      const existing = filters.parentElement?.matches('.music-tools') &&
+        filters.parentElement === assistant.parentElement ? filters.parentElement : null;
+      const tools = existing || document.createElement('div');
+      tools.classList.add('design-library-tools');
+      if (!existing) { filters.before(tools); tools.append(filters, assistant); }
     }
   }
 
