@@ -1,0 +1,70 @@
+/* Stable stage viewport, with IEB Interlagos colours and explicit reading choices. */
+.reader-stage {--reader-line:var(--line);color:var(--ink);background:var(--bg)}
+html body .reader-stage>.reader-stage-header {position:relative!important;inset:auto!important;flex:0 0 auto!important;transform:none!important;opacity:1!important;pointer-events:auto!important;transition:none!important;padding:8px 12px;gap:6px;background:var(--card)!important;color:var(--ink)!important;border-bottom:1px solid var(--line);z-index:1}
+.stage-heading {display:flex;align-items:center;gap:6px;min-width:0}
+.stage-heading>#perfTitle,.stage-heading>.apres-title-wrap {flex:1;min-width:0;margin:0}
+html body .reader-stage #perfTitle,html body .reader-stage #apresTitle {font:750 17px/1.25 system-ui,sans-serif!important;letter-spacing:-.3px}
+.reader-stage .apres-sub {color:var(--sub);font-size:11px;line-height:1.4}
+.reader-stage .apres-counter {background:var(--ps);color:var(--p)!important}
+html body .reader-stage-header button {min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:650 12px/1.2 system-ui,sans-serif;padding:6px 8px;box-shadow:none;cursor:pointer}
+.stage-reading-toolbar {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}
+.stage-reading-modes {display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);min-width:0}
+html body .stage-reading-modes button {flex:1;min-width:0;border:0;border-radius:8px;padding:6px;min-height:44px}
+html body .stage-reading-modes button[aria-pressed=true] {background:var(--ps);color:var(--p)}
+.stage-columns-btn {white-space:nowrap;min-width:76px!important}
+html body .reader-stage-header .stage-columns-btn[aria-pressed=true] {background:var(--ps);color:var(--p)}
+html body .reader-stage-header .font-ctl {position:static;inset:auto;transform:none;display:flex;opacity:1!important;pointer-events:auto!important;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:none;backdrop-filter:none;overflow:hidden}
+html body .reader-stage-header .font-ctl button {border:0;border-radius:0;width:44px;min-width:44px;height:44px;font-size:15px}
+.reader-stage-header .font-ctl .fctl-sz {display:none}
+.stage-tone-summary {display:flex;gap:6px;align-items:center;justify-content:space-between;min-width:0}
+.stage-tone-values,.reader-tone-values {display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;font-size:12px;line-height:1.5;color:var(--sub);min-width:0}
+.stage-tone-values strong,.reader-tone-values strong {color:var(--ink);font-weight:800}
+html body .stage-tone-summary>button {border:0;color:var(--p);padding:4px;min-width:51px}
+html body #perf.reader-stage #perfBody {position:relative!important;flex:1;min-height:0;overflow:hidden;padding:10px max(0px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(0px,env(safe-area-inset-left,0px))!important}
+html body #apres.reader-stage #apresBody {position:relative;flex:1;min-height:0;overflow:hidden}
+html body #apres.reader-stage #apresScroll {position:absolute;inset:0;top:0;left:0;right:0;overflow:hidden;transition:none;padding:10px 0!important}
+html body #perf.reader-stage[data-reading=large] #perfBody,html body #apres.reader-stage[data-reading=large] #apresScroll {overflow-y:auto!important;overflow-x:hidden!important}
+.reader-stage .cif-source-section {font-style:normal;font-weight:850;color:var(--acc)}
+.reader-stage .cif-source-chords {color:var(--p)}
+html body #apres.reader-stage .apres-nav-left,html body #apres.reader-stage .apres-nav-right,html body #apres.reader-stage #apresDots,html body #apres.reader-stage #apresSwipeHint {display:none!important}
+.stage-song-navigation {display:flex;align-items:center;gap:8px;flex:0 0 auto;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+.stage-song-navigation button {min-width:82px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--p);font:650 12px system-ui;cursor:pointer}
+.stage-song-navigation button:disabled {opacity:.4;cursor:default}
+html body .stage-song-navigation #apresNext {position:static;flex:1;min-width:0;padding:0;opacity:1!important;color:var(--sub);font-size:11px;pointer-events:none}
+.stage-settings {box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:auto;padding:20px;overflow-y:auto;overscroll-behavior:contain}
+.stage-settings::backdrop {background:#0d0b1bbb;backdrop-filter:blur(3px)}
+.stage-settings>header {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.stage-settings h2 {font-size:20px;line-height:1.3;margin:0}
+.stage-settings header>button {min-width:44px;min-height:44px;padding:6px}
+.stage-personal-hint,.stage-reading-explanation,.reader-personal-hint,.reader-source-reference p {color:var(--sub);font-size:12px;line-height:1.65;margin:12px 0}
+.stage-settings .perf-row2,.stage-settings .apres-row2 {display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0}
+.stage-settings .perf-ctrl-group {background:var(--bg);border:1px solid var(--line);padding:8px;border-radius:12px;color:var(--ink)}
+.stage-settings .pctrl-label {color:var(--sub);opacity:1;font-size:11px;text-transform:none;letter-spacing:0;line-height:1.3;margin-bottom:5px}
+.stage-settings .pctrl-val {font-size:22px}
+.stage-settings .pbtn,.stage-settings .apbtn {background:var(--ps);color:var(--p);min-height:44px;min-width:44px;border:1px solid var(--line);font:650 14px system-ui;border-radius:10px;padding:8px}
+.stage-settings .pctrl-btn {font-size:22px;background:transparent}
+.stage-settings .perf-info-row,.stage-settings .apres-capo-info {display:block;color:var(--sub);font-size:12px;line-height:1.5}
+.reader-settings-actions {display:flex!important;flex-wrap:wrap;gap:8px;margin-top:18px}
+.reader-settings-actions button {flex:1 1 100px!important;font-size:12px!important}
+.reader-settings-actions .song-default {flex-basis:100%!important;margin-top:6px}
+html body.design-refresh .reader-song-sheet .reading-adjustments>summary {gap:10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.reader-source-reference {margin:12px 0;border-top:1px solid var(--line);padding-top:8px}
+.reader-source-reference>summary {min-height:44px;display:flex;align-items:center;font-size:12px;font-weight:650;cursor:pointer}
+.reader-source-reference pre {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sub);font-size:12px;line-height:1.6}
+.reader-song-layout {display:flex;flex-direction:column;gap:12px;min-width:0}
+.reader-song-content,.reader-song-tools {min-width:0}
+html body.design-refresh .reader-song-sheet .music-reading-controls {position:static;margin:0}
+html body.design-refresh .reader-song-sheet .cif-box {margin-top:0}
+html body.design-refresh .reader-song-sheet .cif-source-section {font-style:normal;color:var(--acc)}
+@media(min-width:900px){
+ html body #sheet.reader-song-sheet {width:min(1120px,calc(100vw - 64px));max-width:1120px;padding:26px 30px!important}
+ .reader-song-layout {display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:26px;align-items:start}
+ .reader-song-content {grid-column:1;grid-row:1}
+ .reader-song-tools {grid-column:2;grid-row:1;position:sticky;top:12px}
+ .reader-song-tools .reading-quick-actions {flex-wrap:wrap}
+ .reader-song-tools .music-stage-entry {flex-basis:100%!important}
+ .reader-stage>.reader-stage-header {padding-left:24px!important;padding-right:24px!important}
+ .stage-reading-toolbar {max-width:440px}
+ .stage-tone-summary {max-width:440px}
+}
+@media(max-width:359px){.reader-stage>.reader-stage-header {padding-left:8px!important;padding-right:8px!important}.stage-reading-toolbar {gap:4px}.stage-columns-btn {min-width:70px!important;font-size:11px!important}.stage-reading-modes button {font-size:11px!important}.stage-tone-values {font-size:11px;gap:4px 8px}}
