@@ -13,7 +13,7 @@ function readerUpdate(stage){
   root.querySelectorAll('[data-reader-mode]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.readerMode==='large')===large)));
   const summary=root.querySelector('.stage-tone-values'),html=readerToneHtml(current.song,current.steps,current.capo);if(summary&&summary.innerHTML!==html)summary.innerHTML=html;
   const column=document.getElementById(stage==='perf'?'fitBtn':'apresColsBtn');
-  if(column){column.textContent=columns?'2 colunas':'1 coluna';column.setAttribute('aria-pressed',String(columns));column.setAttribute('aria-label',columns?'Usar uma coluna':'Usar duas colunas');column.title=columns?'Duas colunas ativas. Toque para usar uma.':'Uma coluna ativa. Toque para usar duas.';}
+  if(column){column.textContent=columns?'2 colunas':'1 coluna';column.classList.toggle('active',columns);column.setAttribute('aria-pressed',String(columns));column.setAttribute('aria-label',columns?'Usar uma coluna':'Usar duas colunas');column.title=columns?'Duas colunas ativas. Toque para usar uma.':'Uma coluna ativa. Toque para usar duas.';}
   const settings=document.getElementById(stage+'ReaderSettings');
   const label=settings?.querySelector('.stage-personal-hint');
   if(label)label.textContent=(readerToneModel(current.song,current.steps,current.capo).personal?'Você está usando um ajuste pessoal. ':'Padrão da música. ')+'As mudanças de tom e capo ficam neste aparelho; a cifra da equipe não é alterada.';
