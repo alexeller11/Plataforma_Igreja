@@ -128,10 +128,166 @@
     }
   }
 
+  function disclosure(className, label) {
+    const details = document.createElement('details');
+    details.className = className;
+    const summary = document.createElement('summary');
+    summary.textContent = label;
+    details.append(summary);
+    return details;
+  }
+
+  function ebd(page) {
+    const active = typeof churchArea !== 'undefined' && churchArea === 'ebd';
+    page.classList.toggle('design-ebd', active);
+    if (!active) return;
+    const reader = page.querySelector(':scope > .ebd-reader');
+    if (reader) {
+      const article = reader.querySelector('.ebd-lesson-text');
+      const resources = [...reader.children].filter(node => node.matches('details.ebd-highlight'));
+      if (article && resources.length) {
+        let tools = reader.querySelector('.design-study-tools');
+        if (!tools) {
+          tools = disclosure('design-study-tools', 'Recursos para o professor');
+          article.before(tools);
+        }
+        resources.forEach(node => tools.append(node));
+      }
+      return;
+    }
+    const content = page.querySelector('#ebdContent');
+    if (!content) return;
+    // This remains the original devotional button and its original handler.
+    const devotional = [...page.children].find(node => node.tagName === 'BUTTON' &&
+      node.textContent.trim() === 'Devocionais da juventude');
+    if (devotional) {
+      devotional.classList.add('design-ebd-devotional');
+      if (content.nextElementSibling !== devotional) content.after(devotional);
+    }
+    content.querySelectorAll('.ebd-class').forEach((button, index) => {
+      if (button.querySelector('.design-class-icon')) return;
+      const mark = document.createElement('span');
+      mark.className = 'design-class-icon design-class-' + index;
+      mark.setAttribute('aria-hidden', 'true');
+      mark.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1Zm0 0v15"/></svg>';
+      button.prepend(mark);
+    });
+    const list = content.querySelector('.ebd-lesson-list');
+    if (!list) return; // Wait for the existing authorized request to finish.
+    const schedule = content.querySelector('.ebd-schedule');
+    const roster = content.querySelector('.ebd-teacher-line');
+    const actions = [...content.children].filter(node => node.tagName === 'BUTTON' &&
+      (node.textContent.trim() === 'Professores da turma' || /Nova lição$/.test(node.textContent.trim())));
+    let controls = content.querySelector('.design-ebd-controls');
+    if (!controls && (schedule || actions.length)) {
+      controls = document.createElement('div');
+      controls.className = 'design-ebd-controls';
+      list.before(controls);
+    }
+    if (schedule && controls && schedule.parentElement !== controls) controls.append(schedule);
+    if (roster && schedule && roster.parentElement !== schedule) schedule.querySelector('summary').after(roster);
+    if (actions.length && controls) {
+      let management = controls.querySelector('.design-ebd-management');
+      if (!management) {
+        management = disclosure('design-ebd-management', 'Gerenciar turma');
+        controls.append(management);
+      }
+      actions.forEach(button => management.append(button));
+    }
+    content.querySelectorAll('.ebd-highlight').forEach(card => {
+      if (card.querySelector('h2')?.textContent !== 'Próxima aula') return;
+      card.classList.add('design-next-lesson');
+      const button = card.querySelector('button');
+      if (button) { button.classList.remove('ghost'); button.classList.add('p'); }
+      const info = card.querySelector('p');
+      if (!info || info.querySelector('.design-next-title')) return;
+      const parts = info.textContent.split(' · ');
+      if (parts.length < 3) return;
+      const nextItem = [...list.querySelectorAll('.ebd-lesson-button')].find(item =>
+        item.querySelector('time')?.textContent === parts[0]);
+      if (!nextItem) return;
+      const date = document.createElement('span');
+      date.className = 'design-next-date'; date.textContent = parts[0];
+      const teacher = document.createElement('span');
+      teacher.className = 'design-next-teacher';
+      teacher.textContent = info.textContent.endsWith(' · Você dá esta aula') ? 'Você dá esta aula' :
+        nextItem.querySelector('.ebd-assigned-teacher')?.textContent || parts.slice(2).join(' · ');
+      const title = document.createElement('strong');
+      title.className = 'design-next-title'; title.textContent = nextItem.querySelector('strong')?.textContent || parts[1];
+      info.replaceChildren(date, title, teacher);
+    });
+  }
+
+  function library(page) {
+    if (!page) return;
+    page.classList.add('design-library');
+    const title = page.querySelector('h2');
+    if (title && !title.closest('.design-library-heading')) {
+      const heading = document.createElement('header');
+      heading.className = 'design-library-heading';
+      title.before(heading); heading.append(title);
+      const add = page.querySelector('.list-create-action');
+      if (add) heading.append(add);
+    }
+    // Never move, replace or refocus the search input: typing may be in progress.
+    const filters = page.querySelector('.organized-filters');
+    const assistant = page.querySelector('.assistant-library');
+    if (filters && assistant && !filters.closest('.design-library-tools')) {
+      const tools = document.createElement('div');
+      tools.className = 'design-library-tools';
+      filters.before(tools); tools.append(filters, assistant);
+    }
+  }
+
+  function profile(page) {
+    if (!page) return;
+    const account = page.querySelector('.profile-account');
+    if (!account) return;
+    page.classList.add('design-profile');
+    let layout = page.querySelector('.design-profile-layout');
+    if (!layout) {
+      layout = document.createElement('div'); layout.className = 'design-profile-layout';
+      const main = document.createElement('div'); main.className = 'design-profile-main';
+      const side = document.createElement('div'); side.className = 'design-profile-side';
+      layout.append(main, side); account.before(layout);
+    }
+    const main = layout.querySelector('.design-profile-main');
+    const side = layout.querySelector('.design-profile-side');
+    if (account.parentElement !== main) main.prepend(account);
+    for (const section of page.querySelectorAll('.profile-section')) {
+      const actions = [...section.querySelectorAll('button')].map(b => b.getAttribute('onclick') || '');
+      if (actions.some(action => action.startsWith('toggleDark('))) {
+        if (section.parentElement !== main) main.append(section);
+      } else if (section.querySelector('#offlinePrepare')) {
+        section.classList.add('design-offline-section');
+        if (section.parentElement !== main) main.append(section);
+      } else {
+        const manager = section.classList.contains('profile-management');
+        const help = section.dataset.connectionCheck === 'true' || actions.some(action => action.startsWith("go('sobre')"));
+        const name = manager ? 'management' : help ? 'help' : 'tools';
+        let group = side.querySelector('[data-profile-group="' + name + '"]');
+        if (!group) {
+          group = disclosure('design-profile-group', manager ? 'Ferramentas de gestão' : help ? 'Ajuda e aplicativo' : 'Ferramentas e equipe');
+          group.dataset.profileGroup = name; side.append(group);
+        }
+        if (section.parentElement !== group) group.append(section);
+      }
+    }
+    // Async connection/offline decorators can append later; keep a stable order.
+    const order = ['tools', 'management', 'help'];
+    order.forEach((name, index) => {
+      const group = side.querySelector('[data-profile-group="' + name + '"]');
+      const before = [...side.children].find(node => order.indexOf(node.dataset.profileGroup) > index);
+      if (group && before && group.nextElementSibling !== before) side.insertBefore(group, before);
+    });
+  }
+
   function paint() {
     const page = document.getElementById('pg-inicio');
-    if (page) home(page);
+    if (page) { home(page); ebd(page); }
     service(document.getElementById('pg-service'));
+    library(document.getElementById('pg-biblioteca'));
+    profile(document.getElementById('pg-conta'));
   }
   let scheduled = false;
   function schedule() {
