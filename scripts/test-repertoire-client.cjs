@@ -1,0 +1,26 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const local=new Map();let fail=false,pending=null,shellMissing=false,redirect=false,prepared=false,writes=0;
+const song={id:'song',title:'Canção',key:'G',capo:0,chordpro:'[G]Letra'},service={id:'service',songIds:['song'],groupId:'group'},group={id:'group',members:[]},state={songs:[song],services:[service],groups:[group]};
+const c={state,currentUser:{uid:'a',getIdToken:async()=> 'token-a'},navigator:{onLine:true,serviceWorker:{controller:{postMessage:(msg,ports)=>{ports[0].postMessage({cache:'shell',assets:['/index.html','/repertoire.js','/repertoire-model.js','/repertoire.css']});ports[0].close();}},getRegistration:async()=>null}},localStorage:{getItem:k=>local.get(k)||null,setItem:(k,v)=>local.set(k,v),removeItem:k=>local.delete(k)},document:{},route:'service',openSvcId:'service',requestAnimationFrame:()=>1,setTimeout,clearTimeout,MessageChannel:require('node:worker_threads').MessageChannel,AbortController,Date,JSON,Map,Set,Promise,esc:String,workspaceRefresh(){},mobileNotice(){},modalAccount(){},caches:{keys:async()=>['shell'],open:async()=>({match:async path=>({ok:!(shellMissing&&path==='/index.html'),redirected:redirect})})}};c.window=c;
+const snapshots=()=>Object.fromEntries(['songs','services','groups'].map(name=>[name,{savedAt:Date.now(),durable:prepared,documents:state[name].map(row=>({id:row.id,exists:true,data:JSON.parse(JSON.stringify(row))}))}]));
+c.db={offlineSnapshot:name=>snapshots()[name],prepareOffline:async()=>{if(pending)await pending.promise;if(fail)throw Error('Storage failed');prepared=true;}};
+vm.createContext(c);vm.runInContext(fs.readFileSync('app/repertoire-model.js','utf8').replaceAll('export function','function'),c);
+let reviewed=null;const response=()=>{const snapshot=c.repertoireSnapshot(service,state.songs);return {service:'service',snapshot,revision:'a'.repeat(64),reviewedSnapshot:reviewed,reviewedRevision:reviewed?'a'.repeat(64):'',reviewedAt:reviewed?'2026-12-08T12:00:00Z':''};};
+c.fetch=async(url,options)=>{if(pending)await pending.promise;if(fail)throw Error('Network failed');if(options.method==='POST'){writes++;reviewed=c.repertoireSnapshot(service,state.songs);}return {ok:true,json:async()=>response()};};
+const source=fs.readFileSync('app/repertoire.js','utf8').replace(/^import .*;$/m,'');vm.runInContext(source.slice(0,source.indexOf('const repertoireRenderBase=')),c);vm.runInContext('repertoireSchedule=function(){}',c);
+const deferred=()=>{let resolve;return {promise:new Promise(r=>resolve=r),resolve};};
+(async()=>{
+ assert.equal(c.repertoireView(service).ready,false);
+ await c.repertoireLoad('service');assert.equal(c.repertoireView(service).fresh,true);assert.equal(c.repertoireView(service).reviewed,false);assert.equal(writes,0);
+ await c.repertoireCheckShell(true);assert.equal(vm.runInContext('repertoireShell',c),true);
+ await c.repertoireConfirm('service');assert.equal(c.repertoireView(service).reviewed,true);assert.equal(c.repertoireView(service).ready,false,'a receipt alone is not offline proof');
+ await c.repertoirePrepare('service');assert.equal(c.repertoireView(service).ready,true);
+ shellMissing=true;await c.repertoireCheckShell(true);assert.equal(c.repertoireView(service).ready,false,'one missing shell asset invalidates readiness');shellMissing=false;redirect=true;await c.repertoireCheckShell(true);assert.equal(c.repertoireView(service).ready,false,'redirected navigation response cannot qualify');redirect=false;await c.repertoireCheckShell(true);
+ state.songs=[{...song,key:'A'}];assert(c.repertoireView(service).changes.some(d=>d.detail==='Tom: G → A'));assert.equal(c.repertoireView(service).reviewed,false);
+ fail=true;await c.repertoireLoad('service',true);assert.equal(c.repertoireView(service).fresh,false);const oldWrites=writes;await c.repertoireConfirm('service');assert.equal(writes,oldWrites,'no acknowledgement after failed refresh');
+ c.currentUser={uid:'b',getIdToken:async()=> 'token-b'};assert.equal(c.repertoireView(service).reviewed,false);assert.equal(c.repertoireView(service).changes.length,0,'another person cannot see cached review metadata');
+ fail=false;pending=deferred();const request=c.repertoireLoad('service',true);await Promise.resolve();c.currentUser={uid:'c',getIdToken:async()=> 'token-c'};pending.resolve();pending=null;await request;assert(!local.has('iebi-repertoire:c:service'),'late old-account response is never stored under new account');
+ c.currentUser={uid:'a',getIdToken:async()=> 'token-a'};c.navigator.onLine=false;assert.equal(c.repertoireView(service).fresh,false);const offlineWrites=writes;await c.repertoireConfirm('service');assert.equal(writes,offlineWrites);
+ c.navigator.onLine=true;fail=true;prepared=false;await c.repertoirePrepare('service');assert.equal(c.repertoireView(service).ready,false);assert(vm.runInContext('repertoireMessage',c).includes('Preparo não confirmado'));
+ console.log('PASS: no acknowledgement on open, receipt plus durable data plus complete clean shell required, stale song detection, failed refresh/write/storage handling, offline confirmation blocked, late account-response isolation and separate user cache.');
+})().catch(error=>{console.error(error);process.exitCode=1});

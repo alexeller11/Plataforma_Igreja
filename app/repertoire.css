@@ -1,0 +1,26 @@
+.repertoire-readiness{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;margin:0 0 20px;min-width:0}
+.repertoire-readiness.is-ready{background:var(--design-mint,#edf5f0);border-color:var(--acc)}
+.repertoire-readiness-heading{display:flex;align-items:center;gap:12px}
+.repertoire-readiness-icon{flex:0 0 38px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--ps);color:var(--p);font-size:22px;font-weight:750}
+.is-ready .repertoire-readiness-icon{background:var(--card);color:var(--acc)}
+.repertoire-eyebrow{font-size:9px;font-weight:750;letter-spacing:.8px;color:var(--sub)}
+html body #app #pg-service .repertoire-readiness h2{font:750 19px/1.3 system-ui,sans-serif;margin:3px 0 0;color:var(--ink);letter-spacing:-.4px}
+.repertoire-checks{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px;font-size:12px;color:var(--sub)}
+.repertoire-checks .is-ok{color:var(--acc);font-weight:650}
+.repertoire-status{font-size:13px;line-height:1.6;margin:12px 0;color:var(--sub)}
+.repertoire-changes{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.repertoire-changes h3{font-size:14px;line-height:1.4;margin:0 0 10px;color:var(--ink)}
+.repertoire-changes>p{font-size:13px;line-height:1.6;color:var(--sub);margin:0 0 14px}
+.repertoire-changes ul{list-style:none;margin:0;padding:0;max-height:310px;overflow-y:auto;overscroll-behavior:contain}
+.repertoire-changes li{padding:10px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.repertoire-changes li:first-child{border:0;padding-top:0}
+.repertoire-changes li strong,.repertoire-changes li span{display:block}
+.repertoire-changes li span{color:var(--sub);margin-top:3px}
+.repertoire-readiness-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+html body #app .repertoire-readiness-actions>.btn{flex:1 1 145px;min-height:46px;font-size:13px;margin:0;padding:10px 12px;line-height:1.3;white-space:normal}
+html body #app .repertoire-readiness-actions>.btn:last-child{flex:0 1 auto;min-width:86px}
+.repertoire-help{font-size:11px;line-height:1.6;color:var(--sub);margin:12px 0 0}
+.repertoire-row-change{display:inline-flex;align-items:center;border-radius:6px;padding:3px 6px;background:var(--ps);color:var(--p);font-size:10px;font-weight:750;line-height:1.3}
+@media(min-width:800px){html body.design-refresh #app #pg-service>.repertoire-readiness{grid-column:1/-1}.repertoire-readiness-actions{max-width:520px}.repertoire-changes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}}
+
+html body #app .repertoire-replaced-download{display:none!important}
