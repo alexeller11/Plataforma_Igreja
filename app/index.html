@@ -697,7 +697,7 @@ window.__louvorBootTimer=setTimeout(()=>{if(!window.__louvorBooted){const loadin
 </script>
 <!-- Bibliotecas oficiais incluídas no pacote para uso offline. -->
 <script src="/vendor/firebase-app-compat.js"></script>
-<script src="/data-client.js"></script>
+<script src="/storage.js"></script><script src="/offline-shell.js"></script><script src="/data-client.js"></script>
 <script src="/vendor/firebase-auth-compat.js"></script>
 
 
@@ -3635,7 +3635,7 @@ function closePerfMode(){
 /* ════════════ MODO APRESENTAÇÃO ════════════ */
 let apresServiceId=null, apresSongs=[], apresSongIdx=0, apresSteps=[], apresCapos=[];
 let apresWakeLock=null, apresScrollTmr=null, apresScrolling=false;
-let apresFontSize=18, apresFitOrigSize=18, apresTouchStartX=0, apresTouchStartY=0, apresFadeDir=1, apresDidSwipe=false;
+let apresFontSize=18, apresFitOrigSize=18, apresFadeDir=1;
 let apresControlsTmr=null, apresControlsLocked=false, apresPanelOpen=false, apresColumnsOn=false;
 
 async function requestWakeLock(){try{if('wakeLock' in navigator){apresWakeLock=await navigator.wakeLock.request('screen');}}catch(e){}}
@@ -3658,29 +3658,9 @@ function openApresMode(serviceId, startIdx=0){
   apresWakeControls();
   apresRender(false); requestWakeLock();
   requestAnimationFrame(apresMeasureTop);
-  const body=document.getElementById('apresBody');
-  body.addEventListener('touchstart',apresTouchStart,{passive:true});
-  body.addEventListener('touchend',apresTouchEnd,{passive:true});
-  // Swipe hint: mostra na primeira vez que abre o palco em touch device
-  if(('ontouchstart' in window) && !localStorage.getItem('apresSwipeHintSeen')){
-    const hint=document.getElementById('apresSwipeHint');
-    if(hint){
-      setTimeout(()=>{hint.classList.add('visible');},600);
-      setTimeout(()=>{hint.classList.remove('visible');localStorage.setItem('apresSwipeHintSeen','1');},3000);
-    }
-  }
+  // Touch gestures belong to scrolling and zoom. Songs change only by the
+  // labelled navigation buttons or keyboard/pedal controls.
 }
-let apresPinching=false,apresPinchEndedAt=0,apresSwipeAllowed=false;
-function apresTouchStart(e){if(e.touches.length!==1){apresPinching=true;apresSwipeAllowed=false;apresDidSwipe=true;return;}apresSwipeAllowed=!apresPinching&&(window.visualViewport?.scale||1)<=1.01&&Date.now()-apresPinchEndedAt>500&&!e.target?.closest?.('button,select,input,.font-ctl,.chord-token');apresTouchStartX=e.touches[0].clientX;apresTouchStartY=e.touches[0].clientY;apresDidSwipe=false;}
-function apresTouchEnd(e){
-  if(apresPinching){apresSwipeAllowed=false;apresDidSwipe=true;if(!e.touches?.length){apresPinching=false;apresPinchEndedAt=Date.now();setTimeout(()=>apresDidSwipe=false,500);}return;}
-  if(!apresSwipeAllowed||(window.visualViewport?.scale||1)>1.01)return;
-  apresSwipeAllowed=false;
-  const dx=e.changedTouches[0].clientX-apresTouchStartX;
-  const dy=e.changedTouches[0].clientY-apresTouchStartY;
-  if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>40){apresDidSwipe=true;apresNav(dx<0?1:-1);apresWakeControls();setTimeout(()=>apresDidSwipe=false,250);}
-}
-document.addEventListener('touchcancel',event=>{if(event.target?.closest?.('#apresBody')){apresPinching=false;apresSwipeAllowed=false;apresPinchEndedAt=Date.now();apresDidSwipe=true;setTimeout(()=>apresDidSwipe=false,500);}},{passive:true});
 function apresMeasureTop(){const root=document.getElementById('apres'),top=document.querySelector('#apres .apres-top');if(root&&top)root.style.setProperty('--apres-top-h',Math.ceil(top.offsetHeight)+'px');if(root?.classList.contains('open'))apresApplyFitLayout();}
 function apresHideControls(){
   const el=document.getElementById('apres'); if(!el)return;
@@ -3695,7 +3675,6 @@ function apresWakeControls(){
   apresControlsTmr=setTimeout(apresHideControls,5000);
 }
 function apresBodyTap(e){
-  if(apresDidSwipe)return;
   if(e.target.closest?.('.apres-top,.chord-token,#chordPopover'))return;
   const el=document.getElementById('apres'); if(!el)return;
   if(el.classList.contains('controls-hidden'))apresWakeControls();
@@ -3800,9 +3779,6 @@ function closeApresMode(){
   apresPanelOpen=false; apresControlsLocked=false;
   apresStopScroll(); releaseWakeLock();
   document.getElementById('apres').classList.remove('open','controls-hidden');
-  const body=document.getElementById('apresBody');
-  body.removeEventListener('touchstart',apresTouchStart);
-  body.removeEventListener('touchend',apresTouchEnd);
 }
 
 window.addEventListener('keydown',e=>{
@@ -4027,7 +4003,7 @@ function renderSobre(){
     <div class="card" style="margin-bottom:16px;text-align:center;padding:20px 16px">
       <div style="font-size:40px;margin-bottom:8px">🎵</div>
       <div style="font-size:20px;font-weight:800;margin-bottom:4px">Louvor · Repertório</div>
-      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.04 · ${new Date().getFullYear()}</div>
+      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.05 · ${new Date().getFullYear()}</div>
     </div>
     <div class="about-section">
       <h3>Funcionalidades</h3>

@@ -1,6 +1,6 @@
 import {repertoireSnapshot,repertoireChanges,repertoireStable,repertoireOfflineState} from './repertoire-model.js';
 
-const repertoireReviews=new Map(),repertoireRequests=new Set();
+const repertoireReviews=new Map(),repertoireRequests=new Set(),repertoireHydrations=new Map(),repertoireRecoveries=new Set();
 let repertoireShell=null,repertoireShellTask=null,repertoirePreparing=false,repertoireNetwork=navigator.onLine!==false,repertoireFrame=0,repertoireMessage='';
 const repertoireOwner=()=>currentUser?.uid||'';
 const repertoireKey=id=>repertoireOwner()+':'+id;
@@ -9,19 +9,11 @@ function repertoireStored(id){
  try{const row=JSON.parse(localStorage.getItem('iebi-repertoire:'+key)||'null');if(row?.owner===repertoireOwner()&&row.service===id){row.cached=true;repertoireReviews.set(key,row);return row;}}catch{}
  return null;
 }
-function repertoireRemember(id,data){const row={...data,owner:repertoireOwner(),service:id,at:Date.now(),cached:false};repertoireReviews.set(repertoireKey(id),row);try{localStorage.setItem('iebi-repertoire:'+repertoireKey(id),JSON.stringify(row));}catch{}return row;}
-function repertoireWorkerMessage(worker,type){return new Promise((resolve,reject)=>{const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(Error('A instalação offline não respondeu. Reabra o app com internet.'));},5000);channel.port1.onmessage=event=>{clearTimeout(timer);channel.port1.close();resolve(event.data);};worker.postMessage({type},[channel.port2]);});}
+async function repertoireHydrate(id){const owner=repertoireOwner(),key=repertoireKey(id);if(!owner)return;if(!repertoireHydrations.has(key))repertoireHydrations.set(key,(async()=>{const storage=window.iebiStorage,saved=await storage?.read('repertoire:'+key);if(repertoireOwner()!==owner)return;const current=repertoireStored(id),valid=saved?.owner===owner&&saved.service===id;if(valid&&(!current||saved.at>current.at))repertoireReviews.set(key,{...saved,cached:true});const legacy=storage?.legacy('iebi-repertoire:'+key);if(legacy?.value?.owner===owner&&legacy.value.service===id){const row=repertoireStored(id);if(row&&await storage.write('repertoire:'+key,row))storage.releaseLegacy('iebi-repertoire:'+key,legacy.raw);}repertoireSchedule();})());await repertoireHydrations.get(key);}
+async function repertoireRemember(id,data){const owner=repertoireOwner(),key=repertoireKey(id),row={...data,owner,service:id,at:Date.now(),cached:false};repertoireReviews.set(key,row);const storage=window.iebiStorage,legacy=storage?.legacy('iebi-repertoire:'+key);if(await storage?.write('repertoire:'+key,row))if(legacy)storage.releaseLegacy('iebi-repertoire:'+key,legacy.raw);return row;}
 async function repertoireCheckShell(force=false){
  if(repertoireShellTask&&!force)return repertoireShellTask;
- repertoireShellTask=(async()=>{try{
-  if(!navigator.serviceWorker||!window.caches)return false;
-  const registration=await navigator.serviceWorker.getRegistration(),worker=navigator.serviceWorker.controller||registration?.active;if(!worker)return false;
-  const status=await repertoireWorkerMessage(worker,'GET_OFFLINE_STATUS');
-  if(!Array.isArray(status?.assets)||!status.assets.includes('/repertoire.js')||!status.assets.includes('/repertoire-model.js')||!status.assets.includes('/repertoire.css'))return false;
-  if(!(await caches.keys()).includes(status.cache))return false;
-  const cache=await caches.open(status.cache),results=await Promise.all(status.assets.map(async path=>{const response=await cache.match(path);return !!response?.ok&&!response.redirected;}));
-  return results.every(Boolean);
- }catch{return false;}})();
+ repertoireShellTask=window.iebiOfflineShell.verify(force);
  repertoireShell=await repertoireShellTask;repertoireSchedule();return repertoireShell;
 }
 async function repertoireApi(id,body){
@@ -30,12 +22,12 @@ async function repertoireApi(id,body){
  try{const token=await user.getIdToken();const response=await fetch('/api/inbox'+(body?'':'?service='+encodeURIComponent(id)),{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store',signal:controller.signal});const data=await response.json();if(repertoireOwner()!==user.uid)throw Error('A conta foi alterada.');if(!response.ok)throw Object.assign(Error(data.error||'Não foi possível conferir o repertório.'),{status:response.status});return data;}finally{clearTimeout(timer);}
 }
 async function repertoireLoad(id,force=false){
- const owner=repertoireOwner(),key=repertoireKey(id),service=state.services.find(s=>s.id===id);if(!owner||!service||repertoireRequests.has(key)||navigator.onLine===false)return;
+ const owner=repertoireOwner(),key=repertoireKey(id);if(repertoireRecoveries.has(key)&&!force)return;await repertoireHydrate(id);const service=state.services.find(s=>s.id===id);if(repertoireOwner()!==owner||!owner||!service||repertoireRequests.has(key)||navigator.onLine===false)return;
  const signature=repertoireStable(repertoireSnapshot(service,state.songs)),previous=repertoireStored(id);
  if(!force&&previous?.requested===signature&&Date.now()-previous.at<55000)return;
  repertoireRequests.add(key);repertoireSchedule();
- try{const data=await repertoireApi(id);if(repertoireOwner()!==owner)return;const row=repertoireRemember(id,data);row.requested=signature;row.error='';}
- catch(error){if(repertoireOwner()!==owner)return;if(error.status===401||error.status===403){repertoireReviews.delete(key);try{localStorage.removeItem('iebi-repertoire:'+key);}catch{}}else{const row=previous||{owner,service:id};row.requested=signature;row.at=Date.now();row.error=error.message||'Não foi possível atualizar.';row.cached=true;repertoireReviews.set(key,row);}}
+ try{const data=await repertoireApi(id);if(repertoireOwner()!==owner)return;const row=await repertoireRemember(id,data);row.requested=signature;row.error='';}
+ catch(error){if(repertoireOwner()!==owner)return;if(error.status===401||error.status===403){repertoireReviews.delete(key);await window.iebiStorage?.remove('repertoire:'+key);try{localStorage.removeItem('iebi-repertoire:'+key);}catch{}}else{const row=previous||{owner,service:id};row.requested=signature;row.at=Date.now();row.error=error.message||'Não foi possível atualizar.';row.cached=true;repertoireReviews.set(key,row);}}
  finally{repertoireRequests.delete(key);repertoireSchedule();}
 }
 function repertoireView(service){
@@ -69,13 +61,28 @@ async function repertoireConfirm(id){
  const owner=repertoireOwner(),key=repertoireKey(id),service=state.services.find(s=>s.id===id);if(!service||repertoireRequests.has(key))return;
  const view=repertoireView(service);if(!view.fresh){repertoireLoad(id,true);return;}
  repertoireRequests.add(key);repertoireMessage='Salvando sua conferência…';repertoireSchedule();
- try{const result=await repertoireApi(id,{action:'repertoire-seen',service:id,revision:view.review.revision});if(repertoireOwner()!==owner)return;repertoireRemember(id,result);repertoireMessage='Conferência salva na sua conta.';workspaceRefresh(true);}
- catch(error){if(repertoireOwner()!==owner)return;repertoireMessage=error.message||'Conferência não confirmada. Tente novamente com conexão.';if(error.status===409){const row=repertoireStored(id);if(row)row.cached=true;}}
- finally{repertoireRequests.delete(key);repertoireSchedule();}
+ try{const result=await repertoireApi(id,{action:'repertoire-seen',service:id,revision:view.review.revision});if(repertoireOwner()!==owner)return;await repertoireRemember(id,result);if(repertoireOwner()!==owner)return;repertoireMessage='Conferência salva na sua conta.';workspaceRefresh(true);}
+ catch(error){
+  if(repertoireOwner()!==owner)return;
+  repertoireMessage=error.message||'Conferência não confirmada. Tente novamente com conexão.';
+  if(error.status===409){
+   repertoireRecoveries.add(key);
+   const row=repertoireStored(id);if(row)row.cached=true;
+   repertoireMessage='O repertório mudou. Buscando a versão mais recente…';repertoireSchedule();
+   try{
+    // Refresh the source and the receipt together; never retry an acknowledgement.
+    await db.refreshOffline(['songs','services']);if(repertoireOwner()!==owner)return;
+    repertoireRequests.delete(key);await repertoireLoad(id,true);if(repertoireOwner()!==owner)return;
+    const latest=state.services.find(s=>s.id===id),fresh=latest&&repertoireView(latest).fresh;
+    repertoireMessage=fresh?'Repertório atualizado. Confira as mudanças e confirme novamente.':'Sua conferência não foi salva. Não foi possível conferir a versão atual; tente Atualizar com conexão.';
+   }catch{if(repertoireOwner()===owner)repertoireMessage='Sua conferência não foi salva. A cópia anterior foi preservada; tente Atualizar com conexão.';}
+  }
+ }
+ finally{repertoireRecoveries.delete(key);repertoireRequests.delete(key);repertoireSchedule();}
 }
 async function repertoirePrepare(id){
  if(repertoirePreparing)return;if(!currentUser)return modalAccount();const owner=repertoireOwner();repertoirePreparing=true;repertoireMessage='Baixando e conferindo cifras, escala e arquivos do app…';repertoireSchedule();
- try{await db.prepareOffline();if(repertoireOwner()!==owner)return;const shell=await repertoireCheckShell(true);if(!shell)throw Error('Os arquivos offline ainda não estão completos. Reabra o app com internet e tente novamente.');const service=state.services.find(s=>s.id===id),view=service&&repertoireView(service);if(!view?.offline.ready)throw Error(view?.offline.message||'O culto não está mais disponível.');repertoireMessage='Cifras e escala guardadas. '+(view.reviewed?'Sua conferência está em dia.':'Confira o repertório para concluir seu preparo.');mobileNotice('Cifras e escala guardadas neste aparelho.');await repertoireLoad(id,true);}
+ try{await db.prepareOffline();if(repertoireOwner()!==owner)return;await window.iebiOfflineShell.prepare();if(repertoireOwner()!==owner)return;await repertoireCheckShell(true);const service=state.services.find(s=>s.id===id),view=service&&repertoireView(service);if(!view?.offline.ready)throw Error(view?.offline.message||'O culto não está mais disponível.');repertoireMessage='Cifras e escala guardadas. '+(view.reviewed?'Sua conferência está em dia.':'Confira o repertório para concluir seu preparo.');mobileNotice('Cifras e escala guardadas neste aparelho.');await repertoireLoad(id,true);}
  catch(error){if(repertoireOwner()===owner)repertoireMessage='Preparo não confirmado. '+(error.message||'Tente novamente.');}
  finally{repertoirePreparing=false;repertoireSchedule();}
 }
@@ -88,5 +95,5 @@ window.addEventListener('offline',()=>{repertoireNetwork=false;repertoireSchedul
 window.addEventListener('online',()=>{repertoireNetwork=true;});
 navigator.serviceWorker?.addEventListener('controllerchange',()=>{repertoireShell=null;repertoireCheckShell(true);});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&route==='service'){repertoireLoad(openSvcId);repertoireCheckShell(true);}});
-auth.onAuthStateChanged(()=>{repertoireReviews.clear();repertoireMessage='';repertoireSchedule();});
+auth.onAuthStateChanged(()=>{repertoireReviews.clear();repertoireHydrations.clear();repertoireMessage='';repertoireSchedule();});
 if(route==='service'){repertoirePaint();repertoireLoad(openSvcId);repertoireCheckShell();}

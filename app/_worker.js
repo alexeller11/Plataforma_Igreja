@@ -1311,7 +1311,7 @@ var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   if(path==='/api/devocionais/recipients')return handleDevotionalRecipients(request,env,d1Identity);
   if (path === '/api/devocionais'){try{const routing=await getDevotionalRouting(env);return await handleDevotionals(request,env,d1Identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor,{...routing,notify:message=>notifyDevotionalMail(env,message),waitUntil:p=>ctx.waitUntil(p)});}catch{return Response.json({error:'Não foi possível conferir o encaminhamento. Tente novamente.'},{status:503});}}
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
-  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.04",ok:true}, {headers:{"Cache-Control":"no-store"}});
+  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.05",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);
   if (path === "/api/account-area") {
     const actor = await d1Identity(request);
@@ -1578,7 +1578,7 @@ async function pushMinistry(request, env, body, uid) {
    Se não houver chave, o limite gratuito acabar ou o Gemini falhar, usa a IA da Cloudflare (só sugestões de músicas).
    Limites por pessoa: 5 por minuto (aiRateAllowed) e 40 por dia (KV "aicount:<uid>:<dia>"). */
 /* Ajuste 40: Flash-Lite responde em poucos segundos e tem cota gratuita maior; o "flash-latest" pensava por mais de 40 s. */
-var GEMINI_DEFAULT_MODEL = "gemini-flash-lite-latest";
+var GEMINI_DEFAULT_MODEL = "gemini-3.5-flash-lite";
 var APP_HELP = ECOSYSTEM_HELP;
 function assistantBoundedCatalogue(value) {
   if (!Array.isArray(value) || value.length > 600) throw Error("catalogue");
@@ -1596,9 +1596,10 @@ function assistantBoundedContext(c) {
   return { screen: str(c.screen, 40), devotional: c.devotional && typeof c.devotional === "object" ? {day: Number.isInteger(c.devotional.day) && c.devotional.day >= 1 && c.devotional.day <= 31 ? c.devotional.day : null, title: str(c.devotional.title,160),reading: str(c.devotional.reading,160),story: str(c.devotional.story,3000),text: str(c.devotional.text,3000),reflection: str(c.devotional.reflection,1500),mission: str(c.devotional.mission,1500),prayer: str(c.devotional.prayer,1500)} : null, lesson: c.lesson && typeof c.lesson === "object" ? {title: str(c.lesson.title,160), text: str(c.lesson.text,24000), truncated: typeof c.lesson.text === "string" && c.lesson.text.length > 24000} : null, service: s ? { title: str(s.title, 80), date: str(s.date, 20), theme: str(s.theme, 160), verse: str(s.verse, 120), note: str(s.note, 300), songs: Array.isArray(s.songs) ? s.songs.filter((x) => typeof x === "string").slice(0, 20).map((x) => x.slice(0, 160)) : [] } : null };
 }
 async function geminiJson(env, system, user) {
-  const first = /^[a-z0-9.-]{3,60}$/.test(env.GEMINI_MODEL || "") ? env.GEMINI_MODEL : GEMINI_DEFAULT_MODEL;
-  /* Ajuste 42: se o modelo estiver sobrecarregado (503), sem cota (429) ou não existir (404), tenta o próximo. */
-  const models = [...new Set([first, "gemini-2.5-flash-lite", "gemini-2.5-flash"])];
+  // Explicit models with a free API tier; retired environment overrides fall back safely.
+  const allowed = [GEMINI_DEFAULT_MODEL, "gemini-2.5-flash-lite"];
+  const first = allowed.includes(env.GEMINI_MODEL) ? env.GEMINI_MODEL : GEMINI_DEFAULT_MODEL;
+  const models = [...new Set([first, ...allowed])];
   let response, lastError = null;
   for (const model of models) {
     const call = (thinkingConfig) => fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent", {
@@ -1608,8 +1609,8 @@ async function geminiJson(env, system, user) {
       signal: AbortSignal.timeout(8e3)
     });
     /* Pede resposta direta, sem "pensar". Cada geração de modelo usa um nome de opção diferente:
-       tenta thinkingBudget 0 (2.x), depois thinkingLevel "minimal" (3.x) e, se o modelo recusar as duas (erro 400), sem a opção. */
-    for (const thinking of [{ thinkingBudget: 0 }, { thinkingLevel: "minimal" }, null]) {
+       usa thinkingBudget 0 (2.x) ou thinkingLevel "minimal" (3.x); se recusar (400), tenta sem a opção. */
+    for (const thinking of [model.startsWith("gemini-3.") ? { thinkingLevel: "minimal" } : { thinkingBudget: 0 }, null]) {
       try { response = await call(thinking); } catch (error) { lastError=error; response=null; break; }
       if (response.status !== 400 || !thinking) break;
     }
