@@ -285,9 +285,22 @@
     });
   }
 
+  function cellSections(page) {
+    // Style prepared HTML as well as fresh PDF/OCR renders. Keep all text and links intact.
+    for (const block of page.querySelectorAll('.cell-reader-text>p,.cell-reader-text>h3')) {
+      if (block.dataset.cellSection) continue;
+      const label = (block.querySelector(':scope>strong')?.textContent || block.textContent || '')
+        .normalize('NFD').replace(/\p{M}/gu, '').trim();
+      const match = label.match(/^(?:(?:\d{1,2}|[ivx]+)[.)\s–—-]+)?(louvor(?:\s+e\s+adoracao)?|quebra[\s‐‑–—-]*gelo)\s*(?:\([^)]{0,40}\))?\s*(?::|[–—-]|$)/i);
+      if (!match) continue;
+      block.classList.add('cell-ask');
+      block.dataset.cellSection = /^louvor/i.test(match[1]) ? 'worship' : 'icebreaker';
+    }
+  }
+
   function paint() {
     const page = document.getElementById('pg-inicio');
-    if (page) { home(page); ebd(page); }
+    if (page) { home(page); ebd(page); cellSections(page); }
     service(document.getElementById('pg-service'));
     library(document.getElementById('pg-biblioteca'));
     profile(document.getElementById('pg-conta'));

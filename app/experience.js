@@ -494,11 +494,12 @@ function cellsLessonLines(pages){const lines=[];for(const items of pages){let cu
 function cellsLessonHtml(lines){
  const lens=lines.filter(Boolean).map(l=>l.length).sort((a,b)=>a-b),full=lens[Math.floor(lens.length*.9)]||80;
  const upper=t=>/[A-ZÀ-Ý]/.test(t)&&t===t.toLocaleUpperCase('pt-BR');
- const labelOf=l=>{const m=l.match(/^([^:]{2,70}):\s*(.*)$/);return m&&upper(m[1])&&!/^https?$/i.test(m[1])?m:null;};
+ const section=t=>/^(?:(?:\d{1,2}|[ivx]+)[.)\s–—-]+)?(?:louvor(?:\s+e\s+adora[cç][aã]o)?|quebra[\s‐‑–—-]*gelo|pergunte)\s*(?:\([^)]{0,40}\))?$/i.test(t.trim());
+ const labelOf=l=>{const m=l.match(/^([^:]{2,70}):\s*(.*)$/);return m&&(upper(m[1])||section(m[1]))&&!/^https?$/i.test(m[1])?m:null;};
  const blocks=[];let cur=null;const flush=()=>{if(cur)blocks.push(cur);cur=null;};
  for(const line of lines){
-  if(!line){if(cur&&cur.text.length<full*.72)flush();continue;}
-  const label=labelOf(line),heading=!label&&upper(line)&&line.length<=110&&/[A-ZÀ-Ý]{3}/.test(line);
+  if(!line){if(cur&&(cur.label||cur.text.length<full*.72))flush();continue;}
+  const label=labelOf(line),heading=!label&&line.length<=110&&(section(line)||upper(line)&&/[A-ZÀ-Ý]{3}/.test(line));
   if(heading){flush();blocks.push({type:'h',text:line});continue;}
   if(label||!cur){flush();cur={type:'p',label:label?label[1].trim():'',text:label?label[2]:line};}
   else cur.text=/[A-Za-zÀ-ÿ]-$/.test(cur.text)&&/^[a-zà-ÿ]/.test(line)?cur.text.slice(0,-1)+line:(cur.text+' '+line);
@@ -510,7 +511,11 @@ function cellsLessonHtml(lines){
 async function cellsRead(id){const f=(cellsData?.files||[]).find(x=>x.id===id);if(!f)return;
  cellsReading=id;try{history.pushState({...history.state,cellsReader:id},'',location.hash);}catch{}window.scrollTo(0,0);
  delete cellsReadErrors[id];
- if(cellsSavedText(id)&&!navigator.onLine){churchRender();return;}
+ if(cellsSavedText(id)&&!navigator.onLine){
+  const owner=currentUser?.uid;churchRender();
+  try{const html=await cellsPrepare(id);if(currentUser?.uid===owner&&cellsReading===id&&churchArea==='cells'&&cellsAllowed()){const reader=document.querySelector('.cell-reader');if(reader?.dataset.id===id){const article=reader.querySelector('.cell-reader-text');if(article)article.innerHTML=html;}}}catch{/* Keep the readable saved copy on cache errors. */}
+  return;
+ }
  churchRender();
  try{await cellsPrepare(id);}
  catch(err){console.warn('cells read',err);cellsReadErrors[id]=`<p class="hint">${navigator.onLine?'Não foi possível preparar a leitura agora. '+esc(err?.message||''):'Sem internet. Esta lição ainda não foi aberta neste aparelho; abra com internet uma vez para ela ficar disponível offline.'}</p>`;}

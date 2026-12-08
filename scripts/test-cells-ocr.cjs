@@ -1,4 +1,16 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+// Existing PDF/OCR text can gain section boundaries without changing its words or links.
+const experience=fs.readFileSync('app/experience.js','utf8'),formatContext={esc:t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+vm.createContext(formatContext);vm.runInContext(experience.slice(experience.indexOf('function cellsLessonHtml('),experience.indexOf('async function cellsRead(')),formatContext);
+const formatted=formatContext.cellsLessonHtml(['Texto anterior.','','Louvor: Cantar juntos.','','Quebra‑gelo: Como foi sua semana?','','1. QUEBRA GELO','','Louvor e adoração (10 minutos): Acolher o grupo.','','PERGUNTE: Como ajudar?','','https://example.test/cancao','','Hoje o louvor nos ajuda a refletir.','','<script>teste</script>']);
+assert(formatted.includes('<p><strong>Louvor:</strong> Cantar juntos.</p>'));
+assert(formatted.includes('<p><strong>Quebra‑gelo:</strong> Como foi sua semana?</p>'));
+assert(formatted.includes('<h3>1. QUEBRA GELO</h3>'));
+assert(formatted.includes('<strong>Louvor e adoração (10 minutos):</strong> Acolher o grupo.'));
+assert(formatted.includes('<p class="cell-ask"><strong>PERGUNTE:</strong> Como ajudar?</p>'));
+assert(formatted.includes('<a href="https://example.test/cancao" target="_blank" rel="noopener">https://example.test/cancao</a>'));
+assert(formatted.includes('Hoje o louvor nos ajuda a refletir.'));assert(!formatted.includes('<strong>Hoje o louvor'));
+assert(!formatted.includes('<script>'));assert(formatted.includes('&lt;script&gt;teste&lt;/script&gt;'));
 const crypto=require('crypto'),assets='app/vendor/tesseract-6.0.1/';for(const [file,hash]of Object.entries(JSON.parse(fs.readFileSync(assets+'SHA256.json','utf8')))){const data=fs.readFileSync(assets+file);assert(data.length<25*1024*1024);assert.equal(crypto.createHash('sha256').update(data).digest('hex'),hash);}
 const cache=new Map(),storage=new Map();let downloads=0,ocrCalls=0,terminations=0,allowed=true,apiAllowed=true;
 let sources=['','Texto nativo suficientemente longo nesta segunda página da lição.'];
@@ -8,7 +20,7 @@ c.cellsOcrCache=async(method,key,value)=>{if(method==='get')return cache.has(key
 c.cellsOcrRecognize=async(job,page)=>{ocrCalls++;assert.equal(job.page,1);return{text:'A gratidão transforma a nossa vida e nos aproxima de Deus.',source:'ocr',confidence:92};};
 (async()=>{
  let html=await c.cellsPrepare('pdf');assert(html.includes('A gratidão'));assert(html.includes('Texto nativo'));assert.equal(ocrCalls,1);assert.equal(downloads,1);assert.equal(c.cellsSavedText('pdf'),html);
- html=await c.cellsPrepare('pdf');assert.equal(ocrCalls,1);assert.equal(downloads,1);assert(html.includes('A gratidão'));
+ html=await c.cellsPrepare('pdf');assert.equal(ocrCalls,1);assert.equal(downloads,1);assert(html.includes('A gratidão'));const rawRecord=structuredClone([...cache.values()][0]),format=c.cellsLessonHtml;c.cellsLessonHtml=lines=>'<section class="updated-format">'+lines.join('\n')+'</section>';assert((await c.cellsPrepare('pdf')).includes('updated-format'));assert.equal(ocrCalls,1);assert.equal(downloads,1);assert.deepEqual([...cache.values()][0],rawRecord,'format refresh preserves recognized text and checkpoint');c.cellsLessonHtml=format;
  c.currentUser={uid:'other',getIdToken:async()=>'token'};c.cellsOwner='other';assert.equal(c.cellsSavedText('pdf'),'');await c.cellsPrepare('pdf');assert.equal(ocrCalls,2);assert.equal(downloads,2);
  c.currentUser={uid:'revoked',getIdToken:async()=>'token'};c.cellsOwner='revoked';allowed=false;await assert.rejects(c.cellsPrepare('pdf'),/autorizada/);assert.equal(c.cellsSavedText('pdf'),'');allowed=true;apiAllowed=false;await assert.rejects(c.cellsPrepare('pdf'),/403/);assert.equal(ocrCalls,2);apiAllowed=true;
  c.currentUser={uid:'background',getIdToken:async()=>'token'};c.cellsOwner='background';assert.equal(await c.cellsPrepare('pdf',{background:true}),'');assert.equal(ocrCalls,2);

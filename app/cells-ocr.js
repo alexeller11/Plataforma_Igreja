@@ -107,7 +107,8 @@ cellsPrepare=function(id,options={}){
   let pdf,record;const cacheKey=cellsOcrKey(owner,id);
   try{
    record=await cellsOcrCache('get',cacheKey);cellsOcrCheck(job);
-   if(record?.complete&&record.html){cellsSaveText(id,record.html);cellsOcrProgress(job,'Texto recuperado do aparelho · sem processar novamente.'+(record.ocr?' Reconhecimento automático: confira com o PDF original.':''),100);return record.html;}
+   if(record?.complete&&record.html){const html=record.text?cellsLessonHtml(record.text.split(/\r?\n/)):record.html;cellsSaveText(id,html);cellsOcrProgress(job,'Texto recuperado do aparelho · sem processar novamente.'+(record.ocr?' Reconhecimento automático: confira com o PDF original.':''),100);return html;}
+   if(!navigator.onLine&&cellsSavedText(id)){cellsOcrProgress(job,'Cópia salva neste aparelho · sem processar novamente.',100);return cellsSavedText(id);}
    // Revalidate access before fetching/rendering new pages, including resumed work.
    const data=await cellsApi('GET');cellsOcrCheck(job);
    if(!(data.files||[]).some(f=>f.id===id))throw Error('Essa lição não está mais disponível.');

@@ -12,6 +12,8 @@ function readerUpdate(stage){
   const large=root.dataset.reading==='large',columns=stage==='perf'?perfColumnsOn:apresColumnsOn;
   root.querySelectorAll('[data-reader-mode]').forEach(button=>button.setAttribute('aria-pressed',String((button.dataset.readerMode==='large')===large)));
   const summary=root.querySelector('.stage-tone-values'),html=readerToneHtml(current.song,current.steps,current.capo);if(summary&&summary.innerHTML!==html)summary.innerHTML=html;
+  const toneButton=root.querySelector('.stage-tone-toggle'),tone=readerToneModel(current.song,current.steps,current.capo);
+  if(toneButton)toneButton.setAttribute('aria-label',`Ajustar tom e capotraste. Soa ${tone.sound}, acordes ${tone.shapes}, ${tone.capo?'capo na casa '+tone.capo:'sem capotraste'}. Mais opções da cifra.`);
   const column=document.getElementById(stage==='perf'?'fitBtn':'apresColsBtn');
   if(column){column.textContent=columns?'2 colunas':'1 coluna';column.classList.toggle('active',columns);column.setAttribute('aria-pressed',String(columns));column.setAttribute('aria-label',columns?'Usar uma coluna':'Usar duas colunas');column.title=columns?'Duas colunas ativas. Toque para usar uma.':'Uma coluna ativa. Toque para usar duas.';}
   const settings=document.getElementById(stage+'ReaderSettings');
@@ -54,9 +56,10 @@ function readerSetupStage(stage){
   root.classList.add('reader-stage');top.classList.add('reader-stage-header');
   const titleRow=root.querySelector(individual?'.perf-row1':'.apres-row1'),title=root.querySelector(individual?'#perfTitle':'.apres-title-wrap');
   const close=titleRow.querySelector(individual?'[onclick="closePerfMode()"]':'[onclick="closeApresMode()"]');
-  close.setAttribute('aria-label','Sair do palco');close.title='Sair do palco';
+  close.setAttribute('aria-label','Sair do palco');close.title='Sair do palco';close.classList.add('stage-close');
   const more=individual?document.getElementById('perfMoreBtn'):document.createElement('button');
   more.className=individual?'pbtn':'apbtn';more.textContent='⋯';more.setAttribute('aria-label','Mais opções da cifra');more.title='Mais opções da cifra';more.onclick=()=>readerOpenSettings(stage);
+  more.classList.add('stage-more');
   const heading=document.createElement('div');heading.className='stage-heading';heading.append(title,more,close);
   const dialog=document.createElement('dialog');dialog.id=stage+'ReaderSettings';dialog.className='stage-settings';dialog.setAttribute('aria-labelledby',stage+'ReaderSettingsTitle');
   dialog.innerHTML=`<header><h2 id="${stage}ReaderSettingsTitle">Ajustes da cifra</h2><button class="btn ghost" autofocus aria-label="Fechar ajustes">✕</button></header><p class="stage-personal-hint"></p>`;
@@ -70,7 +73,7 @@ function readerSetupStage(stage){
   for(const [value,label,aria]of [['whole','Inteira','Cifra inteira ajustada à tela'],['large','Maior','Leitura maior com rolagem vertical']]){const button=document.createElement('button');button.textContent=label;button.dataset.readerMode=value;button.setAttribute('aria-label',aria);button.title=aria;button.onclick=()=>readerSetMode(stage,value);modes.append(button);}
   row.append(modes,column,font);column.classList.add('stage-columns-btn');
   font.querySelectorAll('button').forEach((button,index)=>button.setAttribute('aria-label',index?'Aumentar fonte da cifra':'Diminuir fonte da cifra'));
-  const tone=document.createElement('div');tone.className='stage-tone-summary';tone.innerHTML='<div class="stage-tone-values" aria-label="Tom e capotraste atuais"></div><button>Ajustar</button>';tone.querySelector('button').onclick=()=>readerOpenSettings(stage);
+  const tone=document.createElement('div');tone.className='stage-tone-summary';tone.innerHTML=`<button type="button" class="stage-tone-toggle" aria-haspopup="dialog" aria-controls="${stage}ReaderSettings"><span class="stage-tone-values"></span><span class="stage-tone-action">Ajustar</span><span class="stage-tone-chevron" aria-hidden="true">⌄</span></button>`;tone.querySelector('button').onclick=()=>readerOpenSettings(stage);
   adjustments.querySelectorAll('.pctrl-label').forEach((label,index)=>label.textContent=index?'Casa do capo':'Tom que soa');
   adjustments.querySelectorAll('.perf-ctrl-group').forEach((group,index)=>group.querySelectorAll('button').forEach((button,n)=>button.setAttribute('aria-label',index?(n?'Subir casa do capotraste':'Baixar casa do capotraste'):(n?'Subir tom que soa':'Baixar tom que soa'))));
   const auto=individual?null:document.getElementById('apresScrollBtn');
