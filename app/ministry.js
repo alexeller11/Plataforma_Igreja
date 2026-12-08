@@ -1,5 +1,5 @@
 /* Explicit source chord reference, mandatory sign-in and ministry calendar. */
-const MINISTRY_VERSION='4.08';
+const MINISTRY_VERSION='4.09';
 ROLE_LABEL.coordenacao='Coordenação';ROLE_ICONS.coordenacao='◎';ROLE_ORDER.unshift('coordenacao');
 ROLE_LABEL.violao_guitarra='Violão / guitarra';ROLE_ICONS.violao_guitarra='♩';ROLE_ORDER.push('violao_guitarra');
 const ministryLegacyKey=m=>`${m.role||'outro'}:${m.name||''}`;
@@ -30,7 +30,7 @@ mobileRestoreDraft=function(){const saved=mobileStore.get(mobileDraftSession?.ke
 
 /* Access gate is outside the app so no repertoire appears before sign-in. */
 const gate=document.createElement('section');gate.id='ministryGate';gate.className='ministry-gate';gate.hidden=true;document.body.append(gate);
-function ministryRefreshGate(){const signed=!!currentUser;document.getElementById('app').inert=!signed;document.getElementById('app').hidden=!signed;document.getElementById('fab').hidden=!signed;gate.hidden=signed;if(signed)return;gate.innerHTML=`<div class="gate-card"><div class="brand-logo-panel"><img src="/ieb-interlagos.png" alt="IEB Interlagos" width="568" height="335"></div><div class="eyebrow">IEB INTERLAGOS</div><h1>Nossa igreja.<br>Juntos para servir.</h1><p>Escalas, repertórios, lições de Células, EBD, Comunicação e Pastoral em um só lugar.</p><ol class="gate-steps"><li><strong>Entre ou crie sua conta</strong> com Google ou e-mail.</li><li><strong>Marque seus ministérios</strong> no primeiro acesso.</li><li><strong>Acompanhe tudo no celular</strong>, inclusive sem internet.</li></ol><button class="btn p full" onclick="modalAccount()">Entrar ou criar conta</button></div>`;}
+function ministryRefreshGate(){const signed=!!currentUser;document.getElementById('app').inert=!signed;document.getElementById('app').hidden=!signed;document.getElementById('fab').hidden=!signed;gate.hidden=signed;if(signed)return;gate.innerHTML=`<div class="gate-card"><div class="gate-brand"><div class="brand-logo-panel"><img src="/ieb-interlagos.png" alt="IEB Interlagos" width="568" height="335"></div><div class="eyebrow">IEB INTERLAGOS</div><h1>Nossa igreja.<br>Juntos para servir.</h1><p>Escalas, repertórios, lições de Células, EBD, Comunicação e Pastoral em um só lugar.</p></div><div class="gate-access"><h2 class="gate-access-title">Acesse sua conta</h2><p class="gate-access-intro">Entre ou crie sua conta para acompanhar seus ministérios.</p><ol class="gate-steps"><li><strong>Entre ou crie sua conta</strong> com Google ou e-mail.</li><li><strong>Marque seus ministérios</strong> no primeiro acesso.</li><li><strong>Acompanhe tudo no celular</strong>, inclusive sem internet.</li></ol><button class="btn p full" onclick="modalAccount()">Entrar ou criar conta</button></div></div>`;}
 window.ministryRefreshGate=ministryRefreshGate;
 const ministryGoBase=go;
 go=function(route,id){ministryRefreshGate();return ministryGoBase(route,id);};
