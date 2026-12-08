@@ -1311,7 +1311,18 @@ var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   if(path==='/api/devocionais/recipients')return handleDevotionalRecipients(request,env,d1Identity);
   if (path === '/api/devocionais'){try{const routing=await getDevotionalRouting(env);return await handleDevotionals(request,env,d1Identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor,{...routing,notify:message=>notifyDevotionalMail(env,message),waitUntil:p=>ctx.waitUntil(p)});}catch{return Response.json({error:'Não foi possível conferir o encaminhamento. Tente novamente.'},{status:503});}}
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
-  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.05",ok:true}, {headers:{"Cache-Control":"no-store"}});
+  // Temporary private runtime diagnostic; fixed prompts only, expires automatically.
+  if (path === "/api/assistant-diagnostic" && request.method === "POST") {
+    const supplied=request.headers.get('Authorization')||'';
+    const hashed=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(supplied)))].map(n=>n.toString(16).padStart(2,'0')).join('');
+    if(Date.now()>1796763841669||hashed!=="c9305e831092b9007fd00c100c39ae4eb7f5039c337739a8cdc9d17a5c47e5e1")return Response.json({error:'Not found'},{status:404});
+    const list=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000',{headers:{'x-goog-api-key':env.GEMINI_API_KEY},signal:AbortSignal.timeout(8000)});
+    const metadata=await list.json();
+    const available=(metadata.models||[]).filter(m=>m.supportedGenerationMethods?.includes('generateContent')).map(m=>m.name);
+    let result='',error='';try{result=await geminiJson(env,'Responda em português, somente JSON com answer e songs vazio. Sugira três dinâmicas simples para uma célula na praça; não invente dados da igreja.',JSON.stringify({question:'Vou levar eles para fazer na pracinha a célula, o que poderia fazer de dinâmica?',context:{cells:{title:'Acolhimento e cuidado',text:'A reunião convida a ouvir, acolher e cuidar uns dos outros.'}},catalogue:[]}));}catch(e){error=String(e.message).slice(0,350);}
+    return Response.json({listStatus:list.status,available,result,error},{headers:{'Cache-Control':'no-store'}});
+  }
+  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.06",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);
   if (path === "/api/account-area") {
     const actor = await d1Identity(request);
@@ -1597,7 +1608,7 @@ function assistantBoundedContext(c) {
 }
 async function geminiJson(env, system, user) {
   // Explicit models with a free API tier; retired environment overrides fall back safely.
-  const allowed = [GEMINI_DEFAULT_MODEL, "gemini-2.5-flash-lite"];
+  const allowed = [GEMINI_DEFAULT_MODEL, "gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash"];
   const first = allowed.includes(env.GEMINI_MODEL) ? env.GEMINI_MODEL : GEMINI_DEFAULT_MODEL;
   const models = [...new Set([first, ...allowed])];
   let response, lastError = null;
