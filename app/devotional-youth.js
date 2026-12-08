@@ -10,7 +10,23 @@ const youthGateBase=ministryRefreshGate;
 ministryRefreshGate=function(){youthGateBase();const publicReading=!currentUser&&churchArea==='devotionals';document.body.classList.toggle('youth-guest',publicReading);if(publicReading){const app=document.getElementById('app');app.hidden=false;app.inert=false;gate.hidden=true;}else if(!currentUser&&!gate.querySelector('[data-youth-entry]'))gate.querySelector('.gate-card')?.insertAdjacentHTML('beforeend','<button class="btn ghost full" data-youth-entry onclick="teenEnter()">Ler devocional da juventude · sem login</button>');};
 window.ministryRefreshGate=ministryRefreshGate;
 const youthNavigationBase=churchNavigation;
-churchNavigation=function(){const result=youthNavigationBase();if(churchArea==='devotionals')document.getElementById('topSub').textContent='Devocional da Juventude';if(!currentUser&&churchArea==='devotionals'){const back=document.getElementById('churchMinistriesBack');if(back){back.hidden=true;back.onclick=null;}ministryRefreshGate();}return result;};
+function youthHome(){
+ devotionalCapturePosition(true);
+ if(currentUser)return churchOpen('church');
+ // Return to the public entry without rendering the private ministry portal.
+ churchArea='church';churchChosen=false;route='inicio';window.__iebiInitialHash='';
+ const app=document.getElementById('app');app.hidden=true;app.inert=true;gate.hidden=false;
+ churchNavigation();ministryRefreshGate();recordAppLocation();
+}
+function youthPaintHome(){
+ const existing=document.getElementById('devotionalHome');
+ if(churchArea!=='devotionals'){existing?.remove();return;}
+ if(existing)return;
+ const button=document.createElement('button');button.id='devotionalHome';button.type='button';button.className='btn ghost devotional-home';
+ button.innerHTML='<span aria-hidden="true">‹</span><span>Início</span>';button.setAttribute('aria-label','Início');button.title='Voltar ao início';button.onclick=youthHome;
+ document.querySelector('.topbar')?.prepend(button);
+}
+churchNavigation=function(){const result=youthNavigationBase();youthPaintHome();if(churchArea==='devotionals')document.getElementById('topSub').textContent='Devocional da Juventude';if(!currentUser&&churchArea==='devotionals'){const back=document.getElementById('churchMinistriesBack');if(back){back.hidden=true;back.onclick=null;}ministryRefreshGate();}return result;};
 function youthPickGroup(group){if(!youthGroups[group])return;youthGroup=group;try{sessionStorage.setItem('iebi-youth-group',group);}catch{}document.querySelectorAll('[data-youth-group]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.youthGroup===group)));const chosen=document.getElementById('youthChosen');if(chosen)chosen.textContent='Grupo escolhido: '+youthGroups[group].label+' · '+youthGroups[group].leaders;}
 function youthLogin(){youthLoginPending=true;window.__iebiInitialHash='#/devocionais/juventude/falar';teenDeepLinkHandled=false;modalAccount();const sub=document.querySelector('#sheet .sh-sub');if(sub)sub.textContent='A leitura é aberta. Entre ou crie uma conta apenas para enviar e acompanhar sua conversa privada.';}
 function youthShowTalk(box){const index=teenDevotions.findIndex(d=>d.id===devotionalData.reader?.lastLesson),d=teenDevotions[index<0?0:index];box.innerHTML=teenMasthead('Quer conversar?','JUVENTUDE · ESTAMOS POR AQUI')+`<section class="card teen-ref-section"><h3>Escolha os líderes do seu grupo</h3><p>Peça oração ou converse sobre algo que está vivendo. A leitura é aberta; a conversa exige login.</p><div class="youth-group-list">${Object.entries(youthGroups).map(([id,g])=>`<button class="btn ghost youth-group" data-youth-group="${id}" aria-pressed="${youthGroup===id}" onclick="youthPickGroup('${id}')"><strong>${g.label}</strong><span>${g.leaders}</span></button>`).join('')}</div><p id="youthChosen" role="status">${youthGroup?'Grupo escolhido: '+youthGroups[youthGroup].label+' · '+youthGroups[youthGroup].leaders:'Escolha seu grupo acima.'}</p>${youthDeliveryNotice()}</section>`+(currentUser?devotionalContact(d)+(devotionalData.manager||devotionalData.receiver?devotionalInbox():devotionalGroupedMessages((devotionalData.messages||[]).filter(m=>m.lesson!==d.id),false)):'<section class="card teen-ref-section"><h3>Sua conversa fica privada</h3><p>Entre ou crie uma conta para enviar oração ou desabafo e acompanhar a resposta aqui no app. Você pode continuar lendo sem entrar.</p><button class="btn p full" onclick="youthLogin()">Entrar para conversar</button></section>');const form=box.querySelector('#devotionalMessageForm');if(form)form.dataset.lesson=d.id;}

@@ -141,7 +141,13 @@ html body.design-refresh .music-sheet .fbtn {color:var(--p)}
 html body.design-refresh #app .teen-reference-page {--p:inherit;--ink:inherit;--sub:inherit;--line:inherit;--card:inherit;background:var(--bg)!important;color:var(--ink)!important;padding-top:18px!important}
 html body.design-refresh #app .teen-reference-page .app-name-notice {display:none!important}
 html body.design-refresh #app #pg-inicio.teen-reference-page .btn.p {background:var(--design-action)!important;color:#fff!important;border-color:transparent!important}
-html body.design-refresh #app .teen-reference-page #devotionalBody {max-width:720px;color:var(--ink)!important}
+body.teen-reference-active {--devotional-column-width:720px}
+html body.design-refresh #app .teen-reference-page #devotionalBody {max-width:var(--devotional-column-width,720px);color:var(--ink)!important}
+html body.design-refresh.teen-reference-active #app .topbar #churchMinistriesBack {display:none!important}
+html body.design-refresh.teen-reference-active #app .topbar #devotionalHome {display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;width:auto;min-height:44px;padding:8px 10px;font-size:12px;white-space:nowrap}
+html body.design-refresh.teen-reference-active #app .topbar #devotionalHome>span:first-child {font-size:22px;line-height:1}
+html body.design-refresh.teen-reference-active #app .topbar #topTitle {color:var(--ink)!important}
+html body.design-refresh.teen-reference-active #app .topbar #topSub {color:var(--sub)!important}
 html body.design-refresh .teen-ref-hero {padding:22px!important;margin:0 0 22px!important;background:var(--ps)!important;color:var(--ink)!important;border-radius:18px;gap:0;box-shadow:none}
 html body.design-refresh .teen-ref-hero>img {display:none}
 html body.design-refresh .teen-ref-hero>div>span {color:var(--p);font-size:10px!important;font-weight:700;letter-spacing:.9px}
@@ -197,6 +203,7 @@ html body.design-refresh .teen-local-nav svg {width:21px;height:21px}
   html body.design-refresh #experienceStageDock {max-width:1080px;margin-inline:auto;border-radius:16px 16px 0 0}
   html body.design-refresh .sheet {border-radius:22px}
   html body.design-refresh #app .teen-ref-hero h2 {font-size:30px!important;max-width:560px}
+  html body.design-refresh #app #pg-inicio>.teen-local-nav {left:50%;right:auto;width:var(--devotional-column-width,720px);max-width:calc(100vw - 36px)!important;transform:translateX(-50%);padding-inline:12px;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0}
 }
 @media(max-width:480px) {
   html body.design-refresh .topbar {gap:8px;padding-inline:16px!important}
