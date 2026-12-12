@@ -231,6 +231,54 @@ function ebdRenderRecap(reader, lesson, assigned, lessons) {
   reader.querySelector('header').after(section);
 }
 
+function ebdTripGuide(reader, group, lesson) {
+  if (group !== 'adolescentes' || lesson.date !== '2026-12-13' ||
+      !ebdSearchText(lesson.title).includes('segunda viagem missionaria')) return;
+  const guide = document.createElement('section');
+  guide.className = 'ebd-trip';
+  guide.setAttribute('aria-labelledby', 'trip-title');
+  guide.innerHTML = `<div class="trip-intro">
+    <strong>GUIA DO PROFESSOR · LIÇÃO 07</strong>
+    <h2 id="trip-title" tabindex="-1">E se o plano mudar?</h2>
+    <p>Paulo queria voltar às igrejas para saber como os irmãos estavam. Mudaram o companheiro e o destino da viagem. O compromisso de cuidar das pessoas e anunciar Jesus continuou.</p>
+    <p><b>Leia primeiro</b> Atos 15.36–41 e 16.6–10.</p></div>
+    <nav aria-label="Atalhos da aula"><button type="button" data-jump=".ebd-recap">Revisão</button><button type="button" data-jump=".trip-plan">Roteiro de 40 min</button><button type="button" data-jump=".ebd-lesson-text">Texto completo</button></nav>
+    <h3>1. Quem vai com Paulo?</h3><small>Antioquia · Atos 15.36–41</small>
+    <p>Barnabé queria levar João Marcos de novo. Paulo se lembrava de que Marcos havia deixado a equipe durante a primeira viagem. Eles discordaram e se separaram. Barnabé foi com Marcos para Chipre. Paulo saiu com Silas para fortalecer as igrejas.</p>
+    <p class="trip-ask">Se alguém deixou seu grupo na mão num trabalho da escola, o que ajudaria você a confiar nessa pessoa de novo?</p>
+    <h3>2. Para onde vamos agora?</h3><small>Trôade · Atos 16.6–10</small>
+    <p>O Espírito Santo impediu que a equipe pregasse na província da Ásia naquele momento. Também não puderam entrar na Bitínia. Em Trôade, Paulo viu em uma visão um homem da Macedônia pedindo ajuda. O grupo entendeu que Deus os chamava para lá e partiu.</p>
+    <p class="trip-ask">Releia o versículo 10. Quem teve a visão? Quem chegou à conclusão de que era hora de ir?</p>
+    <p><b>Observe com a turma.</b> Paulo teve a visão. A equipe discerniu o chamado em conjunto.</p>
+    <h3>3. Quem estava do outro lado?</h3><small>Filipos · Atos 16.11–15</small>
+    <p>Na Macedônia, a equipe chegou a Filipos. À beira de um rio, encontrou mulheres reunidas para orar. Lídia, uma comerciante de tecidos de púrpura, ouviu a mensagem, foi batizada com os de sua casa e ofereceu hospedagem aos missionários.</p>
+    <p class="trip-ask">Se a equipe insistisse no primeiro plano, que encontro poderia perder? Quem a gente pode estar deixando de perceber hoje?</p>
+    <details><summary>O restante da viagem</summary>
+    <p>Depois de Filipos, a equipe passou por Tessalônica e Bereia. Em Atenas, Paulo usou um altar que os moradores conheciam para falar de Deus. Em Corinto, fez barracas e ensinou por um ano e meio. Na volta, passou por Éfeso e Cesareia antes de retornar a Antioquia.</p>
+    <small>Atos 17.1–34 e 18.1–22</small></details>
+    <details class="trip-plan"><summary>Roteiro de 40 minutos</summary>
+    <p><b>5 min · Abra a conversa.</b> “Você já planejou algo com um amigo e, na última hora, ele desistiu? O que você fez?” Deixe dois alunos responderem sem citar nomes.</p>
+    <p><b>5 min · Faça a ponte.</b> No Concílio de Jerusalém, a igreja discutiu como acolher os não judeus. Agora Paulo quer visitar as igrejas. Leia Atos 15.36 e pergunte o que ele queria descobrir sobre os irmãos.</p>
+    <p><b>15 min · Conte as três cenas.</b> Escreva no quadro “Quem?”, “Para onde?” e “Quem encontramos?”. Para cada cena, peça que alguém leia o trecho e outro aluno responda com as próprias palavras.</p>
+    <p><b>10 min · Mude o plano.</b> Em duplas, proponha que organizem um jogo para acolher um colega novo. Depois diga que a quadra fechou. Dê um minuto para pensarem em outra forma de incluí-lo. Pergunte o que mudou e qual objetivo ficou.</p>
+    <p><b>5 min · Encerre.</b> Peça que cada um pense em uma decisão desta semana. Orem por sabedoria para rever os planos e por coragem para cuidar de alguém.</p></details>
+    <details><summary>Como explicar a direção de Deus?</summary>
+    <p>Atos diz que o Espírito impediu a viagem, mas não explica como isso aconteceu nos versículos 6 e 7. Evite concluir que todo contratempo é uma ordem de Deus.</p>
+    <p>Se alguém perguntar “Como eu vou saber?”, sugira quatro passos. Ore, compare a decisão com o ensino bíblico, examine suas motivações e converse com um cristão maduro de confiança.</p></details>`;
+  const recap = reader.querySelector('.ebd-recap');
+  if (!recap) guide.querySelector('[data-jump=".ebd-recap"]').remove();
+  for (const button of guide.querySelectorAll('button')) button.onclick = () => {
+    const target = reader.querySelector(button.dataset.jump);
+    if (!target) return;
+    if (target.tagName === 'DETAILS') target.open = true;
+    const focus = target.querySelector('summary') || target;
+    if (focus === target) focus.tabIndex = -1;
+    focus.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  };
+  reader.querySelector('header').after(guide);
+}
+
 function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
   const list = document.createElement('div');
   while (page.firstChild) list.append(page.firstChild);
@@ -257,6 +305,7 @@ function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
   ebdPrepareLesson(item, group, lesson);
   ebdVisualGuide(item, group, lesson);
   ebdRenderRecap(item, lesson, assigned, lessons);
+  ebdTripGuide(item, group, lesson);
   const headings = [...item.querySelectorAll('article h3')];
   if (headings.length > 1) {
     const toc = document.createElement('details');
@@ -276,7 +325,8 @@ function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
     item.querySelector('article').before(toc);
   }
   if (scroll) {
-    const key = JSON.stringify(['ebd-reading', currentUser.uid, group, lesson.date, lesson.revision || 0]);
+    const key = JSON.stringify(['ebd-reading', currentUser.uid, group, lesson.date, lesson.revision || 0,
+      ...(item.querySelector('.ebd-trip') ? ['trip-guide'] : [])]);
     scroll.scrollTop = 0;
     try { scroll.scrollTop = Number(localStorage.getItem(key)) || 0; } catch {}
     const save = () => {

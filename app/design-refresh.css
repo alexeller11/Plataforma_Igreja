@@ -386,3 +386,18 @@ html body.design-refresh #app #pg-conta .design-profile-group .mobile-menu>.btn.
 @media(max-width:360px) {
   html body.design-refresh #app #pg-biblioteca .design-library-heading>.list-create-action {font-size:12px!important;padding-inline:10px!important}
 }
+.ebd-reader .ebd-trip {font-size:var(--lesson-font,17px);line-height:1.65;overflow-wrap:anywhere;margin-bottom:24px;color:var(--ink)}
+.ebd-trip .trip-intro {padding:18px;background:var(--ps);border-radius:16px}
+.ebd-trip .trip-intro strong {font-size:11px;letter-spacing:.6px;color:var(--p)}
+.ebd-trip h2,.ebd-trip h3 {line-height:1.3;margin:6px 0;font-size:1.22em}
+.ebd-trip h3 {margin-top:24px;font-size:1.1em}
+.ebd-trip small {color:var(--sub);font-size:.85em}
+.ebd-trip p {margin:10px 0 0}
+.ebd-trip .trip-ask {background:var(--design-mint);border-left:3px solid var(--design-mint-ink);padding:12px 14px;border-radius:0 12px 12px 0}
+.ebd-trip nav {display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ebd-trip nav button,.ebd-trip details {border:1px solid var(--line);background:var(--card);color:var(--p);border-radius:12px;padding:0 12px}
+.ebd-trip nav button {min-height:44px;font:650 13px system-ui;cursor:pointer;flex:1 1 auto}
+.ebd-trip details {color:var(--ink);margin-top:12px;padding:0 14px}
+.ebd-trip summary {padding:12px 0;cursor:pointer;font-weight:700;min-height:44px}
+.ebd-trip details[open] {padding-bottom:16px}
+.ebd-trip .trip-plan,.ebd-trip~.ebd-recap,.ebd-trip~.ebd-lesson-text {scroll-margin-top:86px}

@@ -1,5 +1,5 @@
-const CACHE='louvor-v411';
-const VERSION_CACHE='louvor-v411';
+const CACHE='louvor-v412';
+const VERSION_CACHE='louvor-v412';
 const CORE=["/storage.js","/offline-shell.js","/repertoire-model.js","/repertoire.js","/repertoire.css","/stage-reader.css","/stage-reader.js","/design-refresh.css","/design-refresh.js","/diagnostico.html","/devotional-recipients.js","/auto-update.js","/cells-cloud.js","/cells-ocr.js","/assistant-ecosystem.js","/app-name-notice.js","/app-name-notice.css","/devotional-transfer.js","/devotional-youth.js","/devotional-youth.css","/ui-consistency.js","/ui-consistency.css","/cifra-tone.js","/devotional-offline.js","/workspace.js","/workspace.css","/devotional-reference.js","/devotional-reference.css","/vendor/BebasNeue-Regular.ttf","/devotional-reader.js","/devotional.css","/devotional-month.js","/devotional-layout.js","/devotional-stories.js","/devotionals.js","/","/index.html","/manifest.json","/manifest-v397.json","/iebi-symbol-192-v397.png","/iebi-symbol-512-v397.png","/icon-louvor-192-v285.png","/favicon-v285.png","/mobile.js","/data-client.js","/mobile.css","/ministry.js","/schedule-2026.js","/team-flow.js","/cifra-import.js","/review.js","/assistant.js","/wardrobe.js","/organization.js","/manager.js","/wednesdays.js","/push.js","/ebd.js","/ebd-mapa-damasco-jerusalem.png","/vendor/lame.min.js","/radio.js","/radio-compressor.js","/radio-compress-worker.js","/offline.js","/network-diagnostic.js","/experience.js","/experience.css","/ieb-interlagos.png"];
 const OPTIONAL=["/icon-louvor-192-v293-1.png","/icon-louvor-512-v293-1.png","/icon-louvor-180-v293-1.png","/icon-192.png","/icon-512.png","/icon-louvor-512-v285.png","/icon-louvor-180-v285.png"];
 // Cloudflare redirects /index.html to /. Rebuild same-origin responses before
@@ -11,7 +11,7 @@ async function cacheShellAsset(cache,url){
  let last;
  for(let attempt=0;attempt<3;attempt++){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-  try{const response=await fetch(url+(url.includes('?')?'&':'?')+'build=411',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+' '+url);if(url==='/ministry.js'&&!(await response.clone().text()).includes("const MINISTRY_VERSION='4.11'"))throw Error('Pacote de atualização inconsistente');await cache.put(url,cleanResponse(response));return;}
+  try{const response=await fetch(url+(url.includes('?')?'&':'?')+'build=412',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status+' '+url);if(url==='/ministry.js'&&!(await response.clone().text()).includes("const MINISTRY_VERSION='4.12'"))throw Error('Pacote de atualização inconsistente');await cache.put(url,cleanResponse(response));return;}
   catch(error){last=error;}finally{clearTimeout(timer);}
   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,250*(attempt+1)));
  }
@@ -23,7 +23,7 @@ self.addEventListener('activate',event=>{event.waitUntil((async()=>{const names=
 const current=await caches.open(CACHE);
 for(const name of old){const prior=await caches.open(name);for(const request of await prior.keys()){const path=new URL(request.url).pathname;if((path.startsWith('/vendor/')||OPTIONAL.includes(path))&&!CORE.includes(path)&&!await current.match(path)){const response=await prior.match(request);if(response)await current.put(path,cleanResponse(response));}}}
 const previous=old.filter(name=>name.includes('-',8)).at(-1);for(const name of old)if(name!==previous)await caches.delete(name);await caches.open(VERSION_CACHE);await self.clients.claim();})());});
-self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();if(event.data?.type==='GET_OFFLINE_STATUS')event.ports?.[0]?.postMessage({cache:CACHE,assets:CORE,version:'4.11'});if(event.data?.type==='GET_VERSION')event.ports?.[0]?.postMessage({version:'4.11',cache:CACHE,build:'__IEB_BUILD_COMMIT__'});});
+self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();if(event.data?.type==='GET_OFFLINE_STATUS')event.ports?.[0]?.postMessage({cache:CACHE,assets:CORE,version:'4.12'});if(event.data?.type==='GET_VERSION')event.ports?.[0]?.postMessage({version:'4.12',cache:CACHE,build:'__IEB_BUILD_COMMIT__'});});
 self.addEventListener('fetch',event=>{
   const request=event.request,url=new URL(request.url);
   if(request.method!=='GET'||url.pathname.startsWith('/api/')||url.pathname.startsWith('/migration'))return;
