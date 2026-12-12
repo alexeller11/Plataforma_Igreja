@@ -93,7 +93,7 @@ function ebdRender(page) {
           const button = document.createElement('button');
           button.className = 'btn ghost full';
           button.textContent = label(lesson);
-          button.onclick = () => ebdReader(page, group, lesson, assigned, button);
+          button.onclick = () => ebdReader(page, group, lesson, assigned, button, lessons);
           card.append(button);
         }
         highlights.append(card);
@@ -136,7 +136,7 @@ function ebdRender(page) {
       label.textContent = ebdTeacherLabel(assigned.get(lesson.date));
       teacherLabels.set(lesson.date, label);
       item.append(label);
-      item.onclick = () => ebdReader(page, group, lesson, assigned, item);
+      item.onclick = () => ebdReader(page, group, lesson, assigned, item, lessons);
       (lesson.date < today ? archive : list).append(item);
       if (lesson.date === restoreDate) restoreButton = item;
     }
@@ -152,7 +152,86 @@ function ebdTeacherLabel(teacher) {
   return teacher ? 'Professor · '+teacher : 'Sem professor';
 }
 
-function ebdReader(page, group, lesson, assigned, opener) {
+function ebdPreviousLesson(lessons, lesson) {
+  return (lessons || []).filter(previous => previous && /^\d{4}-\d{2}-\d{2}$/.test(previous.date) && previous.date < lesson.date)
+    .reduce((latest, previous) => !latest || previous.date > latest.date ? previous : latest, null);
+}
+
+function ebdRecapModel(lesson) {
+  const normalize = text => String(text || '').normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+  const clip = (text, limit) => {
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    if (text.length <= limit) return text;
+    const part = text.slice(0, limit - 1), space = part.lastIndexOf(' ');
+    return part.slice(0, space > limit * .6 ? space : part.length).trimEnd() + '…';
+  };
+  const excerpt = (text, limit = 240) => {
+    text = String(text || '').replace(/\s+/g, ' ').trim();
+    const sentences = typeof Intl.Segmenter === 'function'
+      ? [...new Intl.Segmenter('pt-BR', {granularity:'sentence'}).segment(text)].map(part => part.segment.trim())
+      : text.match(/[^.!?]+(?:[.!?]+|$)/g) || [];
+    let result = '';
+    for (const sentence of sentences.slice(0, 2)) {
+      if (result && result.length + sentence.length + 1 > limit) break;
+      result += (result ? ' ' : '') + sentence;
+    }
+    return clip(result || text, limit);
+  };
+  const blocks = [];
+  let block = {title:'', lines:[], main:false};
+  const flush = () => { if (block.title || block.lines.length) blocks.push(block); };
+  for (const raw of String(lesson.content || '').slice(0, 25000).split(/\r\n|\r|\n/)) {
+    const line = raw.trim();
+    if (!line) { if (block.lines.length && block.lines.at(-1) !== '') block.lines.push(''); continue; }
+    const name = normalize(line).replace(/[:.!]+$/, '');
+    const roman = line.match(/^[IVX]+\s*[.)–—-]\s*(\S.*)$/);
+    const known = /^(?:conclusao|objetivos?|a mensagem|verdade pratica|sintese|resumo|introducao|leitura biblica|texto aureo|ei professor!?|ponto de partida|vamos descobrir|hora de aprender|vamos praticar|pense nisso)$/.test(name);
+    const heading = line.length <= 140 && (known || roman || /[A-ZÀ-Ý]{3}/.test(line) && line === line.toLocaleUpperCase('pt-BR') && !/[.!?]$/.test(line));
+    if (heading) {
+      flush();
+      block = {title:line, lines:[], main:Boolean(roman && !/auxilio/.test(normalize(roman[1])))};
+    } else if (!/^https?:\/\//i.test(line)) block.lines.push(line);
+  }
+  flush();
+  const hasText = entry => entry.lines.some(line => /\p{L}/u.test(line));
+  const paragraph = entry => entry.lines.join('\n').trim().split(/\n\s*\n/)[0] || '';
+  const conclusion = blocks.find(entry => /^(?:conclusao|sintese|resumo)[:.!]?$/.test(normalize(entry.title)) && hasText(entry));
+  const central = blocks.find(entry => /^(?:verdade pratica|a mensagem)[:.!]?$/.test(normalize(entry.title)) && hasText(entry));
+  const main = blocks.filter(entry => entry.main && hasText(entry));
+  const goals = blocks.find(entry => /^objetivos?[:.!]?$/.test(normalize(entry.title)) && hasText(entry));
+  const seen = new Set();
+  const points = main.slice(0, 3).map(entry => ({title:entry.title, text:excerpt(paragraph(entry))}));
+  const intro = blocks.find(entry => /^(?:introducao|hora de aprender|vamos descobrir)[:.!]?$/.test(normalize(entry.title)) && hasText(entry));
+  const fallback = !points.length && !goals && blocks.find(entry => hasText(entry) && !/auxilio|professor|devocional|leitura biblica|texto aureo/.test(normalize(entry.title)));
+  const leadBlock = conclusion || central || intro || fallback;
+  const lead = leadBlock ? excerpt(paragraph(leadBlock), 380) : '';
+  if (!points.length && goals) for (const line of goals.lines) {
+    const text = excerpt(line);
+    if (text && text !== lead && !seen.has(normalize(text))) { points.push({title:'', text}); seen.add(normalize(text)); }
+    if (points.length === 3) break;
+  }
+  return {lead, points};
+}
+
+function ebdRenderRecap(reader, lesson, assigned, lessons) {
+  const previous = ebdPreviousLesson(lessons, lesson);
+  if (!previous) return; // The first registered lesson has no earlier material to recap.
+  const model = ebdRecapModel(previous), teacher = assigned.get(previous.date);
+  const section = document.createElement('section');
+  section.className = 'ebd-recap';
+  section.setAttribute('aria-labelledby', 'ebd-recap-title');
+  section.dataset.date = previous.date;
+  section.innerHTML = `<p class="ebd-recap-kicker">RETOME EM 2 MINUTOS</p>
+    <h2 id="ebd-recap-title">Relembrando a lição anterior</h2>
+    <p class="ebd-recap-source"><time datetime="${esc(previous.date)}">${esc(fmtDate(previous.date).full)}</time><br><strong>${esc(previous.title)}</strong>${teacher ? '<br>'+esc(ebdTeacherLabel(teacher)) : ''}</p>
+    ${model.lead ? `<p class="ebd-recap-lead">${esc(model.lead)}</p>` : ''}
+    ${model.points.length ? `<ul>${model.points.map(point => `<li>${point.title ? '<strong>'+esc(point.title)+'</strong> ' : ''}${esc(point.text)}</li>`).join('')}</ul>` : ''}
+    ${!model.lead && !model.points.length ? '<p>O texto da lição anterior ainda não está disponível para preparar o resumo.</p>' : '<p class="ebd-recap-note">Resumo de apoio com trechos do texto cadastrado. Confirme com a turma o que foi trabalhado.</p>'}
+    <div class="ebd-recap-question"><strong>Para abrir a conversa</strong><p>O que vocês lembram dessa lição? Conseguiram colocar algo em prática durante a semana?</p></div>`;
+  reader.querySelector('header').after(section);
+}
+
+function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
   const list = document.createElement('div');
   while (page.firstChild) list.append(page.firstChild);
   const scroll = page.closest('.pages');
@@ -177,6 +256,7 @@ function ebdReader(page, group, lesson, assigned, opener) {
   };
   ebdPrepareLesson(item, group, lesson);
   ebdVisualGuide(item, group, lesson);
+  ebdRenderRecap(item, lesson, assigned, lessons);
   const headings = [...item.querySelectorAll('article h3')];
   if (headings.length > 1) {
     const toc = document.createElement('details');

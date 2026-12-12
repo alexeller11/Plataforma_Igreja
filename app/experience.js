@@ -823,7 +823,7 @@ function uxLessonFont(){const n=Number(localStorage.getItem('louvor_lesson_font'
 function uxAdjustLessonFont(delta){
  const next=Math.min(24,Math.max(15,uxLessonFont()+delta));
  try{localStorage.setItem('louvor_lesson_font',String(next));}catch{}
- document.querySelectorAll('.cell-reader-text,.ebd-reader .ebd-lesson-text').forEach(el=>el.style.setProperty('--lesson-font',next+'px'));
+ document.querySelectorAll('.cell-reader-text,.ebd-reader .ebd-lesson-text,.ebd-reader .ebd-recap').forEach(el=>el.style.setProperty('--lesson-font',next+'px'));
  document.querySelectorAll('#uxLessonFontLbl,.ux-ebd-font-lbl').forEach(el=>el.textContent=String(next));
 }
 if(typeof ebdReader==='function'){
@@ -834,6 +834,7 @@ if(typeof ebdReader==='function'){
   if(!reader||!back||!article||reader.querySelector('.ux-reader-bar'))return;
   const font=uxLessonFont();
   article.style.setProperty('--lesson-font',font+'px');
+  reader.querySelector('.ebd-recap')?.style.setProperty('--lesson-font',font+'px');
   const bar=document.createElement('div');bar.className='ux-reader-bar';
   back.before(bar);bar.append(back);
   bar.insertAdjacentHTML('beforeend',`<div class="ux-font-bar" role="group" aria-label="Tamanho da letra"><button type="button" onclick="uxAdjustLessonFont(-1)" aria-label="Diminuir letra">A−</button><span class="ux-ebd-font-lbl">${font}</span><button type="button" onclick="uxAdjustLessonFont(1)" aria-label="Aumentar letra">A+</button></div>`);

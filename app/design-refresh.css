@@ -297,6 +297,18 @@ html body.design-refresh #app #pg-inicio.design-ebd .design-study-tools textarea
 html body.design-refresh #app #pg-inicio.design-ebd .ebd-lesson-text {padding:0;line-height:1.85;overflow-wrap:break-word;color:var(--ink)}
 html body.design-refresh #app #pg-inicio.design-ebd .ebd-lesson-text h3 {font-size:1em;line-height:1.5;margin:1.8em 0 .8em;padding-left:12px;border-left:3px solid var(--design-mint-ink)}
 html body.design-refresh #app #pg-inicio.design-ebd .ebd-lesson-text p {font-size:inherit;line-height:inherit;margin:0 0 1em}
+.ebd-reader .ebd-recap {margin:0 0 24px;padding:20px;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:16px;background:var(--card);color:var(--ink);font-size:var(--lesson-font,17px);line-height:1.75;overflow-wrap:anywhere}
+.ebd-reader .ebd-recap .ebd-recap-kicker {margin:0 0 8px;color:var(--p);font-size:11px;font-weight:750;letter-spacing:.6px}
+.ebd-reader .ebd-recap h2 {margin:0 0 12px;font-size:1.12em;line-height:1.4;letter-spacing:-.3px}
+.ebd-reader .ebd-recap .ebd-recap-source {margin:0 0 16px;color:var(--sub);font-size:13px;line-height:1.6}
+.ebd-reader .ebd-recap-source strong {color:var(--ink)}
+.ebd-reader .ebd-recap-lead {margin:0 0 16px}
+.ebd-reader .ebd-recap ul {display:grid;gap:14px;margin:0 0 16px;padding-left:20px}
+.ebd-reader .ebd-recap li>strong {display:block;font-size:.82em;line-height:1.5;margin-bottom:4px}
+.ebd-reader .ebd-recap .ebd-recap-note {margin:0 0 16px;font-size:12px;line-height:1.6;color:var(--sub)}
+.ebd-reader .ebd-recap-question {padding:14px;border-radius:12px;background:var(--ps)}
+.ebd-reader .ebd-recap-question>strong {font-size:.85em;color:var(--p)}
+.ebd-reader .ebd-recap-question p {margin:6px 0 0;line-height:1.65}
 
 /* Music library: one search flow, comfortable filters and uncluttered rows. */
 html body.design-refresh #app #pg-biblioteca.design-library {max-width:1000px;width:100%;margin-inline:auto;padding:20px 18px calc(110px + env(safe-area-inset-bottom,0px))!important}
