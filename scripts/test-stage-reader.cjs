@@ -2,6 +2,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('app/index.html','utf8');
 const context={renderCifra:(text,steps,columns)=>({text,steps,columns}),isSectionText:line=>/^(?:Intro|Refrão|Ponte|Final)$/i.test(line.trim())};
 vm.createContext(context);
+vm.runInContext(html.slice(html.indexOf('function cifraFlags('),html.indexOf('function cifraHighlighter(')),context);
 vm.runInContext(html.slice(html.indexOf('const SHARP ='),html.indexOf('const CHORD_BASE_SHAPES=')),context);
 vm.runInContext(html.slice(html.indexOf('const CHORD_TOKEN='),html.indexOf('function mergeChordLyric(')),context);
 vm.runInContext(html.slice(html.indexOf('function splitCifraIntoColumnText('),html.indexOf('function renderCifraTwoColumns(')),context);
@@ -30,3 +31,21 @@ assert(html.indexOf('/stage-reader.js')>html.indexOf('/design-refresh.js'));
 const stageOpen=html.slice(html.indexOf('function openApresMode('),html.indexOf('function apresMeasureTop('));assert(!stageOpen.includes('touchstart'));assert(!html.includes('function apresTouchEnd('));assert(!html.includes('apresSwipeAllowed'));assert(html.includes("apresNav(1);apresWakeControls()"),'keyboard and pedal navigation retained');
 const sw=fs.readFileSync('app/sw.js','utf8');assert(sw.includes('/stage-reader.css')&&sw.includes('/stage-reader.js'));
 console.log('PASS: source metadata separated from displayed chords, unchanged originals and indentation, independent sounding/shape keys and capo, personal/default labels, section boundaries and paired chord/lyric lines, separate whole/large column preferences, offline reader assets.');
+
+// Exercise the real chord renderer after the layout tests above.
+context.esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+context.jsArg=JSON.stringify;
+vm.runInContext(html.slice(html.indexOf('function renderChordText('),html.indexOf('function showChordPopover(')),context);
+vm.runInContext(html.slice(html.indexOf('function renderCifra(cp'),html.indexOf('const CHORD_TOKEN=')),context);
+const sheet='Tom: C\n\n[Intro] C   G\nRepetida\n\n[Refrão]\n[C]Repetida [G]aqui';
+const from=sheet.lastIndexOf('Repetida');
+for(const columns of [false,true]){
+  const data={chordpro:sheet,highlights:[[from,from+8]]};
+  const markup=context.renderSongCifra(data,1,0,columns);
+  assert.equal(markup.match(/<mark /g)?.length,1);
+  assert(markup.includes('<mark class="cifra-mark">Repetida</mark>'));
+  assert.equal(markup.replace(/<\/?mark[^>]*>/g,''),context.renderSongCifra({chordpro:sheet},1,0,columns));
+}
+const moved=context.cifraRetuneMarks('C G\nTexto','C# G#\nTexto',[[4,9]]);
+assert.equal(JSON.stringify(moved),'[[6,11]]');
+assert(!context.renderSongCifra({chordpro:'<script>teste',highlights:[[0,8]]}).includes('<script>'));

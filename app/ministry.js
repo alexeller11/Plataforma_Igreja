@@ -1,5 +1,5 @@
 /* Explicit source chord reference, mandatory sign-in and ministry calendar. */
-const MINISTRY_VERSION='4.18';
+const MINISTRY_VERSION='4.19';
 ROLE_LABEL.coordenacao='Coordenação';ROLE_ICONS.coordenacao='◎';ROLE_ORDER.unshift('coordenacao');
 ROLE_LABEL.violao_guitarra='Violão / guitarra';ROLE_ICONS.violao_guitarra='♩';ROLE_ORDER.push('violao_guitarra');
 const ministryLegacyKey=m=>`${m.role||'outro'}:${m.name||''}`;

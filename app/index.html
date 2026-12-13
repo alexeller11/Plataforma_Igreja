@@ -738,7 +738,15 @@ let authReady = false, loginPromptShown = false;
 const localSongWrites=new Map(), localServiceWrites=new Map();
 
 /* ════════════ OPERAÇÕES FIRESTORE ════════════ */
-function saveSong(song){return persistDocument('songs',song);}
+function saveSong(song){
+  const field=document.getElementById('impText')||document.getElementById('nmChord');
+  if(field?.markState&&typeof song.chordpro==='string'){
+    let highlights=cifraEditorRanges(field);
+    if(highlights.length&&field.value!==song.chordpro)highlights=cifraRetuneMarks(field.value,song.chordpro,highlights);
+    if(highlights.length||song.highlights)song={...song,highlights};
+  }
+  return persistDocument('songs',song);
+}
 
 function saveService(service){return persistDocument('services',service);}
 async function deleteOneService(id){
@@ -1170,7 +1178,7 @@ function tKey(k,s){return k?tChord(k,s):'';}
 // Source metadata remains stored verbatim; the reader has one live tone/capo summary.
 function cifraIsReferenceLine(line){return /^\s*(?:Tom\s*:\s*[A-G][#b]?m?(?:\s*\((?:capo|capotraste)\b[^)]*\))?|\{(?:key|tom|capo|capotraste)\s*:[^{}]+\}|(?:capo|capotraste)\s*:?\s*(?:na\s+)?(?:casa\s*)?\d+\s*(?:[ªa]?\s*casa)?|Sem\s+capo)\s*$/i.test(String(line).replace(/[\u200B\u2060\uFEFF]/g,''));}
 function cifraDisplayText(text){return String(text||'').replace(/\r\n?/g,'\n').split('\n').filter(line=>!cifraIsReferenceLine(line)).join('\n').replace(/^\n+|\n+$/g,'');}
-function renderSongCifra(song,steps=0,capo=0,columns=false){return renderCifra(cifraDisplayText(song.chordpro),(steps||0)+(Number(song.sourceCapo)||0)-(capo||0),columns);}
+function renderSongCifra(song,steps=0,capo=0,columns=false){return renderCifra(cifraDisplayText(song.chordpro),(steps||0)+(Number(song.sourceCapo)||0)-(capo||0),columns,cifraMarkLines(song.chordpro,song.highlights,true));}
 function capoPlayKey(song,steps,capo){return tKey(song?.key||'',(steps||0)-(capo||0))||'?';}
 function capoSoundKey(song,steps){return tKey(song?.key||'',steps||0)||'?';}
 function capoInfoText(song,steps,capo){
@@ -1456,17 +1464,138 @@ function chordPopoverHtml(chord){
   const tab=chordPopState.tab||'guitar';
   return `<div class="chord-pop-title">${esc(chord)}</div>${chordTabsHtml(tab)}${tab==='piano'?chordPianoHtml(chord,chordPopState.inversion||0):chordGuitarHtml(chord,chordPopState.variant||0)}`;
 }
-function renderChordText(text){
+// UTF-16 offsets match textarea.selectionStart/End. The chord sheet stays plain text.
+function cifraFlags(text,ranges){
+  const flags=new Uint8Array(text.length);
+  if(Array.isArray(ranges))for(const pair of ranges){
+    if(!Array.isArray(pair))continue;
+    const [a,b]=pair;
+    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>a&&b<=text.length)flags.fill(1,a,b);
+  }
+  return flags;
+}
+function cifraRanges(flags){
+  const ranges=[];
+  for(let i=0;i<flags.length;i++){
+    if(!flags[i])continue;
+    const start=i;
+    while(flags[i+1])i++;
+    ranges.push([start,i+1]);
+  }
+  return ranges;
+}
+function cifraMarkLines(text,ranges,hideReference=false){
+  if(!ranges?.length)return;
+  const src=String(text||'').replace(/\r\n?/g,'\n'), flags=cifraFlags(src,ranges);
+  let offset=0;
+  const rows=[];
+  for(const raw of src.split('\n')){
+    const pos=offset;
+    offset+=raw.length+1;
+    if(hideReference&&cifraIsReferenceLine(raw))continue;
+    const line=raw.replace(/[\u200B\u2060\uFEFF]/g,'');
+    if(!line.trim())continue;
+    const bits=[];
+    for(let i=0;i<raw.length;i++)if(!/[\u200B\u2060\uFEFF]/.test(raw[i]))bits.push(flags[pos+i]);
+    rows.push({line,bits});
+  }
+  return rows;
+}
+function cifraMarked(text,bits){
+  if(!bits?.length)return esc(text);
+  let out='',last=0;
+  for(const [a,b] of cifraRanges(bits)){
+    out+=esc(text.slice(last,a))+'<mark class="cifra-mark">'+esc(text.slice(a,b))+'</mark>';
+    last=b;
+  }
+  return out+esc(text.slice(last));
+}
+function cifraEditorRanges(field){
+  if(!field?.markState)return [];
+  const state=field.markState, text=field.value;
+  if(state.input.value!==state.saved){
+    try{state.ranges=JSON.parse(state.input.value);}catch{state.ranges=[];}
+    state.text=text;
+    state.saved=state.input.value;
+  }
+  if(state.text!==text){
+    const old=state.text, delta=text.length-old.length;
+    let a=0,b=old.length;
+    while(a<Math.min(old.length,text.length)&&old[a]===text[a])a++;
+    while(b>a&&b+delta>a&&old[b-1]===text[b+delta-1])b--;
+    const before=cifraFlags(old,state.ranges), after=new Uint8Array(text.length);
+    after.set(before.subarray(0,a));
+    after.set(before.subarray(b),b+delta);
+    if(before[a-1]&&before[b])after.fill(1,a,b+delta);
+    state.text=text;
+    state.ranges=cifraRanges(after);
+    state.input.value=state.saved=JSON.stringify(state.ranges);
+  }
+  return state.ranges;
+}
+// Automatic key corrections can change chord widths before the song is saved.
+function cifraRetuneMarks(before,after,ranges){
+  const source=cifraFlags(before,ranges), result=new Uint8Array(after.length);
+  const tokens=/\[[^\]\n]+\]|[^\s\[]+|\s+|\[/g;
+  const left=[...before.matchAll(tokens)],right=[...after.matchAll(tokens)];
+  if(left.length!==right.length)return [];
+  for(let i=0;i<left.length;i++){
+    const a=left[i],b=right[i],part=source.subarray(a.index,a.index+a[0].length);
+    if(a[0]===b[0])result.set(part,b.index);
+    else if(part.some(Boolean))result.fill(1,b.index,b.index+b[0].length);
+  }
+  return cifraRanges(result);
+}
+function cifraHighlighter(field,prefix,song){
+  if(!field||field.markState)return;
+  const bar=document.createElement('div');
+  bar.className='cifra-marker-tools';
+  bar.innerHTML='<button type="button" class="btn ghost"><span aria-hidden="true">Aa</span> Marca-texto</button><button type="button" class="btn ghost">Remover destaque</button><input type="hidden" id="'+prefix+'Highlights"><small role="status">Selecione um trecho. Os destaques ficam visíveis para todos ao salvar.</small>';
+  field.after(bar);
+  const input=bar.querySelector('input'),status=bar.querySelector('small');
+  const ranges=cifraRanges(cifraFlags(field.value,song?.highlights));
+  input.value=JSON.stringify(ranges);
+  field.markState={input,ranges,text:field.value,saved:input.value};
+  field.addEventListener('input',()=>cifraEditorRanges(field),true);
+  bar.querySelectorAll('button').forEach((button,index)=>{
+    button.onmousedown=e=>e.preventDefault();
+    button.onclick=()=>{
+      const a=field.selectionStart,b=field.selectionEnd;
+      if(a===b||!field.value.slice(a,b).trim()){
+        status.textContent='Selecione primeiro o trecho da cifra que deseja alterar.';
+        return;
+      }
+      const flags=cifraFlags(field.value,cifraEditorRanges(field));
+      flags.fill(index?0:1,a,b);
+      input.value=JSON.stringify(cifraRanges(flags));
+      cifraPastePreview(prefix);
+      mobileCaptureDraft();
+      status.textContent=index?'Destaque removido. Salve para confirmar.':'Destaque aplicado. Salve para confirmar. ';
+      if(!index){
+        const sample=document.createElement('mark');
+        sample.className='cifra-mark';
+        sample.textContent=field.value.slice(a,Math.min(b,a+55))+(b-a>55?'…':'');
+        status.append(sample);
+      }
+    };
+  });
+  if(ranges.length)cifraPastePreview(prefix);
+}
+
+
+function renderChordText(text,bits,steps=0){
   const src=String(text||'');
   if(src==='&nbsp;')return '&nbsp;';
   let out='',last=0,m;
   CHORD_INLINE_RE.lastIndex=0;
   while((m=CHORD_INLINE_RE.exec(src))){
-    out+=esc(src.slice(last,m.index));
-    out+=`<span class="chord-token" onmouseenter="showChordPopover(event,${jsArg(m[0])})" onclick="showChordPopover(event,${jsArg(m[0])})">${esc(m[0])}</span>`;
+    out+=cifraMarked(src.slice(last,m.index),bits?.slice(last,m.index));
+    const name=steps?tChord(m[0],steps):m[0];
+    const selected=bits?.slice(m.index,m.index+m[0].length);
+    out+=`<span class="chord-token" onmouseenter="showChordPopover(event,${jsArg(name)})" onclick="showChordPopover(event,${jsArg(name)})">${cifraMarked(name,name===m[0]?selected:selected?.some(Boolean)?Array(name.length).fill(1):null)}</span>`;
     last=m.index+m[0].length;
   }
-  out+=esc(src.slice(last));
+  out+=cifraMarked(src.slice(last),bits?.slice(last));
   return out;
 }
 function showChordPopover(ev,chord){
@@ -1512,41 +1641,48 @@ document.addEventListener('touchstart',e=>{
 },{passive:true});
 window.addEventListener('scroll',hideChordPopover,true);
 
-function renderCifra(cp,steps,grouped=false){
+function renderCifra(cp,steps,grouped=false,marks){
   // Clipboard artifacts have no visible width; ignore them only for display/parsing.
   cp=String(cp||'').replace(/[\u200B\u2060\uFEFF]/g,'');
   if(!cp||!cp.trim())return '<span class="lyr" style="color:var(--muted)">Sem cifra cadastrada.</span>';
-  if(grouped)return renderCifraTwoColumns(cp,steps);
-  const transpose=text=>steps?text.replace(CHORD_INLINE_RE,chord=>tChord(chord,steps)):text;
-  const chord=text=>'<span class="cif-source-chords">'+renderChordText(transpose(text))+'</span>';
-  const section=text=>'<span class="cif-source-section">'+esc(text)+'</span>';
+  if(grouped)return renderCifraTwoColumns(cp,steps,marks);
+  const chord=(text,bits)=>'<span class="cif-source-chords">'+renderChordText(text,bits,steps)+'</span>';
+  const section=(text,bits)=>'<span class="cif-source-section">'+cifraMarked(text,bits)+'</span>';
   const lines=String(cp).replace(/\r\n?/g,'\n').split('\n');
   const rendered=lines.map(raw=>{
     if(!raw.trim())return esc(raw);
+    const row=marks?.shift();
+    const start=row?.line.indexOf(raw);
+    const bits=start>=0?row.bits.slice(start,start+raw.length):null;
     const marker=raw.match(/^(\s*)(\[[^\]]+\]|\{[^}]+\})(.*)$/);
     if(marker){
       const label=marker[2].slice(1,-1);
       if(isSecMarker(label)||marker[2].startsWith('{')){
-        return esc(marker[1])+section(marker[2])+(marker[3].trim()?chord(marker[3]):esc(marker[3]));
+        return esc(marker[1])+section(marker[2],bits?.slice(marker[1].length,marker[1].length+marker[2].length))+(marker[3].trim()?chord(marker[3],bits?.slice(marker[1].length+marker[2].length)):esc(marker[3]));
       }
     }
-    if(isSectionText(raw))return section(raw);
-    if(isChordLine(raw)||(/^\s*\(.*\)\s*$/.test(raw)&&isChordLine(raw.replace(/^(\s*)\(/,'$1').replace(/\)(\s*)$/,'$1'))))return chord(raw);
+    if(isSectionText(raw))return section(raw,bits);
+    if(isChordLine(raw)||(/^\s*\(.*\)\s*$/.test(raw)&&isChordLine(raw.replace(/^(\s*)\(/,'$1').replace(/\)(\s*)$/,'$1'))))return chord(raw,bits);
     // ChordPro é exibido em duas linhas sem alterar a representação salva.
     const matches=[...raw.matchAll(/\[([^\]]+)\]/g)];
     if(matches.some(match=>isChordTok(match[1]))){
-      let lyric='',chords='',last=0;
+      let lyric='',chords='',last=0,lyricBits=[],chordBits=[];
       for(const match of matches){
         if(!isChordTok(match[1]))continue;
+        if(bits)lyricBits=lyricBits.concat(bits.slice(last,match.index));
         lyric+=raw.slice(last,match.index);
         chords=chords.padEnd(lyric.length,' ');
-        chords+=(steps?tChord(match[1],steps):match[1])+' ';
+        const name=steps?tChord(match[1],steps):match[1];
+        if(bits?.slice(match.index,match.index+match[0].length).some(Boolean)){
+          for(let j=0;j<name.length;j++)chordBits[chords.length+j]=1;
+        }
+        chords+=name+' ';
         last=match.index+match[0].length;
       }
       lyric+=raw.slice(last);
-      return '<span class="cif-pair"><span class="cif-source-chords">'+renderChordText(chords.trimEnd())+'</span>\n'+esc(lyric)+'</span>';
+      return '<span class="cif-pair"><span class="cif-source-chords">'+renderChordText(chords.trimEnd(),chordBits)+'</span>\n'+cifraMarked(lyric,bits?lyricBits.concat(bits.slice(last)):null)+'</span>';
     }
-    return esc(raw);
+    return cifraMarked(raw,bits);
   });
   return '<span class="cif-source">'+rendered.join('\n')+'</span>';
 }
@@ -1585,9 +1721,9 @@ function splitCifraIntoColumnText(cp){
   ];
 }
 
-function renderCifraTwoColumns(cp,steps){
+function renderCifraTwoColumns(cp,steps,marks){
   const [left,right]=splitCifraIntoColumnText(cp);
-  return `<div class="cif-cols-wrap"><div class="cif-col">${renderCifra(left,steps,false)}</div><div class="cif-col">${renderCifra(right,steps,false)}</div></div>`;
+  return `<div class="cif-cols-wrap"><div class="cif-col">${renderCifra(left,steps,false,marks)}</div><div class="cif-col">${renderCifra(right,steps,false,marks)}</div></div>`;
 }
 
 /* ════════════ PARSER CIFRA CLUB → CHORDPRO ════════════ */
@@ -3301,7 +3437,7 @@ function previewImport(){
   const raw=document.getElementById('impText')?.value||'';
   if(!raw.trim()){document.getElementById('prevWrap').style.display='none';return;}
   const converted=prepareCifraForSave(raw);
-  document.getElementById('prevBox').innerHTML=`<pre style="margin:0;white-space:pre;font-family:inherit">${renderCifra(converted,0)}</pre>`;
+  document.getElementById('prevBox').innerHTML=`<pre style="margin:0;white-space:pre;font-family:inherit">${renderCifra(converted,0,false,cifraMarkLines(raw,cifraEditorRanges(document.getElementById("impText"))))}</pre>`;
   document.getElementById('prevWrap').style.display='block';
 }
 function normalizeImportUrl(value){try{const u=new URL(String(value||'').trim());if(u.protocol!=='https:'||u.username||u.password||u.port||!(u.hostname==='cifraclub.com.br'||u.hostname==='www.cifraclub.com.br'))return '';return u.href;}catch{return '';}}
@@ -4003,7 +4139,7 @@ function renderSobre(){
     <div class="card" style="margin-bottom:16px;text-align:center;padding:20px 16px">
       <div style="font-size:40px;margin-bottom:8px">🎵</div>
       <div style="font-size:20px;font-weight:800;margin-bottom:4px">Louvor · Repertório</div>
-      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.18 · ${new Date().getFullYear()}</div>
+      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.19 · ${new Date().getFullYear()}</div>
     </div>
     <div class="about-section">
       <h3>Funcionalidades</h3>

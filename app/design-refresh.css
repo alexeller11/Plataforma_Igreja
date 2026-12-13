@@ -415,3 +415,9 @@ html body.design-refresh #app #pg-conta .design-profile-group .mobile-menu>.btn.
 .ebd-trip nav button[data-jump=".trip-game"] {background:var(--design-mint);color:var(--design-mint-ink)}
 .ebd-trip nav button[data-jump=".trip-plan"] {background:var(--p);color:var(--card)}
 .ebd-trip,.ebd-trip .trip-intro,.ebd-trip .trip-game,.ebd-trip .trip-plan,.ebd-trip~.ebd-recap,.ebd-trip~.ebd-lesson-text {scroll-margin-top:86px}
+.cifra-marker-tools {display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.cifra-marker-tools .btn {flex:1 1 115px;min-height:44px;white-space:normal;padding:6px;font-size:13px;line-height:1.2}
+.cifra-marker-tools small {width:100%;color:var(--sub);line-height:1.45}
+.cifra-marker-tools .btn span {border-bottom:4px solid #edbc22;padding:1px 3px}
+html body .cifra-mark,.cifra-marker-tools .btn span {background:#ffe575!important;color:#231c35!important;font:inherit;letter-spacing:inherit}
+html body mark.cifra-mark {padding:0;margin:0;border:0;border-radius:2px;white-space:inherit}
