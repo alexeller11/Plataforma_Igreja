@@ -400,6 +400,8 @@ html body.design-refresh #app #pg-conta .design-profile-group .mobile-menu>.btn.
 .ebd-trip details {color:var(--ink);margin-top:12px;padding:0 14px}
 .ebd-trip summary {padding:12px 0;cursor:pointer;font-weight:700;min-height:44px}
 .ebd-trip details[open] {padding-bottom:16px}
+.ebd-trip .trip-say {padding:14px 16px;background:var(--ps);border-radius:12px}
+.ebd-trip .trip-say b {display:block;color:var(--p);font-size:.85em;margin-bottom:4px}
 .ebd-trip .trip-game {border:2px solid var(--design-mint-ink);border-radius:16px;padding:16px;margin-top:24px}
 .ebd-trip .trip-plan,.ebd-trip .trip-study {border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
 .ebd-trip nav button[data-jump=".trip-game"] {background:var(--design-mint);color:var(--design-mint-ink)}
