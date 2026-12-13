@@ -411,7 +411,7 @@ html body.design-refresh #app #pg-conta .design-profile-group .mobile-menu>.btn.
 .ebd-trip .trip-say {padding:14px 16px;background:var(--ps);border-radius:12px}
 .ebd-trip .trip-say b {display:block;color:var(--p);font-size:.85em;margin-bottom:4px}
 .ebd-trip .trip-game {border:2px solid var(--design-mint-ink);border-radius:16px;padding:16px;margin-top:24px}
-.ebd-trip .trip-plan,.ebd-trip .trip-study {border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
+.ebd-trip [role=tabpanel] > h2:not(:first-child) {border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
 .ebd-trip nav button[data-jump=".trip-game"] {background:var(--design-mint);color:var(--design-mint-ink)}
 .ebd-trip nav button[data-jump=".trip-plan"] {background:var(--p);color:var(--card)}
 .ebd-trip,.ebd-trip .trip-intro,.ebd-trip .trip-game,.ebd-trip .trip-plan,.ebd-trip~.ebd-recap,.ebd-trip~.ebd-lesson-text {scroll-margin-top:86px}
