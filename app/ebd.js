@@ -305,26 +305,25 @@ function ebdTripGuide(reader, group, lesson) {
     <p class="trip-ask"><b>Respostas.</b> Em Trôade, Paulo viu um macedônio pedindo ajuda. A equipe entendeu que Deus a chamava para anunciar o evangelho na Macedônia e procurou partir para lá.</p>
     <p><b>Aprofunde.</b> Peça que comparem quem viu a visão no versículo 9 com quem decidiu viajar no 10. O texto passa de Paulo para o grupo. Se perguntarem como o Espírito os impediu de seguir antes, explique que Lucas não dá esse detalhe.</p>
     <section class="trip-game" aria-labelledby="trip-game-title">
-    <h2 id="trip-game-title">4. Dinâmica · Mudou a rota!</h2>
-    <small>Do minuto 20 ao 32 · 12 minutos · Sem material</small>
-    <p><b>Forme duplas.</b> Um aluno recebe um visitante e o outro interpreta o visitante. Mantenha os papéis até o fim. Revele uma novidade de cada vez.</p>
-    <h3>Primeiro convite · 2 min</h3>
-    <p class="trip-say"><b>Diga à turma</b>“É o primeiro domingo de um visitante na EBD. Ele está sozinho na saída. Convide-o para jogar bola com a turma na quadra.”</p>
-    <p>Peça que encenem o convite e a resposta. Se precisarem de um começo, sugira “Oi, eu sou o Lucas. A gente vai jogar bola. Quer ir com a gente?”.</p>
-    <h3>Uma surpresa · 2 min</h3>
-    <p class="trip-say"><b>Anuncie</b>“A quadra está fechada. Vocês têm dez minutos juntos antes de ir embora. Como vão incluir o visitante agora?”</p>
-    <p>Dê um minuto para pensarem e ouça duas propostas. Guarde a próxima pista até ouvirem as sugestões.</p>
-    <h3>A vez do visitante · 3 min</h3>
-    <p class="trip-say"><b>Peça ao visitante que diga</b>“Fico com vergonha quando todo mundo olha para mim. Eu gosto de desenhar.”</p>
-    <p>Quem fez o convite tenta de novo, levando em conta o que acabou de ouvir. O visitante pode recusar. Se a dupla travar, sugira “Quer sentar aqui comigo? Se quiser, você pode me mostrar um desenho seu”.</p>
-    <h3>Conversa com a turma · 3 min</h3>
-    <p>Convide uma dupla para repetir o primeiro e o último convite. Pergunte primeiro ao visitante e depois ao restante da turma.</p>
-    <p class="trip-say"><b>Pergunte</b>“Em que momento você se sentiu mais à vontade?”<br>“O que mudou depois que vocês ouviram o visitante?”</p>
-    <h3>Volta à Bíblia · 2 min</h3>
-    <p class="trip-say"><b>Conclua</b>“O plano era jogar bola. O objetivo era acolher alguém. A quadra fechou e ainda dava para acolher. Na viagem de Paulo, o caminho também mudou. Qual era a missão que continuou?”</p>
-    <p class="trip-ask"><b>Retome Atos 16.10.</b> A equipe continuou anunciando o evangelho. A quadra fechada ilustra uma mudança de planos. Só esse contratempo não nos permite afirmar que Deus proibiu o jogo.</p>
-    <p class="trip-ask"><b>Se a turma precisar de um exemplo,</b> o visitante poderia dizer “Gostei mais do segundo convite porque me perguntaram o que eu queria fazer”. O ponto é perceber a pessoa antes de escolher a atividade.</p>
-    <p><b>Turma pequena ou tímida?</b> Nesse caso, faça você o papel do visitante. Um aluno sugere o convite, você revela cada pista e a turma melhora a frase em conjunto. Ninguém precisa encenar na frente dos colegas.</p></section>
+    <h2 id="trip-game-title">4. Dinâmica · Qual é o plano B?</h2>
+    <small>Do minuto 20 ao 32 · 12 minutos</small>
+    <p><b>Todos sentados, sem material.</b> A turma vai inventar uma brincadeira e depois adaptá-la. Você conduz a conversa. Ninguém precisa representar um personagem.</p>
+    <h3>1. Escolham uma brincadeira · 3 min</h3>
+    <p class="trip-say"><b>Diga</b>“Chegou um adolescente novo na turma. Queremos que ele conheça a gente. Que brincadeira podemos fazer na quadra para todo mundo aprender os nomes?”</p>
+    <p>Ouça duas ideias. Escolha uma e peça que alguém explique como ela funciona. Por enquanto, só combinem as regras.</p>
+    <p class="trip-ask"><b>Se ninguém sugerir nada,</b> proponha uma roda com bola. Cada um diz seu nome e passa a bola para outra pessoa.</p>
+    <h3>2. Mude o plano e joguem · 5 min</h3>
+    <p class="trip-say"><b>Anuncie a surpresa</b>“Começou a chover! A quadra fechou e a bola ficou lá. Como podemos aprender os nomes aqui mesmo, sentados?”</p>
+    <p>Ouça as sugestões por um minuto. Escolha uma e <b>façam uma rodada agora.</b></p>
+    <p class="trip-ask"><b>Exemplo pronto.</b> Comece dizendo “Sou o Alex e gosto de música”. O aluno ao lado diz “Ele é o Alex. Eu sou o Lucas e gosto de futebol”. Cada um repete só o nome de quem acabou de falar e se apresenta. Termine quando todos tiverem participado.</p>
+    <h3>3. Ligue o jogo à viagem · 4 min</h3>
+    <p class="trip-say"><b>Pergunte e espere a resposta</b>“O que a chuva mudou na nossa brincadeira?”</p>
+    <p class="trip-ask"><b>Resposta esperada.</b> Mudamos o lugar e o jeito de brincar. Continuamos querendo que todos se conhecessem.</p>
+    <div class="trip-bible"><b>Peça a alguém que releia</b>Atos 16.9–10</div>
+    <p class="trip-say"><b>Pergunte</b>“Paulo e seus companheiros também mudaram de caminho. Para onde foram e o que foram fazer lá?”</p>
+    <p class="trip-ask"><b>Resposta esperada.</b> Foram para a Macedônia anunciar o evangelho. A missão continuou, mesmo com a mudança de rota.</p>
+    <p class="trip-say"><b>Feche com esta ideia</b>“Nós mudamos o jogo por causa da chuva. Em Atos, foi o Espírito Santo quem dirigiu a equipe. Vamos descobrir quem eles encontraram nessa nova rota.”</p>
+    </section>
     <h3>5. Quem ajudou quem em Filipos?</h3><small>Do minuto 32 ao 39</small><div class="trip-bible"><b>Leitura bíblica</b>Atos 16.11–15</div>
     <p class="trip-say"><b>Conte</b>“Na visão, um homem pediu ajuda. Agora vamos conhecer a primeira pessoa que Lucas destaca quando os missionários chegam a Filipos, uma cidade da Macedônia.”</p>
     <p><b>Leia a passagem.</b> Peça que um aluno descreva o lugar, outro diga quem estava lá e outro conte o que Lídia fez.</p>
