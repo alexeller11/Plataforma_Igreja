@@ -387,8 +387,16 @@ html body.design-refresh #app #pg-conta .design-profile-group .mobile-menu>.btn.
   html body.design-refresh #app #pg-biblioteca .design-library-heading>.list-create-action {font-size:12px!important;padding-inline:10px!important}
 }
 .ebd-reader .ebd-trip {font-size:var(--lesson-font,17px);line-height:1.65;overflow-wrap:anywhere;margin-bottom:24px;color:var(--ink)}
-.ebd-trip .trip-intro {padding:18px;background:var(--ps);border-radius:16px}
-.ebd-trip .trip-intro strong {font-size:11px;letter-spacing:.6px;color:var(--p)}
+.ebd-trip .trip-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:15px;background:var(--ps);gap:3px}
+.ebd-trip .trip-tabs button {min-height:48px;min-width:0;white-space:normal;padding:5px 3px;line-height:1.25;border:none;border-radius:11px;background:transparent;color:var(--ink);font:700 13px/1.3 system-ui;cursor:pointer;text-wrap:balance}
+.ebd-trip .trip-tabs button[aria-selected=true] {background:var(--ink);color:var(--card)}
+.ebd-trip [role=tabpanel][hidden] {display:none!important}
+.ebd-trip .trip-bible {display:block;background:var(--ps);border-left:4px solid var(--p);padding:12px 14px;margin:16px 0 8px;border-radius:0 12px 12px 0;font-weight:750}
+.ebd-trip .trip-bible b {display:block;font-size:.77em;color:var(--p);margin-bottom:2px}
+.ebd-trip .trip-ask b {color:var(--design-mint-ink)}
+.ebd-trip .trip-tabs,.ebd-trip .ebd-recap {scroll-margin-top:90px}
+.ebd-trip .ebd-recap {margin-top:22px}
+.ebd-trip #panel-teach h2.trip-plan {border:0;margin-top:15px;padding:0}
 .ebd-trip h2,.ebd-trip h3 {line-height:1.3;margin:6px 0;font-size:1.22em}
 .ebd-trip h3 {margin-top:24px;font-size:1.1em}
 .ebd-trip small {color:var(--sub);font-size:.85em}
