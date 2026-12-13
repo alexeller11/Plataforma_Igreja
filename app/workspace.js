@@ -10,7 +10,7 @@ function workspaceRenderInbox(){const page=document.getElementById('pg-inicio');
 async function workspaceReadNotice(button,id){button.disabled=true;try{const item=workspaceInbox?.items.find(n=>n.id===id);await workspaceApi({action:'read',id,revision:item?.created});await workspaceRefresh(true);}catch{button.disabled=false;mobileNotice('Leitura não confirmada. Reconecte e tente novamente.');}}
 async function workspaceReadAll(button){button.disabled=true;try{await workspaceApi({action:'read-all'});await workspaceRefresh(true);devotionalRefreshAlerts(true);}catch{button.disabled=false;mobileNotice('Não foi possível confirmar a leitura dos avisos.');}}
 async function workspaceOpenNotice(id){const item=workspaceInbox?.items.find(n=>n.id===id);if(!item)return;try{await workspaceApi({action:'read',id,revision:item.created});item.read=true;workspaceInbox.unread=workspaceInbox.items.filter(n=>!n.read).length;workspacePaintBell();}catch{mobileNotice('Aviso aberto. A confirmação de leitura precisa de conexão.');}if(item.target==='service'){if(!state.services.some(s=>s.id===item.service))return mobileNotice('Este culto não está mais disponível. Atualize a agenda.');churchOpen('worship');go('service',item.service);}else{workspaceConversationTarget=item.id.replace(/^(reply:|incoming:)/,'');const index=teenDevotions.findIndex(d=>d.id===item.lesson);devotionalOpen(index<0?-1:index);}workspaceRefresh(true);}
-function workspaceMyNext(){return myNextService(Date.now(),true);}
+function workspaceMyNext(){return myNextService();}
 function workspaceMinistryNext(key){const doc=ministryDocs[key];if(!doc)return null;const normalize=v=>String(v||'').normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase(),name=normalize(userProfile?.memberName||currentUser?.displayName),email=String(currentUser?.email||'').toLowerCase(),member=(doc.members||[]).find(m=>String(m.email||'').toLowerCase()===email||name&&normalize(m.name)===name);if(!member)return null;for(const service of state.services.filter(s=>serviceUpcoming(s)).sort(experienceServiceOrder)){const roles=Object.entries(doc.scales?.[service.id]||{}).filter(([_,names])=>Array.isArray(names)&&names.some(n=>normalize(n)===normalize(member.name))).map(([role])=>role);if(roles.length)return{service,roles};}return null;}
 function workspacePersonalHtml(){const chosen=new Set(accountList(userProfile?.ministries||userProfile?.ministry)),service=chosen.has('louvor')?workspaceMyNext():null,data=workspaceReadingOwner===currentUser?.uid?workspaceReading:null,readingIndex=data?teenDevotions.findIndex(d=>d.id===data.reader?.lastLesson&&!(data.completed||[]).includes(d.id)):-1,next=data?teenDevotions.findIndex(d=>!(data.completed||[]).includes(d.id)):-1,index=readingIndex>=0?readingIndex:next<0?0:next,showReading=chosen.has('adolescentes')||Boolean(data?.reader?.lastLesson||data?.completed?.length||data?.favorites?.length),unread=workspaceInboxOwner===currentUser?.uid?workspaceInbox?.unread||0:0;
  return `<div class="workspace-personal-heading"><h2>Seu dia na IEB Interlagos</h2><button class="btn ghost" onclick="modalAccount()">Meus ministérios</button></div><div class="workspace-personal-grid">${service?`<article class="card workspace-next-service"><span class="workspace-kicker">MINHA PRÓXIMA ESCALA · LOUVOR</span><h3>${esc(service.type)}</h3><p>${esc(churchServiceWhen(service))}</p><p>${(service.songIds||[]).length} música(s) · ${esc(state.groups.filter(g=>(service.groupIds||[service.groupId]).includes(g.id)).map(g=>g.name).join(' + '))}</p>${wardrobeColors(service).length?'<div class="workspace-wardrobe"><strong>Roupa deste culto</strong>'+wardrobeChips(wardrobeColors(service))+'</div>':''}<button class="btn p full" onclick="churchOpen('worship');go('service',${jsArg(service.id)})">Ver meu culto e cifras</button></article>`:chosen.has('louvor')?'<article class="card"><span class="workspace-kicker">MINHA ESCALA · LOUVOR</span><h3>'+ (profileMemberKey()?'Sem próxima escala carregada':'Vincule seu nome à equipe')+'</h3><p>Consulte a agenda e confira seu vínculo na conta.</p><button class="btn ghost full" onclick="churchOpen(\'worship\');go(\'cultos\')">Abrir agenda</button></article>':''}
@@ -35,23 +35,19 @@ if(appReady&&route==='inicio')churchRender();
 let workspaceDeepLinkHandled=false;function workspaceRestoreInitialLink(attempt=0){if(workspaceDeepLinkHandled||window.__iebiInitialHash!=='#/avisos')return;if(!currentUser||!appReady){if(attempt<20)setTimeout(()=>workspaceRestoreInitialLink(attempt+1),1000);return;}workspaceDeepLinkHandled=true;workspaceOpenInbox();}auth.onAuthStateChanged(user=>{if(user)setTimeout(()=>workspaceRestoreInitialLink(),1500);});
 
 // Refresh only the home card or agenda, never a song or an open editor.
-(function watchSundayMorning(){
-  function cutoff(now){
-    const day=new Date(now-10800000);
-    day.setUTCDate(day.getUTCDate()-day.getUTCDay());
-    return day.setUTCHours(14,0,0,0);
-  }
+(function watchServiceChanges(){
   let last=Date.now(),timer;
   function refresh(){
     clearTimeout(timer);
-    const now=Date.now(),boundary=cutoff(now);
-    const due=last<boundary&&now>=boundary;
-    timer=setTimeout(refresh,due?30000:Math.max(1000,(boundary>now?boundary:boundary+604800000)-now));
-    if(!due)return;
+    const now=Date.now();
+    // Service times have minute precision. On resume, catch up on missed changes.
+    timer=setTimeout(refresh,60000-now%60000);
+    const due=appReady&&currentUser&&state.services.some(s=>serviceUpcoming(s,last)&&!serviceUpcoming(s,now));
+    if(!due){last=now;return;}
     if(document.hidden||document.querySelector('#overlay.open,#perf.open,#apres.open')||
        document.activeElement?.matches('input,textarea,[contenteditable=true]'))return;
     last=now;
-    if(!currentUser||!appReady)return;
+
     if(route==='inicio'&&churchArea==='church')workspacePersonalPaint();
     else if(churchArea==='worship'&&route==='inicio')mobileHome();
     else if(churchArea==='worship'&&route==='cultos')renderCultos();

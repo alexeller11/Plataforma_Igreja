@@ -2844,17 +2844,20 @@ function renderDevoCard(){
 function serviceUpcoming(s,now=Date.now()){
   if(!s.date)return false;
   const day=Date.parse(s.date+'T00:00:00-03:00');
-  const morning=s.type==='Domingo Manhã';
-  return now<day+(morning?11:24)*3600000;
+  const weekday=new Date(day).getUTCDay();
+  const cutoff=weekday===0&&s.type==='Domingo Manhã'?11:
+    (weekday===0&&s.type==='Domingo Noite'||weekday===3&&s.type==='Quarta')?21:0;
+  // A late special event must not expire before it starts.
+  const start=s.time?Date.parse(s.date+'T'+s.time+'-03:00'):NaN;
+  if(cutoff&&!(start>=day+cutoff*3600000))return now<day+cutoff*3600000;
+  // Preserve the personal dashboard's two-hour window for timed special services.
+  return now<(Number.isFinite(start)?start+7200000:day+86400000);
 }
-function myNextService(now=Date.now(),limitDuration=false){
+function myNextService(now=Date.now()){
   const key=profileMemberKey();
   if(!key)return null;
-  return state.services.filter(s=>{
-    if(!serviceUpcoming(s,now)||!serviceMembers(s).some(m=>memberKey(m)===key))return false;
-    if(!limitDuration||!s.time||s.type==='Domingo Manhã')return true;
-    return Date.parse(s.date+'T'+s.time+':00-03:00')+7200000>=now;
-  }).sort(experienceServiceOrder)[0]||null;
+  return state.services.filter(s=>serviceUpcoming(s,now)&&serviceMembers(s).some(m=>memberKey(m)===key))
+    .sort(experienceServiceOrder)[0]||null;
 }
 function renderMyNextCard(){
   const key=profileMemberKey();
@@ -4174,7 +4177,7 @@ function renderSobre(){
     <div class="card" style="margin-bottom:16px;text-align:center;padding:20px 16px">
       <div style="font-size:40px;margin-bottom:8px">🎵</div>
       <div style="font-size:20px;font-weight:800;margin-bottom:4px">Louvor · Repertório</div>
-      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.20 · ${new Date().getFullYear()}</div>
+      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.21 · ${new Date().getFullYear()}</div>
     </div>
     <div class="about-section">
       <h3>Funcionalidades</h3>
