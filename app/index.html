@@ -1470,7 +1470,7 @@ function cifraFlags(text,ranges){
   if(Array.isArray(ranges))for(const pair of ranges){
     if(!Array.isArray(pair))continue;
     const [a,b]=pair;
-    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>a&&b<=text.length)flags.fill(1,a,b);
+    if(Number.isInteger(a)&&Number.isInteger(b)&&a>=0&&b>a&&b<=text.length)flags.fill(Number.isInteger(pair[2])&&pair[2]>=2&&pair[2]<=6?pair[2]:1,a,b);
   }
   return flags;
 }
@@ -1479,8 +1479,8 @@ function cifraRanges(flags){
   for(let i=0;i<flags.length;i++){
     if(!flags[i])continue;
     const start=i;
-    while(flags[i+1])i++;
-    ranges.push([start,i+1]);
+    while(flags[i+1]===flags[start])i++;
+    ranges.push(flags[start]===1?[start,i+1]:[start,i+1,flags[start]]);
   }
   return ranges;
 }
@@ -1504,8 +1504,8 @@ function cifraMarkLines(text,ranges,hideReference=false){
 function cifraMarked(text,bits){
   if(!bits?.length)return esc(text);
   let out='',last=0;
-  for(const [a,b] of cifraRanges(bits)){
-    out+=esc(text.slice(last,a))+'<mark class="cifra-mark">'+esc(text.slice(a,b))+'</mark>';
+  for(const [a,b,color=1] of cifraRanges(bits)){
+    out+=esc(text.slice(last,a))+'<mark class="cifra-mark"'+(color===1?'':' data-color="'+color+'"')+'>'+esc(text.slice(a,b))+'</mark>';
     last=b;
   }
   return out+esc(text.slice(last));
@@ -1526,7 +1526,7 @@ function cifraEditorRanges(field){
     const before=cifraFlags(old,state.ranges), after=new Uint8Array(text.length);
     after.set(before.subarray(0,a));
     after.set(before.subarray(b),b+delta);
-    if(before[a-1]&&before[b])after.fill(1,a,b+delta);
+    if(before[a-1]&&before[a-1]===before[b])after.fill(before[b],a,b+delta);
     state.text=text;
     state.ranges=cifraRanges(after);
     state.input.value=state.saved=JSON.stringify(state.ranges);
@@ -1542,7 +1542,7 @@ function cifraRetuneMarks(before,after,ranges){
   for(let i=0;i<left.length;i++){
     const a=left[i],b=right[i],part=source.subarray(a.index,a.index+a[0].length);
     if(a[0]===b[0])result.set(part,b.index);
-    else if(part.some(Boolean))result.fill(1,b.index,b.index+b[0].length);
+    else if(part.some(Boolean))result.fill(part.find(Boolean),b.index,b.index+b[0].length);
   }
   return cifraRanges(result);
 }
@@ -1550,14 +1550,39 @@ function cifraHighlighter(field,prefix,song){
   if(!field||field.markState)return;
   const bar=document.createElement('div');
   bar.className='cifra-marker-tools';
-  bar.innerHTML='<button type="button" class="btn ghost"><span aria-hidden="true">Aa</span> Marca-texto</button><button type="button" class="btn ghost">Remover destaque</button><input type="hidden" id="'+prefix+'Highlights"><small role="status">Selecione um trecho. Os destaques ficam visíveis para todos ao salvar.</small>';
+  bar.innerHTML='<button type="button" class="btn ghost"><span aria-hidden="true">Aa</span> Marca-texto</button><button type="button" class="btn ghost">Remover destaque</button><input type="hidden" id="'+prefix+'Highlights"><small role="status">Escolha a cor, selecione o trecho e toque em Marca-texto. Ao salvar, todos veem os destaques.</small>';
   field.after(bar);
   const input=bar.querySelector('input'),status=bar.querySelector('small');
   const ranges=cifraRanges(cifraFlags(field.value,song?.highlights));
   input.value=JSON.stringify(ranges);
   field.markState={input,ranges,text:field.value,saved:input.value};
   field.addEventListener('input',()=>cifraEditorRanges(field),true);
-  bar.querySelectorAll('button').forEach((button,index)=>{
+  let color=1;
+  const palette=document.createElement('div');
+  palette.className='cifra-palette';
+  palette.setAttribute('role','group');
+  palette.setAttribute('aria-label','Cor do marca-texto');
+  const names=['Amarelo','Verde','Azul','Rosa','Lilás','Laranja'];
+  const swatch=bar.querySelector('span');
+  function choose(value){
+    color=value;
+    swatch.dataset.color=String(value);
+    for(const button of palette.children)button.setAttribute('aria-pressed',String(button.dataset.color===String(value)));
+    status.textContent=names[value-1]+' selecionado. Selecione o trecho e toque em Marca-texto.';
+  }
+  names.forEach((name,i)=>{
+    const option=document.createElement('button');
+    option.type='button';
+    option.dataset.color=String(i+1);
+    option.title=name;
+    option.setAttribute('aria-label',name);
+    option.setAttribute('aria-pressed',String(i===0));
+    option.onmousedown=e=>e.preventDefault();
+    option.onclick=()=>choose(i+1);
+    palette.append(option);
+  });
+  bar.prepend(palette);
+  bar.querySelectorAll(':scope > button').forEach((button,index)=>{
     button.onmousedown=e=>e.preventDefault();
     button.onclick=()=>{
       const a=field.selectionStart,b=field.selectionEnd;
@@ -1566,7 +1591,7 @@ function cifraHighlighter(field,prefix,song){
         return;
       }
       const flags=cifraFlags(field.value,cifraEditorRanges(field));
-      flags.fill(index?0:1,a,b);
+      flags.fill(index?0:color,a,b);
       input.value=JSON.stringify(cifraRanges(flags));
       cifraPastePreview(prefix);
       mobileCaptureDraft();
@@ -1574,6 +1599,7 @@ function cifraHighlighter(field,prefix,song){
       if(!index){
         const sample=document.createElement('mark');
         sample.className='cifra-mark';
+        sample.dataset.color=String(color);
         sample.textContent=field.value.slice(a,Math.min(b,a+55))+(b-a>55?'…':'');
         status.append(sample);
       }
@@ -1592,7 +1618,7 @@ function renderChordText(text,bits,steps=0){
     out+=cifraMarked(src.slice(last,m.index),bits?.slice(last,m.index));
     const name=steps?tChord(m[0],steps):m[0];
     const selected=bits?.slice(m.index,m.index+m[0].length);
-    out+=`<span class="chord-token" onmouseenter="showChordPopover(event,${jsArg(name)})" onclick="showChordPopover(event,${jsArg(name)})">${cifraMarked(name,name===m[0]?selected:selected?.some(Boolean)?Array(name.length).fill(1):null)}</span>`;
+    out+=`<span class="chord-token" onmouseenter="showChordPopover(event,${jsArg(name)})" onclick="showChordPopover(event,${jsArg(name)})">${cifraMarked(name,name===m[0]?selected:selected?.some(Boolean)?Array(name.length).fill(selected.find(Boolean)):null)}</span>`;
     last=m.index+m[0].length;
   }
   out+=cifraMarked(src.slice(last),bits?.slice(last));
@@ -1673,8 +1699,9 @@ function renderCifra(cp,steps,grouped=false,marks){
         lyric+=raw.slice(last,match.index);
         chords=chords.padEnd(lyric.length,' ');
         const name=steps?tChord(match[1],steps):match[1];
-        if(bits?.slice(match.index,match.index+match[0].length).some(Boolean)){
-          for(let j=0;j<name.length;j++)chordBits[chords.length+j]=1;
+        const color=bits?.slice(match.index,match.index+match[0].length).find(Boolean);
+        if(color){
+          for(let j=0;j<name.length;j++)chordBits[chords.length+j]=color;
         }
         chords+=name+' ';
         last=match.index+match[0].length;
@@ -2813,13 +2840,21 @@ function renderDevoCard(){
   </div>`;
 }
 
-function myNextService(){
+// Church schedule uses Brasília time (UTC−03), independent of the device clock zone.
+function serviceUpcoming(s,now=Date.now()){
+  if(!s.date)return false;
+  const day=Date.parse(s.date+'T00:00:00-03:00');
+  const morning=s.type==='Domingo Manhã';
+  return now<day+(morning?11:24)*3600000;
+}
+function myNextService(now=Date.now(),limitDuration=false){
   const key=profileMemberKey();
   if(!key)return null;
-  const today=todayISO();
-  return [...state.services]
-    .filter(s=>s.date>=today&&serviceMembers(s).some(m=>memberKey(m)===key))
-    .sort((a,b)=>a.date<b.date?-1:1)[0]||null;
+  return state.services.filter(s=>{
+    if(!serviceUpcoming(s,now)||!serviceMembers(s).some(m=>memberKey(m)===key))return false;
+    if(!limitDuration||!s.time||s.type==='Domingo Manhã')return true;
+    return Date.parse(s.date+'T'+s.time+':00-03:00')+7200000>=now;
+  }).sort(experienceServiceOrder)[0]||null;
 }
 function renderMyNextCard(){
   const key=profileMemberKey();
@@ -4139,7 +4174,7 @@ function renderSobre(){
     <div class="card" style="margin-bottom:16px;text-align:center;padding:20px 16px">
       <div style="font-size:40px;margin-bottom:8px">🎵</div>
       <div style="font-size:20px;font-weight:800;margin-bottom:4px">Louvor · Repertório</div>
-      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.19 · ${new Date().getFullYear()}</div>
+      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.20 · ${new Date().getFullYear()}</div>
     </div>
     <div class="about-section">
       <h3>Funcionalidades</h3>

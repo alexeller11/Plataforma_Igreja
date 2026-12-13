@@ -49,3 +49,11 @@ for(const columns of [false,true]){
 const moved=context.cifraRetuneMarks('C G\nTexto','C# G#\nTexto',[[4,9]]);
 assert.equal(JSON.stringify(moved),'[[6,11]]');
 assert(!context.renderSongCifra({chordpro:'<script>teste',highlights:[[0,8]]}).includes('<script>'));
+const mixed=[[0,2],[2,4,2],[4,6,6]];
+assert.equal(JSON.stringify(context.cifraRanges(context.cifraFlags('abcdef',mixed))),JSON.stringify(mixed));
+assert.equal(JSON.stringify(context.cifraRetuneMarks('C G\nTexto','C# G#\nTexto',[[0,1,4],[4,9,5]])),'[[0,2,4],[6,11,5]]');
+for(const columns of [true,false]){
+ const colored=context.renderSongCifra({chordpro:sheet,highlights:[[from,from+3,3],[from+3,from+8,6]]},1,0,columns);
+ assert(colored.includes('data-color="3">Rep</mark>'));
+ assert(colored.includes('data-color="6">etida</mark>'));
+}
