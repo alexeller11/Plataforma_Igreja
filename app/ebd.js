@@ -239,32 +239,82 @@ function ebdTripGuide(reader, group, lesson) {
   guide.setAttribute('aria-labelledby', 'trip-title');
   guide.innerHTML = `<div class="trip-intro">
     <strong>GUIA DO PROFESSOR · LIÇÃO 07</strong>
-    <h2 id="trip-title" tabindex="-1">E se o plano mudar?</h2>
-    <p>Paulo queria voltar às igrejas para saber como os irmãos estavam. Mudaram o companheiro e o destino da viagem. O compromisso de cuidar das pessoas e anunciar Jesus continuou.</p>
-    <p><b>Leia primeiro</b> Atos 15.36–41 e 16.6–10.</p></div>
-    <nav aria-label="Atalhos da aula"><button type="button" data-jump=".ebd-recap">Revisão</button><button type="button" data-jump=".trip-plan">Roteiro de 40 min</button><button type="button" data-jump=".ebd-lesson-text">Texto completo</button></nav>
-    <h3>1. Quem vai com Paulo?</h3><small>Antioquia · Atos 15.36–41</small>
-    <p>Barnabé queria levar João Marcos de novo. Paulo se lembrava de que Marcos havia deixado a equipe durante a primeira viagem. Eles discordaram e se separaram. Barnabé foi com Marcos para Chipre. Paulo saiu com Silas para fortalecer as igrejas.</p>
-    <p class="trip-ask">Se alguém deixou seu grupo na mão num trabalho da escola, o que ajudaria você a confiar nessa pessoa de novo?</p>
-    <h3>2. Para onde vamos agora?</h3><small>Trôade · Atos 16.6–10</small>
-    <p>O Espírito Santo impediu que a equipe pregasse na província da Ásia naquele momento. Também não puderam entrar na Bitínia. Em Trôade, Paulo viu em uma visão um homem da Macedônia pedindo ajuda. O grupo entendeu que Deus os chamava para lá e partiu.</p>
-    <p class="trip-ask">Releia o versículo 10. Quem teve a visão? Quem chegou à conclusão de que era hora de ir?</p>
-    <p><b>Observe com a turma.</b> Paulo teve a visão. A equipe discerniu o chamado em conjunto.</p>
-    <h3>3. Quem estava do outro lado?</h3><small>Filipos · Atos 16.11–15</small>
-    <p>Na Macedônia, a equipe chegou a Filipos. À beira de um rio, encontrou mulheres reunidas para orar. Lídia, uma comerciante de tecidos de púrpura, ouviu a mensagem, foi batizada com os de sua casa e ofereceu hospedagem aos missionários.</p>
-    <p class="trip-ask">Se a equipe insistisse no primeiro plano, que encontro poderia perder? Quem a gente pode estar deixando de perceber hoje?</p>
-    <details><summary>O restante da viagem</summary>
-    <p>Depois de Filipos, a equipe passou por Tessalônica e Bereia. Em Atenas, Paulo usou um altar que os moradores conheciam para falar de Deus. Em Corinto, fez barracas e ensinou por um ano e meio. Na volta, passou por Éfeso e Cesareia antes de retornar a Antioquia.</p>
-    <small>Atos 17.1–34 e 18.1–22</small></details>
-    <details class="trip-plan"><summary>Roteiro de 40 minutos</summary>
-    <p><b>5 min · Abra a conversa.</b> “Você já planejou algo com um amigo e, na última hora, ele desistiu? O que você fez?” Deixe dois alunos responderem sem citar nomes.</p>
-    <p><b>5 min · Faça a ponte.</b> No Concílio de Jerusalém, a igreja discutiu como acolher os não judeus. Agora Paulo quer visitar as igrejas. Leia Atos 15.36 e pergunte o que ele queria descobrir sobre os irmãos.</p>
-    <p><b>15 min · Conte as três cenas.</b> Escreva no quadro “Quem?”, “Para onde?” e “Quem encontramos?”. Para cada cena, peça que alguém leia o trecho e outro aluno responda com as próprias palavras.</p>
-    <p><b>10 min · Mude o plano.</b> Em duplas, proponha que organizem um jogo para acolher um colega novo. Depois diga que a quadra fechou. Dê um minuto para pensarem em outra forma de incluí-lo. Pergunte o que mudou e qual objetivo ficou.</p>
-    <p><b>5 min · Encerre.</b> Peça que cada um pense em uma decisão desta semana. Orem por sabedoria para rever os planos e por coragem para cuidar de alguém.</p></details>
-    <details><summary>Como explicar a direção de Deus?</summary>
-    <p>Atos diz que o Espírito impediu a viagem, mas não explica como isso aconteceu nos versículos 6 e 7. Evite concluir que todo contratempo é uma ordem de Deus.</p>
-    <p>Se alguém perguntar “Como eu vou saber?”, sugira quatro passos. Ore, compare a decisão com o ensino bíblico, examine suas motivações e converse com um cristão maduro de confiança.</p></details>`;
+    <h2 id="trip-title" tabindex="-1">A segunda viagem missionária</h2>
+    <p><b>Para estudar,</b> leia as cinco cenas abaixo com a Bíblia aberta. <b>Em sala,</b> use o roteiro com as falas, as leituras e a dinâmica em grupo.</p></div>
+    <nav aria-label="Atalhos da aula"><button type="button" data-jump=".trip-plan">Dar a aula · 45 min</button><button type="button" data-jump=".trip-game">Dinâmica · 12 min</button><button type="button" data-jump=".ebd-recap">Lição anterior</button><button type="button" data-jump=".ebd-lesson-text">Texto original</button></nav>
+    <h2 class="trip-study">Estude em cinco cenas</h2>
+    <p><b>O que vale guardar?</b> Paulo sai para rever pessoas que já conhecia e acaba levando o evangelho a gente que nunca tinha visto. A cada mudança, pergunte quem precisava de cuidado e como a equipe respondeu.</p>
+    <h3>1. Uma carta e uma visita</h3><small>Atos 15.1–11, 22–36 e 16.4–5</small>
+    <p>Na aula passada, a igreja enfrentou uma pergunta que afetava gente de verdade. Imagine alguém que ouviu falar de Jesus, creu e depois escutou de outro cristão que ainda faltava cumprir um costume judaico para ser salvo. Como essa pessoa se sentiria ao chegar à reunião?</p>
+    <p>Era essa a discussão sobre a circuncisão. No Concílio de Jerusalém, Pedro lembrou que judeus e gentios são salvos pela graça do Senhor Jesus. Gentios eram os povos que não eram judeus. Os apóstolos e presbíteros enviaram uma carta com orientações. Em Antioquia, a comunidade se alegrou ao ouvi-la.</p>
+    <p>Agora leia o versículo 36. Paulo propõe a Barnabé que voltem às cidades onde anunciaram a Palavra para saber como os irmãos estão. A primeira viagem tinha terminado, mas a responsabilidade por aquelas pessoas continuava. No capítulo 16, a equipe entrega as decisões de Jerusalém e as igrejas são fortalecidas.</p>
+    <p class="trip-ask"><b>Para explicar à turma.</b> “Qual é a diferença entre mandar no grupo ‘sejam bem-vindos’ e procurar, na semana seguinte, quem veio pela primeira vez? O que a gente descobre quando volta?”</p>
+    <h3>2. Dois amigos discordam sobre Marcos</h3><small>Atos 13.13 e 15.37–41 · 2 Timóteo 4.11</small>
+    <p>Barnabé quer levar João Marcos. Para entender a reação de Paulo, volte a Perge, na primeira viagem. Ali Marcos deixou a equipe e voltou a Jerusalém. Lucas conta que ele saiu, sem explicar o motivo. Evite chamá-lo de preguiçoso ou medroso. A turma pode imaginar possibilidades, desde que perceba a diferença entre hipótese e relato.</p>
+    <p>Paulo leva a saída anterior a sério. Barnabé quer dar a Marcos outra oportunidade. Tente defender os dois pontos de vista. Quem parte para uma viagem difícil precisa contar com a equipe. Quem falhou precisa encontrar um caminho para voltar a contribuir. O desacordo é tão forte que Barnabé embarca com Marcos para Chipre e Paulo segue com Silas pela Síria e pela Cilícia.</p>
+    <p>O texto não diz que Deus mandou os dois brigarem. Compare essa cena com as proibições explícitas do Espírito no capítulo 16. Mais tarde, Paulo pede que Marcos venha ajudá-lo, pois o considera útil ao ministério. Isso nos permite falar de restauração sem inventar como os dois se acertaram.</p>
+    <p class="trip-ask"><b>Se perguntarem quem tinha razão,</b> devolva a pergunta. “Que risco Paulo enxergava? Que oportunidade Barnabé enxergava? Como vocês dariam uma nova responsabilidade a Marcos sem abandonar o restante da equipe?”</p>
+    <h3>3. Duas rotas fechadas e um pedido de ajuda</h3><small>Atos 16.1–10</small>
+    <p>Paulo passa por Derbe e Listra. Em Listra, encontra Timóteo, discípulo bem recomendado pelos irmãos da região, e o convida para viajar. A equipe já está formando outra geração de colaboradores enquanto visita as igrejas.</p>
+    <p>Se surgir uma dúvida sobre a circuncisão de Timóteo, releia o versículo 3. A mãe dele era judia e o pai, grego. Paulo toma essa decisão por causa dos judeus daquela região. Logo em seguida, entrega as decisões do concílio. Ajude a turma a distinguir uma escolha para facilitar a convivência de uma condição imposta para alguém ser salvo.</p>
+    <p>Agora acompanhe os verbos dos versículos 6 a 10. A equipe atravessa a região da Frígia e da Galácia. O Espírito Santo impede a pregação na Ásia, nome de uma província romana naquela época. Ao chegarem perto da Mísia, tentam seguir para a Bitínia. O Espírito de Jesus não permite. Eles continuam até o porto de Trôade.</p>
+    <p>Ali, durante a noite, Paulo tem uma visão. Um macedônio pede que atravessem para ajudá-los. Repare na mudança de singular para plural. Paulo vê. O grupo conclui que Deus os chamou para anunciar o evangelho na Macedônia e procura partir. O pedido de ajuda ganha uma resposta concreta.</p>
+    <p class="trip-ask"><b>“Como saber se Deus está me dizendo não?”</b> Lucas identifica a ação do Espírito, mas não explica como a equipe percebeu cada impedimento. Se a inscrição num curso deu errado, por exemplo, confira o que aconteceu, ore, examine suas motivações à luz da Bíblia e peça conselho a alguém maduro. Uma falha no site, sozinha, não resolve a decisão.</p>
+    <h3>4. A resposta começa à beira de um rio</h3><small>Atos 16.11–15, 22–34 e 40</small>
+    <p>Saindo de Trôade, eles passam pela ilha de Samotrácia, chegam ao porto de Neápolis e seguem para Filipos, uma colônia romana na Macedônia. Para explicar a geografia, diga que Macedônia é a região e Filipos é uma das cidades dela. É nessa região da Europa que Lucas narra o encontro com Lídia.</p>
+    <p>Na visão, um homem pedia ajuda. Em Filipos, o primeiro encontro narrado é com mulheres reunidas no sábado perto de um rio. A equipe se assenta e conversa com elas. Lídia, comerciante de tecidos de púrpura, escuta. O Senhor abre seu coração para acolher o que Paulo diz. Ela e sua casa são batizadas, e Lídia insiste em hospedar os visitantes.</p>
+    <p>Quem foi até lá para ajudar acaba recebendo ajuda. Depois da prisão, Paulo e Silas voltam à casa de Lídia, encontram os irmãos e os encorajam. Quando a turma pensar em missão como algo que só acontece com microfone e palco, lembre a conversa à beira do rio e a porta que Lídia abriu.</p>
+    <h3>5. Como falar com pessoas tão diferentes?</h3><small>Atos 17.1–34 e 18.1–22</small>
+    <p><b>Tessalônica e Bereia.</b> Na sinagoga, Paulo usa as Escrituras para explicar o sofrimento e a ressurreição do Cristo. Em Bereia, os ouvintes recebem a mensagem com interesse e conferem diariamente o que está escrito. Pergunte como um adolescente poderia fazer isso ao receber um vídeo com um versículo isolado.</p>
+    <p><b>Atenas.</b> Ao ver a cidade cheia de ídolos, Paulo fica indignado. Ainda assim, observa o que os moradores conhecem. No Areópago, parte de um altar dedicado a um deus desconhecido para falar do Criador, do arrependimento e da ressurreição. Alguns zombam, outros querem ouvir de novo e outros creem. A reação da plateia varia até quando Paulo prega.</p>
+    <p><b>Corinto e a volta.</b> Paulo trabalha fazendo tendas com Áquila e Priscila. Diante da oposição, o Senhor o encoraja a continuar falando. Ele permanece ali um ano e meio ensinando. Depois embarca em Cencreia, passa por Éfeso, chega a Cesareia, saúda a igreja e retorna a Antioquia.</p>
+    <p><b>Compare Trôade com Corinto.</b> Em um lugar, a equipe muda de direção. Em outro, Paulo recebe ânimo para permanecer mesmo enfrentando oposição. É por isso que “ficou difícil, então tenho que desistir” seria uma conclusão pobre para a aula.</p>
+    <p class="trip-ask"><b>Feche o material por um minuto.</b> Tente explicar de memória por que Paulo partiu, por que mudou de rota e o que aconteceu na casa de Lídia. Se travar, volte só à cena correspondente.</p>
+    <h2 class="trip-plan">Roteiro para dar a aula</h2>
+    <p><b>45 minutos com participação.</b> Separe uma Bíblia e marque Atos 15.36, 16.6 e 16.11. O tempo inclui leituras, decisões em duplas e conversa. Se a turma responder rápido, use a cena extra da prisão.</p>
+    <h3>0–5 min · Comece com uma escolha</h3>
+    <p>“Vocês estão organizando uma apresentação. Na última vez, um colega faltou e alguém teve de aprender a parte dele na hora. Agora ele quer voltar. Quem daria a mesma função? Quem daria uma função menor? Quem esperaria mais um pouco?”</p>
+    <p>Peça que mostrem um, dois ou três dedos ao mesmo tempo. Ouça duas opiniões diferentes. Pergunte o que gostariam de saber antes de decidir. Se ninguém falar, ofereça duas possibilidades. “Mudaria algo se ele tivesse ficado doente? E se tivesse esquecido de avisar?” Mantenha o caso fictício.</p>
+    <h3>5–12 min · Leia a discussão com a turma</h3>
+    <p>“Semana passada vimos que os gentios podiam receber a salvação pela graça de Jesus. A igreja mandou uma carta. Hoje vamos descobrir por que Paulo quis fazer uma visita também.”</p>
+    <p>Convide alguém a ler Atos 15.36–41. Peça a outra pessoa que repita a proposta de Paulo sem olhar a Bíblia. Se lembrar apenas da viagem, pergunte o que ele queria saber sobre os irmãos.</p>
+    <p>Divida a turma ao meio. Um lado tem um minuto para explicar a preocupação de Paulo. O outro defende o convite de Barnabé. Ouça os dois lados e peça que localizem no texto quem foi com quem. Leia 2 Timóteo 4.11 e pergunte o que aquela frase acrescenta à história de Marcos.</p>
+    <p><b>Transição.</b> “A equipe mudou. Agora vamos ver o que acontece quando o próprio caminho muda.”</p>
+    <section class="trip-game" aria-labelledby="trip-game-title">
+    <h2 id="trip-game-title">Dinâmica · Mudou a rota!</h2>
+    <small>12–24 min da aula · 12 minutos · Sem material</small>
+    <p><b>Objetivo.</b> Perceber que a gente pode se apegar tanto à atividade planejada que esquece de ouvir a pessoa que queria acolher.</p>
+    <p><b>1. Forme duplas · 2 min</b></p>
+    <p>“Uma pessoa nova veio à EBD e ficou sozinha na saída. Vocês querem que ela se sinta parte da turma. Decidiram organizar uma partida na quadra depois da próxima aula. Quem vai convidar? Qual vai ser a primeira frase?”</p>
+    <p>Um aluno faz o convite e o outro interpreta a pessoa nova. Peça que ensaiem a conversa de verdade. Guarde a próxima informação até terminarem.</p>
+    <p><b>2. Mude a situação · 2 min</b></p>
+    <p>“Chegou um aviso. A quadra está fechada e vocês só têm dez minutos antes de ir embora. O que dá para fazer aqui mesmo?” Peça que cada dupla combine um plano e ouça duas propostas. Se sugerirem outro jogo, pergunte se já sabem do que a pessoa gosta.</p>
+    <p><b>3. Deixe a pessoa falar · 3 min</b></p>
+    <p>Quem representa o visitante agora diz “Eu fico com vergonha quando todo mundo olha para mim. Eu gosto de desenhar”. Invertam os papéis e refaçam o convite. A pessoa nova pode recusar. O colega precisa ouvir a resposta e oferecer uma escolha.</p>
+    <p>Se travarem, demonstre com um voluntário. “Quer sentar aqui comigo? Eu também gosto de desenhar. Quer me mostrar alguma coisa ou prefere só conversar?” Peça outra versão com as palavras deles.</p>
+    <p><b>4. Compare as duas tentativas · 3 min</b></p>
+    <p>Convide duas duplas a representar o primeiro e o último convite. Pergunte a quem fez o visitante em qual momento sentiu que podia escolher. Depois pergunte à turma o que mudou quando ouviram a pessoa. Dê alguns segundos para pensarem antes de responder.</p>
+    <p><b>5. Ligue a dinâmica a Atos · 2 min</b></p>
+    <p>“O que mudou?” A atividade e a forma de convidar. “O que permaneceu?” O desejo de acolher. “Que pedido Paulo ouviu quando precisou mudar de caminho?” Abra Atos 16.9 e peça que a turma encontre o pedido.</p>
+    <p class="trip-ask"><b>Faça a distinção.</b> “Aqui eu inventei um aviso sobre a quadra. Em Atos, Lucas afirma que o Espírito dirigiu a viagem. O que vamos comparar é a disposição de ouvir e mudar o plano.”</p>
+    <p><b>Turma pequena ou tímida.</b> Faça você o papel do visitante. Ofereça dois convites, “Vem aqui na frente se apresentar” ou “Quer conhecer uma pessoa de cada vez?”. Peça um voto com os dedos. Acrescente que o visitante já conhece alguém da sala e deixe cada aluno melhorar uma palavra do convite.</p></section>
+    <h3>24–32 min · Investigue as pistas</h3>
+    <p>Leia Atos 16.6–10 devagar. Na primeira leitura, peça que levantem a mão ao ouvir um impedimento. Na segunda, que procurem uma tentativa, um pedido e uma decisão. Dê um minuto para as duplas localizarem as palavras na Bíblia.</p>
+    <p><b>Confira com eles.</b> No v. 6, a pregação na Ásia é impedida. No v. 7, tentam ir para a Bitínia. No v. 8, chegam a Trôade. No v. 9, um macedônio pede ajuda. No v. 10, o grupo conclui que deve ir à Macedônia anunciar o evangelho.</p>
+    <p>“Quem teve a visão? Quem decidiu partir? O que o texto não conta?” Espere que percebam a diferença entre Paulo e a equipe. Se alguém disser que houve uma tempestade, convide a turma a encontrar essa informação nos versículos. Explique que podemos admitir quando o texto não diz como algo aconteceu.</p>
+    <h3>32–39 min · Descubra quem ajudou quem</h3>
+    <p>“Se vocês estivessem procurando o homem da visão, onde iriam primeiro?” Ouça uma hipótese. Leia Atos 16.11–15. Peça que um aluno descreva o lugar, outro diga quem estava lá e outro conte o que Lídia fez.</p>
+    <p>Monte a cena oralmente. “A equipe se sentou e falou. Lídia escutou. O Senhor abriu o coração dela. Depois, que porta Lídia abriu?” A da própria casa. Pergunte como uma pessoa que acabou de chegar já pode contribuir. Aceite exemplos pequenos, como apresentar um amigo ou oferecer ajuda a outro visitante.</p>
+    <p>Feche a viagem em voz alta. “Em Bereia conferiram as Escrituras. Em Atenas Paulo começou por um altar conhecido. Em Corinto ele ficou um ano e meio. Por que será que às vezes é preciso mudar de caminho e às vezes ficar?” Se houver tempo, compare Atos 16.7 com 18.9–11.</p>
+    <h3>39–45 min · Confira o aprendizado e ore</h3>
+    <p><b>Dois minutos.</b> Em duplas, um explica a viagem até Trôade e o outro conta o que ocorreu em Filipos. Desafie cada um a incluir uma pessoa e uma decisão. Se confundirem os nomes, dê as pistas “companheiro de Paulo”, “pedido durante a noite” e “comerciante à beira do rio”.</p>
+    <p><b>Dois minutos.</b> “Pense em alguém que você cumprimentou uma vez e nunca mais procurou. Sem dizer o nome, complete mentalmente a frase ‘Nesta semana, eu posso…’.” Sugira um convite simples e respeitoso. “Senti sua falta domingo. Como você está?”</p>
+    <p><b>Dois minutos.</b> Pergunte o que vão lembrar quando um plano der errado. Encerre em oração. “Senhor, ajuda a gente a perceber quem precisa de companhia. Dá-nos sabedoria para ouvir, coragem para mudar de caminho e perseverança quando precisamos ficar. Em nome de Jesus, amém.”</p>
+    <h3>Se sobrar tempo · A prisão em Filipos</h3><small>Mais 8 a 10 minutos · Atos 16.16–34</small>
+    <p>Conte que, depois de Paulo libertar uma jovem de um espírito, os homens que lucravam com ela perderam sua fonte de renda. Paulo e Silas foram acusados, açoitados e presos. Leia os versículos 25 e 26 e pare quando as portas se abrirem.</p>
+    <p>“Se a história acabasse aqui, o que vocês acham que aconteceria?” Ouça duas versões. Depois leia os versículos 27 a 34 e compare as previsões com a decisão de Paulo de avisar que todos continuavam lá. Pergunte o que teria acontecido com o carcereiro se Paulo só tivesse pensado em sair.</p>
+    <p>Peça que encontrem dois gestos de cuidado. Paulo protege a vida do carcereiro. Depois o carcereiro lava as feridas dos prisioneiros e lhes oferece comida. Volte a Lídia e pergunte o que essas duas casas têm em comum. Nas duas, a fé se expressa em hospitalidade.</p>
+    <nav aria-label="Voltar ao guia"><button type="button" data-jump=".trip-intro">Voltar ao início do guia</button></nav>`;
   const recap = reader.querySelector('.ebd-recap');
   if (!recap) guide.querySelector('[data-jump=".ebd-recap"]').remove();
   for (const button of guide.querySelectorAll('button')) button.onclick = () => {
@@ -326,7 +376,7 @@ function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
   }
   if (scroll) {
     const key = JSON.stringify(['ebd-reading', currentUser.uid, group, lesson.date, lesson.revision || 0,
-      ...(item.querySelector('.ebd-trip') ? ['trip-guide'] : [])]);
+      ...(item.querySelector('.ebd-trip') ? ['trip-guide-v2'] : [])]);
     scroll.scrollTop = 0;
     try { scroll.scrollTop = Number(localStorage.getItem(key)) || 0; } catch {}
     const save = () => {
