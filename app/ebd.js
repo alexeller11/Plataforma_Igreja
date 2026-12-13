@@ -265,27 +265,78 @@ function ebdTripGuide(reader, group, lesson) {
     <nav><button type="button" data-jump=".trip-tabs" data-next="tab-teach">Continuar em Dar a aula →</button></nav></div>
     <div role="tabpanel" tabindex="0" id="panel-teach" aria-labelledby="tab-teach" hidden>
     <h2 class="trip-plan">4. Como ensinar aos adolescentes</h2>
-    <p class="trip-say"><b>Para começar</b>“Você já combinou uma coisa com seus amigos e, na última hora, teve que mudar tudo? O que vocês fizeram?”</p>
-    <p>Depois de ouvir a turma, conte que Paulo queria rever os irmãos da primeira viagem. Primeiro mudou o companheiro de viagem. Depois mudou o destino. O que ele continuou fazendo?</p>
-    <div class="trip-bible"><b>Leia com a turma</b>Atos 15.36–41 · Paulo e Barnabé<br>Atos 16.6–10 · O pedido de ajuda<br>Atos 16.11–15 · Lídia</div>
-    <p><b>Na escola.</b> Um colega deixou o grupo na mão em um trabalho e agora quer participar de novo. Como dar outra chance sem sobrecarregar os outros? Uma possibilidade é combinar uma tarefa menor e conferir juntos como está indo. Esse exemplo ajuda a conversar sobre Marcos.</p>
-    <p><b>Na igreja.</b> Você queria chamar um visitante para jogar bola, mas ele prefere conversar. Se o objetivo é acolher, sentar ao lado dele também faz sentido. Que outra forma de receber alguém a turma sugeriria?</p>
-    <nav><button type="button" data-jump=".trip-game">Ir à dinâmica</button></nav>
-    <h2>5. Perguntas e respostas</h2>
-    <p><b>Por que Paulo quis viajar outra vez?</b></p>
-    <p class="trip-ask">Ele queria saber como estavam os irmãos das cidades onde havia anunciado a Palavra. Visitar era uma forma de continuar cuidando deles.</p>
-    <p><b>Por que Paulo e Barnabé se separaram?</b></p>
-    <p class="trip-ask">Barnabé queria levar Marcos. Paulo discordou porque Marcos havia deixado a equipe na viagem anterior. A Bíblia não explica por que Marcos saiu. Evite atribuir a ele uma intenção.</p>
-    <p><b>Deus mandou Paulo e Barnabé brigarem?</b></p>
-    <p class="trip-ask">Atos 15 relata uma discordância entre os dois. Já em Atos 16, Lucas afirma que o Espírito dirigiu a viagem. São situações diferentes.</p>
-    <p><b>Como a equipe decidiu ir à Macedônia?</b></p>
-    <p class="trip-ask">Em Trôade, Paulo teve uma visão de um macedônio pedindo ajuda. A equipe entendeu que Deus os chamava para anunciar Jesus ali.</p>
-    <p><b>O que Lídia fez depois de ouvir a mensagem?</b></p>
-    <p class="trip-ask">Ela foi batizada com as pessoas de sua casa e ofereceu hospedagem. Mesmo tendo acabado de conhecer os missionários, já encontrou uma forma de ajudar.</p>
-    <p><b>Se algo deu errado, é porque Deus quer que eu pare?</b></p>
-    <p class="trip-ask">Uma dificuldade pode ter várias causas. Paulo mudou de direção em uma ocasião e permaneceu em Corinto em outra. Vale orar, examinar o que a Bíblia ensina e ouvir alguém maduro antes de decidir.</p>
-    <p><b>O que podemos fazer por alguém que está sozinho?</b></p>
-    <p class="trip-ask">Uma resposta possível é perguntar se a pessoa quer companhia, ouvir o que ela prefere e lembrar de procurá-la de novo durante a semana.</p>
+    <p class="trip-say"><b>Comece com uma pergunta</b>“Você chega pela primeira vez a uma turma. Todo mundo dá boas-vindas. No domingo seguinte, você falta. Na segunda-feira, alguém lembra seu nome e pergunta como você está. Qual desses dois momentos faria você sentir que faz parte do grupo? Por quê?”</p>
+    <p>Talvez alguém prefira a recepção do primeiro dia. Outro pode dizer que só acreditou que sentiram sua falta quando recebeu a mensagem. As duas experiências ajudam a entender por que Paulo decidiu viajar de novo.</p>
+    <nav aria-label="Atalhos para dar a aula"><button type="button" data-jump=".trip-debate">Perguntas da turma</button><button type="button" data-jump=".trip-game">Ir à dinâmica</button></nav>
+    <h3>Por que voltar aonde já tinham pregado?</h3>
+    <div class="trip-bible"><b>Leia com a turma</b>Atos 15.30–31 e 15.36</div>
+    <p>No domingo passado, vimos que alguns ensinavam que os cristãos de outros povos precisavam ser circuncidados para receber a salvação. Imaginem a dúvida de quem já tinha ouvido falar de Jesus, crido nele e, de repente, escutava que ainda faltava alguma coisa.</p>
+    <p>No Concílio de Jerusalém, Pedro lembrou que tanto os judeus como os outros povos dependiam da graça de Jesus. A igreja enviou uma carta. Os irmãos de Antioquia se alegraram quando ouviram a mensagem. Agora Paulo quer saber como estão os irmãos das cidades que ele e Barnabé visitaram na primeira viagem.</p>
+    <p class="trip-say"><b>Pergunte</b>“Se Paulo escrevesse hoje no nosso grupo ‘Vamos voltar lá para ver como eles estão’, o que ele poderia descobrir nessa visita que não descobriria só mandando outra carta?”</p>
+    <p class="trip-ask"><b>Uma resposta possível.</b> Alguém poderia estar com vergonha de dizer que ainda tinha dúvidas. Outra pessoa talvez precisasse de companhia. Estar perto dá oportunidade para ouvir. Esses são exemplos do que poderia acontecer numa visita.</p>
+    <h3>Um amigo merece outra chance?</h3>
+    <div class="trip-bible"><b>Compare os relatos</b>Atos 13.13 e 15.37–41</div>
+    <p>Na primeira viagem, João Marcos acompanhava a equipe. Quando chegaram a Perge, ele voltou para Jerusalém. Agora Barnabé quer levá-lo outra vez. Paulo se lembra de que Marcos saiu antes do fim do trabalho e discorda. A discussão fica tão séria que os dois amigos acabam viajando separados.</p>
+    <p>Antes de perguntar quem tinha razão, pensem no que está em jogo. Quando alguém sai de um grupo, os outros precisam assumir o que ficou por fazer. Ao mesmo tempo, se ninguém der outra oportunidade a essa pessoa, como ela poderá mostrar que mudou?</p>
+    <p class="trip-say"><b>Traga o dilema para a escola</b>“Um colega não entregou a parte dele no último trabalho. Agora quer entrar no grupo de novo. Um amigo diz ‘Pode deixar comigo, vou ajudá-lo’. Outro diz ‘Eu virei a noite terminando a parte dele’. O que vocês responderiam a cada um?”</p>
+    <p class="trip-ask"><b>Se todos escolherem o mesmo lado,</b> pergunte o que diriam ao outro colega. Uma saída seria ouvir o que aconteceu, combinar uma tarefa e marcar uma data para conferir o andamento antes da entrega.</p>
+    <p>Voltem ao texto. Lucas informa que Marcos foi embora. Quem disse que ele teve medo, ficou com saudade ou perdeu o interesse? Nenhum dos versículos explica o motivo. É fácil preencher o silêncio da história com a nossa opinião. Às vezes fazemos isso com um colega que falta à igreja.</p>
+    <div class="trip-bible"><b>Descubram como essa história continuou</b>2 Timóteo 4.11</div>
+    <p>Na segunda viagem, Barnabé embarcou com Marcos para Chipre. Paulo seguiu com Silas pela Síria e pela Cilícia. Anos depois, o próprio Paulo pediu que trouxessem Marcos, porque ele lhe era útil no ministério. Não sabemos como se acertaram. Sabemos que o episódio de Perge não foi a última palavra sobre Marcos.</p>
+    <h3>Quando o caminho muda duas vezes</h3>
+    <div class="trip-bible"><b>Leia até a chegada ao porto</b>Atos 16.1–5 e 16.6–8</div>
+    <p>Em Listra, os irmãos falam bem de um jovem discípulo chamado Timóteo. Paulo o chama para viajar com eles. Enquanto visitam as igrejas e entregam as decisões tomadas em Jerusalém, Timóteo pode aprender acompanhando gente mais experiente. Quem aqui já aprendeu uma tarefa da igreja ajudando alguém a fazê-la?</p>
+    <p>Talvez alguém repare que Paulo circuncidou Timóteo logo depois de a igreja discutir essa questão. Timóteo tinha mãe judia e pai grego. Atos 16.3 menciona os judeus daquela região como motivo da decisão. O próprio grupo continuou entregando as decisões do concílio. Uma escolha feita para facilitar o contato com aquelas pessoas é diferente de exigir isso de todos para que sejam salvos.</p>
+    <p>Agora imaginem que estão viajando com eles. Querem anunciar Jesus na Ásia, nome de uma província romana naquela época. O Espírito Santo os impede. Tentam seguir para a Bitínia. Outra vez o Espírito não permite. Eles continuam andando até Trôade, uma cidade à beira do mar.</p>
+    <p class="trip-say"><b>Pare no versículo 8</b>“Se a leitura acabasse aqui, vocês já saberiam aonde a equipe deveria ir? O que sabemos até agora?”</p>
+    <p class="trip-ask"><b>Resposta.</b> Sabemos quais caminhos foram impedidos e que chegaram a Trôade. O destino seguinte ainda não foi revelado. Lucas também não explica como o Espírito os impediu.</p>
+    <div class="trip-bible"><b>Agora leia o pedido de ajuda</b>Atos 16.9–10</div>
+    <p>Durante a noite, Paulo tem uma visão. Um homem da Macedônia pede que atravessem o mar para ajudá-los. No versículo 9, procurem quem teve a visão. No 10, procurem quem decidiu partir. A visão foi de Paulo. A conclusão foi da equipe. Eles entenderam que Deus os chamava a anunciar o evangelho na Macedônia.</p>
+    <p>Para guardar os lugares, imaginem uma travessia. Trôade é o porto de partida. Macedônia é a região do outro lado do mar. Filipos é uma cidade dessa região. Agora vem a surpresa. Quem vocês imaginam que a equipe vai encontrar primeiro?</p>
+    <h3>À beira do rio, uma conversa</h3>
+    <div class="trip-bible"><b>Leia procurando quem fala e quem ouve</b>Atos 16.11–15</div>
+    <p>Na visão, quem pediu ajuda foi um homem. Em Filipos, Lucas destaca um encontro com mulheres. No sábado, os viajantes saem da cidade, vão até um rio e se sentam para conversar com elas. Entre as ouvintes está Lídia, comerciante de tecidos de púrpura.</p>
+    <p>Há três ações nessa cena que vale a pena distinguir. Paulo anuncia a mensagem. O Senhor abre o coração de Lídia para acolher o que ele diz. Lídia e os de sua casa são batizados, e ela insiste para que os visitantes fiquem hospedados em sua casa.</p>
+    <p class="trip-say"><b>Pergunte</b>“Se alguém dissesse que só Paulo tinha algo a oferecer naquela conversa, que parte da história de Lídia vocês usariam para responder?”</p>
+    <p class="trip-ask"><b>Resposta.</b> Lídia ofereceu a própria casa. A equipe atravessou o mar para ajudar e acabou dependendo da hospitalidade de alguém que tinha acabado de conhecer.</p>
+    <p>Pensem em quem chegou há pouco à nossa turma. Se a gente sempre decide por essa pessoa, pode demorar a descobrir o que ela gosta de fazer. Que tal perguntar se ela gostaria de escolher a próxima música, ler um trecho ou simplesmente ficar ouvindo até se sentir à vontade?</p>
+    <h3>Uma porta se abre na prisão</h3>
+    <div class="trip-bible"><b>Leia a primeira parte e pare no terremoto</b>Atos 16.16–24 e 16.25–26</div>
+    <p>Paulo e Silas ainda estão em Filipos. Uma jovem escravizada dava lucro aos seus senhores por meio de adivinhações. Paulo ordenou em nome de Jesus que o espírito saísse dela. Os homens perceberam que tinham perdido uma fonte de renda. Arrastaram Paulo e Silas até as autoridades.</p>
+    <p>Comparem os versículos 19 e 20. O que deixou aqueles homens indignados? E qual foi a acusação que apresentaram em público? A perda de dinheiro aparece como motivo da reação. Diante das autoridades, falaram de perturbação da cidade e de costumes. A turma consegue perceber a diferença entre o interesse deles e a justificativa pública?</p>
+    <p>Paulo e Silas são açoitados e presos. O carcereiro recebe ordem de vigiá-los com cuidado. Ele os coloca na parte mais interna da prisão e prende os pés deles no tronco. Por volta da meia-noite, os dois oram e cantam. Os outros presos ouvem. Então a terra treme, as portas se abrem e as correntes se soltam.</p>
+    <p class="trip-say"><b>Interrompa a história aqui</b>“Se fosse o fim de um episódio, qual seria a primeira cena do próximo? Imaginem duas possibilidades. O que acontece se eles saírem? E se ficarem?”</p>
+    <p>Se todos imaginarem a fuga, lembre a ordem que o carcereiro recebeu. Ele agora acorda, vê as portas abertas e acredita que os presos escaparam. Como a situação parece do ponto de vista dele?</p>
+    <div class="trip-bible"><b>Descubram o que Paulo fez</b>Atos 16.27–34 e 16.40</div>
+    <p>Em desespero, o carcereiro está prestes a tirar a própria vida. Paulo grita para que ele não se machuque e avisa que todos estão ali. O homem pede luz, entra e leva Paulo e Silas para fora. Sua pergunta muda o rumo da noite. Ele quer saber o que precisa fazer para ser salvo.</p>
+    <p>Paulo e Silas apontam para a fé no Senhor Jesus. Em seguida, anunciam a Palavra a ele e às pessoas da casa. O homem lava as feridas dos dois. Ele e os seus são batizados, e a família recebe os missionários para uma refeição.</p>
+    <p class="trip-say"><b>Peça que comparem o começo e o fim da noite</b>“No versículo 24, o que o carcereiro fez com os pés dos presos? No versículo 33, o que fez pelas feridas deles?”</p>
+    <p class="trip-ask"><b>Resposta.</b> Primeiro, prendeu os pés deles no tronco. Depois, lavou suas feridas. A mudança aparece em algo que a turma consegue imaginar. As mesmas mãos que os prenderam agora cuidam deles.</p>
+    <p>Voltem à pergunta da aula anterior sobre a salvação. A resposta dada ao carcereiro aponta para Jesus. O cuidado com os feridos vem depois. Pergunte o que se perderia na história se a aula terminasse no terremoto. A turma perderia justamente a conversa e a transformação daquela família.</p>
+    <p>Quando saíram da prisão, Paulo e Silas voltaram à casa de Lídia. Ali encontraram os irmãos e os encorajaram antes de partir. Lembram como a viagem começou? Paulo queria visitar os irmãos e saber como estavam. Mesmo depois de uma noite tão difícil, ele ainda se preocupou em animar outras pessoas.</p>
+    <h3>O que fazer quando alguém discorda?</h3>
+    <div class="trip-bible"><b>Compare duas cidades</b>Atos 17.10–12 e 17.22–23, 30–34</div>
+    <p>Depois de Filipos, a equipe passou por Tessalônica. Alguns acolheram a mensagem, outros se opuseram, e os irmãos enviaram Paulo e Silas de noite para Bereia. Ali, as pessoas ouviram com interesse e foram conferir nas Escrituras se o ensino fazia sentido. A disposição de ouvir e a vontade de verificar aparecem juntas.</p>
+    <p>Em Atenas, Paulo observou os altares da cidade. Um deles era dedicado a um deus desconhecido. Ele usou algo familiar aos moradores para começar a falar do Deus que criou o mundo. Quando falou de ressurreição, houve reações diferentes. Alguns zombaram, outros quiseram ouvir de novo e alguns creram.</p>
+    <p class="trip-say"><b>Imagine uma conversa na escola</b>“Você conta que foi à igreja. Um colega ri, outro pergunta o que você aprendeu e um terceiro diz que talvez vá com você. Vocês dariam a mesma resposta aos três?”</p>
+    <p class="trip-ask"><b>Exemplos.</b> Diante da provocação, você pode encerrar a conversa com respeito. A quem perguntou, pode contar a história que mais chamou sua atenção. A quem demonstrou vontade de ir, pode oferecer companhia. Pergunte qual dessas conversas seria mais difícil para a turma.</p>
+    <h3>Em Corinto, a orientação foi ficar</h3>
+    <div class="trip-bible"><b>Leia o encorajamento de Deus a Paulo</b>Atos 18.1–4 e 18.9–11</div>
+    <p>Em Corinto, Paulo encontrou Áquila e Priscila. Os três faziam tendas, por isso ele ficou com eles e trabalhou ao lado do casal. Aos sábados, conversava na sinagoga. Quando enfrentou oposição, o Senhor o encorajou a continuar falando. Paulo permaneceu ali um ano e meio ensinando. Mais tarde, passou por Éfeso e Cesareia e voltou a Antioquia.</p>
+    <p>Comparem o que aconteceu perto da Bitínia com essa experiência em Corinto. Em uma ocasião, seguir naquela direção não era o que Deus queria. Na outra, Paulo precisava de coragem para permanecer. Se alguém disser que toda dificuldade é sinal de que deve desistir, qual das duas histórias pode ajudá-lo a pensar melhor?</p>
+    <p class="trip-ask"><b>Corinto.</b> A oposição existia e, mesmo assim, Paulo recebeu orientação para continuar. Antes de aconselhar alguém a parar ou insistir, vale escutar o que aconteceu, orar e procurar orientação na Palavra.</p>
+    <h2 class="trip-debate" tabindex="-1">5. Perguntas para conversar</h2>
+    <p>Escolha as situações que mais se aproximam da vida da turma. As respostas em verde são sugestões para quando a conversa precisar de ajuda.</p>
+    <p><b>“Meu amigo foi à igreja uma vez e sumiu. Será que ele não gostou?”</b></p>
+    <p class="trip-ask">Pode haver muitos motivos. Lembrem que não sabemos por que Marcos saiu. Uma mensagem como “Gostei de te ver domingo. Como você está?” dá espaço para o amigo responder sem se sentir cobrado.</p>
+    <p><b>“Se eu perdoei alguém, preciso confiar nele do mesmo jeito amanhã?”</b></p>
+    <p class="trip-ask">A confiança pode ser reconstruída aos poucos. No exemplo do trabalho escolar, é possível dar outra oportunidade e combinar responsabilidades claras. A história de Marcos mostra que uma falha passada não precisa encerrar a contribuição de alguém.</p>
+    <p><b>“E se eu nunca tiver uma visão como a de Paulo?”</b></p>
+    <p class="trip-ask">Atos conta o que aconteceu naquela viagem. Não exige que toda decisão comece com uma visão. Você pode orar, comparar suas escolhas com o ensino de Jesus e conversar com alguém maduro. Se um colega está sozinho hoje, já existe uma oportunidade de demonstrar amor.</p>
+    <p><b>“Eu convidei uma pessoa e ela disse que não. Fiz alguma coisa errada?”</b></p>
+    <p class="trip-ask">Em Atenas, as respostas foram diferentes diante da mesma mensagem. Você pode respeitar a decisão e continuar sendo amigo. Como mostraria a essa pessoa que a amizade continua mesmo que ela nunca aceite o convite?</p>
+    <p><b>“Recebi um vídeo dizendo que, se eu tiver fé, nada ruim vai acontecer. Como conferir isso?”</b></p>
+    <p class="trip-ask">Façam como os bereanos. Voltem a Atos 16.22–25 e procurem uma dificuldade enfrentada por Paulo e Silas e uma atitude de fé no mesmo trecho. Eles estavam feridos e presos enquanto oravam e cantavam.</p>
     <section class="trip-game" aria-labelledby="trip-game-title">
     <h2 id="trip-game-title">6. Dinâmica · Complete a história</h2>
     <p>Todos ficam sentados. Você começa cada frase e a turma completa em voz alta. As respostas estão em negrito para você conferir.</p>
@@ -297,6 +348,7 @@ function ebdTripGuide(reader, group, lesson) {
     <p class="trip-say"><b>Termine juntos</b>“O caminho mudou, mas a missão continuou. Qual era a missão?”</p>
     <p class="trip-ask">Anunciar Jesus e cuidar das pessoas. Aceite as respostas que expressem essa ideia com outras palavras.</p></section>
     <h2>7. Conclusão e oração</h2>
+    <p><b>Antes da oração,</b> peça que cada um pense em uma pessoa da história. Marcos recebeu outra oportunidade. Lídia abriu a casa. O carcereiro lavou feridas. Qual dessas atitudes caberia na escola ou em casa nesta semana?</p>
     <p>Paulo começou a viagem pensando em amigos que já conhecia. No caminho, encontrou pessoas que nunca tinha visto. Quem você pode procurar nesta semana?</p>
     <p class="trip-say"><b>Oração</b>“Senhor, ajuda a gente a perceber quem precisa de companhia. Dá-nos sabedoria para mudar de planos quando for preciso e coragem para continuar quando for difícil. Que alguém conheça o teu amor pelo jeito como tratamos as pessoas. Em nome de Jesus, amém.”</p>
     <nav><button type="button" data-jump=".trip-tabs">Voltar às abas</button></nav></div>
@@ -385,7 +437,7 @@ function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
   ebdTripGuide(item, group, lesson);
   if (scroll) {
     const key = JSON.stringify(['ebd-reading', currentUser.uid, group, lesson.date, lesson.revision || 0,
-      ...(item.querySelector('.ebd-trip') ? ['trip-tabs-v2'] : [])]);
+      ...(item.querySelector('.ebd-trip') ? ['trip-tabs-v3'] : [])]);
     scroll.scrollTop = 0;
     const tabs = item.querySelector('.trip-tabs');
     try {
