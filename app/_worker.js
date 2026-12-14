@@ -1311,7 +1311,7 @@ var push_worker_302_entry_default = { async fetch(request, env, ctx) {
   if(path==='/api/devocionais/recipients')return handleDevotionalRecipients(request,env,d1Identity);
   if (path === '/api/devocionais'){try{const routing=await getDevotionalRouting(env);return await handleDevotionals(request,env,d1Identity,isEbdOnly,ebdOnlyTeacher,membershipConfirmedActor,{...routing,notify:message=>notifyDevotionalMail(env,message),waitUntil:p=>ctx.waitUntil(p)});}catch{return Response.json({error:'Não foi possível conferir o encaminhamento. Tente novamente.'},{status:503});}}
   if (path.startsWith("/api/radio/")) return handleRadio(request,env);
-  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.23",ok:true}, {headers:{"Cache-Control":"no-store"}});
+  if (path === "/api/connection-check") return Response.json({service:"iebi",version:"4.24",ok:true}, {headers:{"Cache-Control":"no-store"}});
   if (path === "/api/manager/email") return sendManagerEmail(request, env);
   if (path === "/api/account-area") {
     const actor = await d1Identity(request);

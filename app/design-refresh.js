@@ -216,6 +216,9 @@
       const nextItem = [...list.querySelectorAll('.ebd-lesson-button')].find(item =>
         item.querySelector('time')?.textContent === parts[0]);
       if (!nextItem) return;
+      // Preserve the source button for deep links and teacher updates.
+      nextItem.classList.add('featured-copy');
+      list.classList.toggle('only-featured', !list.querySelector('.ebd-lesson-button:not(.featured-copy)'));
       const date = document.createElement('span');
       date.className = 'design-next-date'; date.textContent = parts[0];
       const teacher = document.createElement('span');

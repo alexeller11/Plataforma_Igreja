@@ -77,7 +77,7 @@ function ebdRender(page) {
     }
     if (!lessons.length) container.insertAdjacentHTML('beforeend','<p class="hint">Ainda não há lições cadastradas para esta turma.</p>');
     const today = new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Sao_Paulo'}).format(new Date());
-    const upcoming = lessons.filter(lesson => lesson.date >= today).reverse();
+    const upcoming = lessons.filter(lesson => lesson.date >= today).sort((a,b) => a.date.localeCompare(b.date));
     const highlights = document.createElement('div');
     container.prepend(highlights);
     const teacherKey = name => String(name || "").normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase();
@@ -410,7 +410,8 @@ function ebdReader(page, group, lesson, assigned, opener, lessons = []) {
     stopSaving();
     page.replaceChildren(...list.childNodes);
     if (scroll) scroll.scrollTop = position;
-    opener.focus({preventScroll:true});
+    const returnTo = opener.classList.contains('featured-copy') ? page.querySelector('.design-next-lesson button') : opener;
+    returnTo?.focus({preventScroll:true});
     if (!restoringNavigation && history.state?.louvor?.screen?.lesson === lesson.date) history.back();
   };
   ebdPrepareLesson(item, group, lesson);
