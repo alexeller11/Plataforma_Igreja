@@ -509,3 +509,41 @@ html body.design-refresh :is(#app,.sheet) :is(button,a):focus-visible{outline:3p
 @media(max-width:365px){
   html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry:not(.design-duplicate-reading){flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
 }
+/* Agenda: month groups with a calendar tile for every service. */
+html body.design-refresh #app #pg-cultos .agenda-date{font:750 17px/1.4 system-ui;letter-spacing:-.4px;margin:20px 0 10px;color:var(--ink);text-transform:none}
+#pg-cultos .agenda-date:first-letter{text-transform:uppercase}
+html body.design-refresh #app #pg-cultos .agenda-tabs{background:var(--card);border:1px solid var(--line);border-radius:16px}
+html body.design-refresh #app #pg-cultos .agenda-tabs button{border-radius:12px;color:var(--sub);font-weight:650}
+html body.design-refresh #app #pg-cultos .agenda-tabs button[aria-pressed=true]{background:var(--ps);color:var(--p);box-shadow:none}
+html body.design-refresh #app #pg-cultos .agenda-event{display:flex;align-items:center;gap:12px;padding:14px!important;background:var(--card);border-color:var(--line);box-shadow:none}
+#pg-cultos .agenda-calendar{display:grid;place-items:center;align-content:center;flex:0 0 48px;height:56px;border-radius:14px;background:var(--ps);color:var(--p);font:700 11px/1.25 system-ui;text-transform:uppercase}
+#pg-cultos .agenda-calendar b{font-size:20px;letter-spacing:-.5px}
+html body.design-refresh #app #pg-cultos .agenda-event-main{display:flex;flex:1;min-width:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 6px;overflow-wrap:anywhere}
+#pg-cultos .agenda-event-main :is(.agenda-kind,strong,.agenda-presence){flex:1 0 100%;min-width:0}
+#pg-cultos .agenda-event-main .agenda-kind{font-size:15px;color:var(--ink);line-height:1.35}
+#pg-cultos .agenda-event-main :is(.agenda-team,.agenda-repertoire){color:var(--sub);font-size:13px}
+#pg-cultos .agenda-event-main .agenda-presence{font-size:12px;color:var(--design-mint-ink);margin:0}
+#pg-cultos .agenda-arrow{color:var(--p)}
+html body.design-refresh #app #pg-cultos .agenda-quick .btn{min-height:44px!important;font-size:13px}
+html body.design-refresh #app #pg-cultos .agenda-quick .btn.p{background:var(--design-action);color:white}
+html body.design-refresh #app #pg-cultos .agenda-history summary{min-height:44px;color:var(--sub);font-weight:650}
+/* Worship: status, wardrobe, track list and persistent stage entry. */
+html body.design-refresh #app #pg-service.design-service .experience-summary{background:linear-gradient(115deg,var(--ps),color-mix(in srgb,var(--ps) 80%,var(--p)));border-radius:18px;padding:17px;margin:0 0 12px}
+#app #pg-service.design-service .experience-summary>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#app #pg-service.design-service .experience-summary strong{font-size:18px;color:var(--ink)}
+#app #pg-service.design-service .experience-summary>div>span{font-size:12px;font-weight:700;color:var(--p);background:var(--card);border-radius:12px;padding:5px 9px}
+#app #pg-service.design-service .experience-summary p{font-size:13px;color:var(--ink);margin:6px 0 0}
+html body.design-refresh #app #pg-service.design-service .wardrobe-card{padding:15px!important;margin-bottom:12px!important}
+html body.design-refresh #app #pg-service.design-service .wardrobe-card .btn{min-height:44px!important;background:var(--card);color:var(--design-mint-ink);margin-top:8px}
+html body.design-refresh #app #pg-service.design-service .service-repertoire{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:18px;padding:14px!important}
+html body.design-refresh #app #pg-service.design-service .song-item{padding:12px 0!important;min-height:68px;gap:10px}
+html body.design-refresh #app #pg-service.design-service .song-num{display:grid;place-items:center;flex:0 0 34px;height:38px;border-radius:12px;background:var(--ps)!important;color:var(--p);font-size:14px;font-weight:750}
+#app #pg-service.design-service .song-meta .pill{background:var(--design-mint);color:var(--design-mint-ink);font-size:12px;border-radius:8px}
+#pg-service.design-service .s-title{overflow-wrap:anywhere}
+html body.design-refresh #app #pg-service.design-service .design-song-menu summary{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--p);background:var(--bg);border-radius:14px}
+html body.design-refresh #app #experienceStageDock .btn.p{border-radius:15px!important;background:var(--design-action)!important;color:#fff!important;min-height:48px!important;box-shadow:none!important}
+@media(max-width:360px){
+ html body.design-refresh #app #pg-cultos .agenda-event{gap:9px;padding:12px 10px!important}
+ html body.design-refresh #app #pg-service.design-service{padding-inline:12px!important}
+ html body.design-refresh #app #pg-service.design-service .service-repertoire{padding:10px!important}
+}

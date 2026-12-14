@@ -88,3 +88,19 @@ html body.design-refresh .reader-song-sheet .cif-source-section {font-style:norm
  .reader-stage-header .stage-tone-action {display:none}
  .reader-stage-header .stage-tone-chevron {display:block;font-size:13px}
 }
+/* Keep the stage fit rectangle and the chord metrics unchanged. */
+html body.design-refresh #sheet.reader-song-sheet{background:var(--bg)!important;color:var(--ink)}
+html body.design-refresh #sheet.reader-song-sheet .music-reading-controls{border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:none}
+html body.design-refresh #sheet.reader-song-sheet .reading-quick-actions button{border-radius:12px;background:var(--ps);color:var(--p);min-height:44px;min-width:44px;border:0;box-shadow:none}
+html body.design-refresh #sheet.reader-song-sheet .reading-quick-actions .music-stage-entry{background:var(--design-action);color:#fff}
+html body.design-refresh #sheet.reader-song-sheet .reading-adjustments>summary{min-height:44px;flex-wrap:wrap;gap:6px;font-weight:650;color:var(--p)}
+#sheet.reader-song-sheet .reader-tone-values{gap:5px;font-size:12px}
+#sheet.reader-song-sheet .reader-tone-values>span{background:var(--ps);color:var(--p);border-radius:9px;padding:5px 7px}
+#sheet.reader-song-sheet .reader-tone-values>span:first-child{background:var(--design-mint);color:var(--design-mint-ink)}
+html body.design-refresh #sheet.reader-song-sheet .cif-box{border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:none}
+html body.design-refresh :is(.reader-stage,#sheet.reader-song-sheet) .cif-source-section{color:var(--design-mint-ink)!important}
+html body.design-refresh :is(.reader-stage,#sheet.reader-song-sheet) .cif-source-chords{color:var(--p)!important}
+html body.design-refresh .reader-stage .stage-reading-modes button[aria-pressed=true],html body.design-refresh .reader-stage #readerNext:not(:disabled){color:white!important;background:var(--design-action)!important}
+html body.design-refresh .reader-stage .stage-tone-toggle{background:var(--design-mint)!important;border-color:transparent!important;color:var(--design-mint-ink)!important;border-radius:12px}
+html body.design-refresh .reader-stage .stage-tone-values,html body.design-refresh .reader-stage .stage-tone-values strong{color:var(--design-mint-ink)}
+html body.design-refresh .reader-stage :is(#readerPrevious,#readerNext,.stage-columns-btn[aria-pressed=true]){border-radius:12px;background:var(--ps);color:var(--p);border-color:transparent}
