@@ -28,7 +28,17 @@
     if (personal.parentElement !== main) main.append(personal);
     if (ministries.parentElement !== aside) aside.append(ministries);
     const radio = ministries.querySelector('[data-radio]');
-    if (radio) ministries.before(radio);
+    if (radio) main.append(radio);
+    const labels = {louvor:'Louvor',comunicacao:'Comunicação',ebd:'EBD',som:'Som',pastoral:'Pastoral'};
+    ministries.querySelectorAll('button:not([data-short])').forEach(button => {
+      const title = button.querySelector('strong');
+      const label = labels[button.dataset.min] || (button.hasAttribute('data-ebd') ? 'EBD' : '');
+      if (title && label && !title.children.length) {
+        button.title = title.textContent;
+        title.textContent = label;
+        button.dataset.short = 'true';
+      }
+    });
 
     if (!aside.querySelector('.design-ministry-heading')) {
       const heading = document.createElement('h2');
@@ -298,9 +308,86 @@
     }
   }
 
+  function navigation(page) {
+    const root = document.getElementById('app');
+    if (!root || typeof mobileIcon !== 'function') return;
+    let nav = root.querySelector('#interlagosNav');
+    const enabled = typeof currentUser !== 'undefined' && currentUser &&
+      typeof churchArea !== 'undefined' && typeof route !== 'undefined' &&
+      !(typeof ebdOnlyAccount !== 'undefined' && ebdOnlyAccount) &&
+      !(typeof sharedSetlistId !== 'undefined' && sharedSetlistId) &&
+      !document.body.classList.contains('teen-reference-active') && churchArea !== 'devotionals';
+    if (!enabled) {
+      nav?.remove();
+      root.classList.remove('has-rail');
+      return;
+    }
+    const profile = typeof userProfile !== 'undefined' ? userProfile : null;
+    const chosen = new Set(typeof accountList === 'function' ? accountList(profile?.ministries) : []);
+    if (!chosen.size && profile?.ministry) chosen.add(profile.ministry);
+    const manager = typeof isRegistrationManager === 'function' && isRegistrationManager();
+    const worship = manager || chosen.has('louvor') || churchArea === 'worship';
+    const school = manager || ['ebd','adolescentes','juniores','jovens'].some(k => chosen.has(k));
+    const homeActive = churchArea === 'church' && route === 'inicio';
+    const key = [churchArea,route,worship,school,manager].join('/');
+    if (nav?.dataset.key === key) return;
+    if (!nav) {
+      nav = document.createElement('nav');
+      nav.id = 'interlagosNav';
+      nav.setAttribute('aria-label','Navegação principal');
+      root.append(nav);
+    }
+    root.classList.add('has-rail');
+    nav.dataset.key = key;
+    nav.classList.toggle('home-dock',homeActive);
+    nav.replaceChildren();
+    function item(label, icon, action, active, desktop) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.title = label;
+      b.setAttribute('aria-label',label);
+      const glyph = icon === 'file' ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>' : mobileIcon(icon);
+      b.innerHTML = glyph+'<span>'+label+'</span>';
+      if (desktop) b.className = 'rail-only';
+      if (active) b.setAttribute('aria-current','page');
+      b.onclick = action;
+      nav.append(b);
+      return b;
+    }
+    const toggle = item('IEB Interlagos','home',() => {
+      root.classList.toggle('rail-mini');
+      toggle.setAttribute('aria-expanded',String(!root.classList.contains('rail-mini')));
+    },false,true);
+    toggle.innerHTML = '<img alt="" src="/iebi-symbol-192-v397.png"><span>IEB Interlagos</span>';
+    toggle.title = 'Recolher ou expandir menu';
+    toggle.setAttribute('aria-label',toggle.title);
+    toggle.setAttribute('aria-expanded',String(!root.classList.contains('rail-mini')));
+    const start = () => { if (homeActive) root.querySelector('.pages')?.scrollTo(0,0); else churchOpen('church'); };
+    item('Início','home',start,homeActive);
+    if (worship) {
+      const open = dest => { if (churchArea !== 'worship') churchOpen('worship'); go(dest); };
+      item('Agenda','cultos',()=>open('cultos'),route==='cultos');
+      item('Músicas','music',()=>open('biblioteca'),route==='biblioteca');
+    }
+    const modules = () => {
+      start();
+      requestAnimationFrame(()=> {
+        const list = page.querySelector('.church-ministries');
+        list?.scrollIntoView({block:'center'});
+        list?.querySelector('button:not([hidden]):not(.design-duplicate-reading)')?.focus({preventScroll:true});
+      });
+    };
+    item('Ministérios','team',modules,false,true);
+    if (school) item('EBD','file',()=>ebdOpen(),churchArea==='ebd');
+    item('Devocionais','star',()=>devotionalOpen(),false,true);
+    item('Rádio 70×7','music',()=>radioOpen(),churchArea==='radio',true);
+    if (manager) item('Gestão','account',()=>churchOpen('admin'),churchArea==='admin',true);
+    item('Minha conta','account',()=>modalAccount(),route==='conta',true);
+    item('Mais','team',modules).className='dock-only';
+  }
   function paint() {
     const page = document.getElementById('pg-inicio');
-    if (page) { home(page); ebd(page); cellSections(page); }
+    if (page) { home(page); navigation(page); ebd(page); cellSections(page); }
     service(document.getElementById('pg-service'));
     library(document.getElementById('pg-biblioteca'));
     profile(document.getElementById('pg-conta'));

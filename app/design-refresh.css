@@ -1,13 +1,13 @@
 /* Approved IEB Interlagos visual system. Reading sizes and stage fitting remain user controlled. */
 html body.design-refresh {
-  --p:#6550bf;--p2:#7963d4;--ps:#f0ecfa;--ink:#302a46;--sub:#716a80;--muted:#827a91;
-  --line:#ebe7f0;--bg:#faf9fc;--card:#fff;--nav:#fff;--ok:#34705c;--r:18px;--iebi-radius:12px;
-  --design-mint:#edf5f0;--design-mint-ink:#34705c;--design-action:#6550bf;
+  --p:#6046b6;--p2:#7963d4;--ps:#eee9fc;--ink:#252238;--sub:#666778;--muted:#827a91;
+  --line:#e5e6ee;--bg:#f6f7fa;--card:#fff;--nav:#fff;--ok:#227258;--r:18px;--iebi-radius:12px;
+  --design-mint:#def5ea;--design-mint-ink:#227258;--design-action:#6046b6;
   background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 html[data-dark] body.design-refresh,html body.design-refresh[data-dark],html [data-dark] body.design-refresh {
   --p:#c4b6f2;--p2:#c4b6f2;--ps:#2e2642;--ink:#f0edf7;--sub:#b8b1c7;--muted:#a59bb7;
-  --line:#35303f;--bg:#17151f;--card:#201d2b;--nav:#201d2b;--ok:#9bd0b6;
+  --line:#35303f;--bg:#171621;--card:#23212f;--nav:#23212f;--ok:#9bd0b6;
   --design-mint:#20322b;--design-mint-ink:#9bd0b6;--design-action:#7963d4;
 }
 html body.design-refresh #app .page .btn,html body.design-refresh .sheet .btn {
@@ -99,11 +99,11 @@ html body.design-refresh #app .design-home-aside .church-ministry strong {font-s
 html body.design-refresh #app .design-home-aside .church-ministry small {display:block;font-size:11px!important;line-height:1.5!important;margin-top:5px;color:var(--sub)!important}
 html body.design-refresh #app .design-home-aside .church-ministry-icon svg {width:21px;height:21px}
 html body.design-refresh #app .design-home-aside .church-ministry.design-duplicate-reading {display:none!important}
-html body.design-refresh #app .design-home-aside>[data-radio] {display:flex!important;align-items:center;gap:14px;min-height:82px!important;width:100%!important;max-width:none!important;padding:15px 18px!important;border:0!important;border-radius:17px!important;aspect-ratio:auto!important;background:linear-gradient(105deg,#5e44ad,#7854bb)!important;color:#fff!important;box-shadow:none!important;margin:0!important;text-align:left}
-html body.design-refresh #app .design-home-aside>[data-radio]>span:nth-child(2) {flex:1}
-html body.design-refresh #app .design-home-aside>[data-radio] strong {font-size:25px!important;letter-spacing:-.7px;line-height:1.1!important;color:#fff!important}
-html body.design-refresh #app .design-home-aside>[data-radio] small {font-size:10px!important;color:#eee9fc!important;display:block;margin:4px 0 0}
-html body.design-refresh #app .design-home-aside>[data-radio] .radio-home-label {font-size:8px!important;letter-spacing:1.4px;margin:0 0 3px}
+html body.design-refresh #app .design-home-main>[data-radio] {display:flex!important;align-items:center;gap:14px;min-height:82px!important;width:100%!important;max-width:none!important;padding:15px 18px!important;border:0!important;border-radius:17px!important;aspect-ratio:auto!important;background:linear-gradient(105deg,#5e44ad,#7854bb)!important;color:#fff!important;box-shadow:none!important;margin:0!important;text-align:left}
+html body.design-refresh #app .design-home-main>[data-radio]>span:nth-child(2) {flex:1}
+html body.design-refresh #app .design-home-main>[data-radio] strong {font-size:25px!important;letter-spacing:-.7px;line-height:1.1!important;color:#fff!important}
+html body.design-refresh #app .design-home-main>[data-radio] small {font-size:10px!important;color:#eee9fc!important;display:block;margin:4px 0 0}
+html body.design-refresh #app .design-home-main>[data-radio] .radio-home-label {font-size:8px!important;letter-spacing:1.4px;margin:0 0 3px}
 html body.design-refresh #app .radio-home-play {display:grid!important;place-items:center;width:36px!important;height:36px!important;border-radius:50%!important;background:#f4df8a!important;color:#59438c!important;font-size:14px!important;box-shadow:none!important}
 html body.design-refresh #app .radio-home-art {width:29px!important;height:35px!important;gap:3px!important;margin:0!important}
 .design-ai-entry {display:flex;width:100%;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:16px;border-radius:16px;text-align:left;cursor:pointer;margin-top:12px;min-height:74px}
@@ -213,7 +213,7 @@ html body.design-refresh .teen-local-nav svg {width:21px;height:21px}
   .design-home-layout {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:32px}
   html body.design-refresh #app .topbar {padding-left:max(24px,calc((100vw - 1044px)/2))!important;padding-right:max(24px,calc((100vw - 1044px)/2))!important}
   html body.design-refresh #app.church-portal #pg-inicio.design-home {padding-top:28px!important}
-  html body.design-refresh #app .design-home-aside>[data-radio] {margin-top:44px!important}
+  html body.design-refresh #app .design-home-main>[data-radio] {margin-top:44px!important}
   html body.design-refresh #app .design-home-aside .church-ministries>.church-ministry {min-height:140px!important}
   html body.design-refresh #app #pg-service.design-service:not(.hidden) {display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:0 32px}
   html body.design-refresh #app #pg-service.design-service>* {grid-column:1/-1;min-width:0}
@@ -432,3 +432,80 @@ html body mark.cifra-mark {padding:0;margin:0;border:0;border-radius:2px;white-s
 :is(.cifra-mark,.cifra-marker-tools [data-color])[data-color="4"] {--mark-color:#ffaccf}
 :is(.cifra-mark,.cifra-marker-tools [data-color])[data-color="5"] {--mark-color:#d1b7ff}
 :is(.cifra-mark,.cifra-marker-tools [data-color])[data-color="6"] {--mark-color:#ffbb80}
+/* Interlagos • shared surfaces and responsive shortcuts */
+#interlagosNav{display:none;background:var(--card);color:var(--sub);flex:none}
+#interlagosNav button{display:flex;align-items:center;gap:12px;justify-content:flex-start;min-height:44px;border:0;border-radius:13px;background:transparent;color:inherit;font:650 13px system-ui;padding:10px 13px;cursor:pointer}
+#interlagosNav button:is(:hover,[aria-current]){color:var(--p);background:var(--ps)}
+#interlagosNav svg{width:19px;height:19px;flex:none}
+#interlagosNav img{width:32px;height:32px;border-radius:9px;background:white}
+#interlagosNav button:first-child{color:var(--ink);padding:6px;margin-bottom:18px;font-size:15px}
+#interlagosNav button:nth-last-child(2){margin-top:auto}
+@media(min-width:1000px){
+  #app.has-rail{--rail:196px;padding-left:var(--rail)!important;box-sizing:border-box}
+  #app.has-rail.rail-mini{--rail:74px}
+  #interlagosNav{display:flex;flex-direction:column;gap:4px;position:fixed;inset:0 auto 0 0;width:var(--rail);overflow:auto;padding:15px 12px;box-sizing:border-box;border-right:1px solid var(--line);z-index:15}
+  #interlagosNav .dock-only,.rail-mini #interlagosNav span{display:none}
+  .rail-mini #interlagosNav button{justify-content:center}
+  #app.has-rail .topbar{left:var(--rail)!important;padding-inline:24px!important}
+}
+@media(max-width:999px){
+  #app #interlagosNav.home-dock{display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:3px}
+  #interlagosNav .rail-only{display:none}
+  #interlagosNav button{flex:1;justify-content:center;flex-direction:column;gap:3px;padding:6px 0;font-size:11px;min-height:50px}
+}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading{margin-bottom:16px!important}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading p:first-child{display:none}
+html body.design-refresh #app #pg-inicio.design-home>.church-heading p:last-child:first-letter{text-transform:uppercase}
+html body.design-refresh #app #pg-inicio.design-home .design-home-layout{gap:15px;grid-template-columns:minmax(0,1fr)}
+html body.design-refresh #app #pg-inicio.design-home .design-home-layout :where(.design-home-main,.design-home-aside,#workspacePersonal,.workspace-personal-grid){display:contents!important}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-grid>.card,#pg-inicio.design-home .workspace-management{order:7;min-width:0}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-grid>.card.workspace-next-service{order:1;isolation:isolate;padding:18px!important;background:linear-gradient(120deg,#eae5ff,#ded3ff)!important;color:#252238}
+html[data-dark] body.design-refresh #app #pg-inicio.design-home .workspace-personal-grid>.card.workspace-next-service,body.design-refresh[data-dark] #app #pg-inicio.design-home .workspace-personal-grid>.card.workspace-next-service{background:linear-gradient(120deg,#373052,#463965)!important;color:#fff}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service:before{content:"";position:absolute;z-index:-1;bottom:-74px;right:-132px;width:210px;height:150px;border-radius:50%;transform:rotate(-31deg);box-shadow:0 -1px #8e76d780,0 -10px #0000,0 -11px #8e76d760,0 -20px #0000,0 -21px #8e76d750,0 -30px #0000,0 -31px #8e76d740}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service:after{content:"♫";position:absolute;bottom:12px;right:18px;font:700 52px system-ui;color:var(--p);transform:rotate(-16deg);z-index:-1;opacity:.8}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service p{color:inherit;font-size:14px;line-height:1.4}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service .btn.p{width:auto!important;max-width:100%;min-height:44px!important;padding:10px 15px!important;border-radius:14px!important}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service .workspace-kicker{color:var(--p);letter-spacing:1px;font-size:11px}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service h3{font-size:23px!important;letter-spacing:-.8px!important}
+html body.design-refresh #app #pg-inicio.design-home .design-home-main>[data-radio]{order:2;margin:0!important;background:linear-gradient(110deg,#30284a,#544583)!important;min-height:74px!important;border-radius:18px!important;padding:12px 16px!important;box-shadow:none!important;gap:12px!important}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] .radio-home-play{background:#bdffdc!important;color:#30284a!important;width:41px!important;height:41px!important}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] .radio-home-art{order:1}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] .radio-home-art i{background:#88dfbd!important}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] .radio-home-play{order:2}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] strong{font-size:18px!important}
+html body.design-refresh #app #pg-inicio.design-home [data-radio] .radio-home-label{display:inline!important;font:inherit!important;letter-spacing:0!important;margin-right:5px!important}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading{order:3;margin:2px 0 -10px!important}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading h2{font-size:16px!important;color:var(--ink);font-weight:750}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading .btn{min-height:44px!important}
+html body.design-refresh #app #pg-inicio.design-home .design-ministry-heading{display:none}
+html body.design-refresh #app #pg-inicio.design-home .church-ministries{order:4;gap:10px!important;margin:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry:not(.design-duplicate-reading){min-height:62px!important;flex-direction:row!important;align-items:center!important;padding:10px!important;gap:8px!important;overflow-wrap:anywhere}
+html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry[hidden]{display:none!important}
+html body.design-refresh #app #pg-inicio.design-home .church-ministries .church-ministry :is(small:not(:has(.ux-pill)),.ux-my-badge){display:none!important}
+html body.design-refresh #app #pg-inicio.design-home .church-ministries .church-ministry strong{font-size:clamp(12px,3.3vw,14px)!important}
+html body.design-refresh #app #pg-inicio.design-home [data-min=ebd] .church-ministry-icon{color:var(--design-mint-ink)!important;background:var(--design-mint)!important}
+html body.design-refresh #app #pg-inicio.design-home [data-min=celulas] .church-ministry-icon{color:#a44924!important;background:#ffebdf!important}
+html body.design-refresh #app #pg-inicio.design-home .design-ai-entry{order:5;margin:0!important;padding:12px;min-height:66px}
+html body.design-refresh #app #pg-inicio.design-home .design-ai-entry>span:first-child{background:var(--ps);border-radius:12px;width:38px;text-align:center;line-height:38px}
+html body.design-refresh #app #pg-inicio.design-home .workspace-personal-grid>.workspace-next-reading{order:6;background:var(--card)!important;border-color:var(--line)!important}
+@media(min-width:900px){
+ html body.design-refresh #app #pg-inicio.design-home .design-home-layout{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:20px}
+ html body.design-refresh #app #pg-inicio.design-home .design-home-layout :is(.design-home-main,.design-home-aside){display:flex!important;flex-direction:column;gap:14px}
+ html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading{order:0;margin:0!important}
+ html body.design-refresh #app #pg-inicio.design-home .design-ministry-heading{display:block;margin:0!important;line-height:44px}
+ html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry:not(.design-duplicate-reading){min-height:96px!important;flex-direction:column!important;align-items:flex-start!important;position:relative;padding:13px!important}
+ html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry:after{content:"↗";position:absolute;top:16px;right:15px;color:var(--sub)}
+}
+html body.design-refresh #app .page :is(.mobile-library-row,.experience-event,.ebd-class,.design-profile-group,.song-item,.organized-section,.radio-card,.wardrobe-card,.design-next-lesson),html body.design-refresh #ministryGate .gate-access{border-radius:18px!important;border:1px solid var(--line);box-shadow:none!important;background-color:var(--card)}
+html body.design-refresh #app :is(.song-num,.agenda-tabs .active,.ebd-class-icon,.design-profile-group summary,.organized-section summary){background-color:var(--ps);color:var(--p);border-radius:12px}
+html body.design-refresh #app :is(.ebd-reader,.cell-reader-text,.teen-ref-hero) h2{letter-spacing:-.035em}
+html body.design-refresh :is(#app,.sheet) :is(button,a):focus-visible{outline:3px solid var(--p);outline-offset:2px}
+@media(hover:hover){#pg-inicio.design-home .church-ministries>.church-ministry:hover,#pg-inicio.design-home .design-ai-entry:hover{border-color:var(--p)!important}}
+
+@media(max-width:899px){
+  html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading h2{font-size:0!important}
+  html body.design-refresh #app #pg-inicio.design-home .workspace-personal-heading h2:after{content:"Ministérios";font-size:16px}
+}
+@media(max-width:365px){
+  html body.design-refresh #app #pg-inicio.design-home .church-ministries>.church-ministry:not(.design-duplicate-reading){flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+}
