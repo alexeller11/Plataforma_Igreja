@@ -79,6 +79,39 @@
     const grid = personal.querySelector('.workspace-personal-grid');
     const notices = grid?.querySelector('.workspace-my-notices');
     if (grid && notices && next && next.nextElementSibling !== notices) next.after(notices);
+
+    // Modo simples mobile (UX 22/12/2026): mesma home, ordem por papel.
+    // Nada é removido: a grade de ministérios fica atrás de um toque.
+    const profile = typeof userProfile !== 'undefined' ? userProfile : null;
+    const chosen = new Set(typeof accountList === 'function' ? accountList(profile?.ministries) : []);
+    if (!chosen.size && profile?.ministry) chosen.add(profile.ministry);
+    const manager = typeof isRegistrationManager === 'function' && isRegistrationManager();
+    const leader = !manager && ((typeof isMinistryLeader === 'function' && isMinistryLeader()) ||
+      profile?.ministryLeader === 'sim' || profile?.cellLeader === 'sim');
+    const teen = !manager && !leader &&
+      ['adolescentes','juniores','jovens'].some(k => chosen.has(k));
+    page.dataset.uxRole = manager ? 'gestor' : leader ? 'lider' : teen ? 'adolescente' : 'membro';
+    if (grid && reading && next) {
+      // Adolescente: devocional primeiro. Membro: escala, devocional, avisos.
+      const order = teen ? [reading, next, notices] : [next, reading, notices];
+      order.filter(Boolean).forEach(card => grid.append(card));
+    }
+    if (leader) {
+      const heading = aside.querySelector('.design-ministry-heading');
+      if (heading) heading.textContent = 'Meu ministério';
+    }
+    if (!manager && !leader) {
+      let all = layout.querySelector(':scope > .ux-all-ministries');
+      if (!all) {
+        all = document.createElement('details');
+        all.className = 'ux-all-ministries';
+        const summary = document.createElement('summary');
+        summary.textContent = 'Ver ministérios e tudo mais';
+        all.append(summary);
+        layout.append(all);
+      }
+      if (aside.parentElement !== all) all.append(aside);
+    }
   }
 
   function service(page) {
@@ -376,6 +409,8 @@
       start();
       requestAnimationFrame(()=> {
         const list = page.querySelector('.church-ministries');
+        const fold = list?.closest('details.ux-all-ministries');
+        if (fold) fold.open = true;
         list?.scrollIntoView({block:'center'});
         list?.querySelector('button:not([hidden]):not(.design-duplicate-reading)')?.focus({preventScroll:true});
       });
