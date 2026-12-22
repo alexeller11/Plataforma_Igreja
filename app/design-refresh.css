@@ -633,3 +633,56 @@ html body.design-refresh #app #pg-conta.design-profile .design-profile-group{pad
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group>summary{background:transparent;color:var(--ink);min-height:52px;font-size:14px;border-radius:0}
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group[open]>summary{border-bottom:1px solid var(--line);color:var(--p)}
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group>summary:after{display:grid;place-items:center;background:var(--ps);border-radius:10px;width:30px;height:30px}
+
+/* ═══ UX mobile-first 22/12/2026 — celular primeiro (375×812) ═══
+   Contraste das variáveis já corrigido no index; aqui: piso de fonte,
+   toque de 44px, rótulos do topo, modo simples e esqueleto. */
+.ux-skeleton{display:flex;flex-direction:column;gap:10px;width:min(320px,82vw);margin-top:10px}
+.ux-skeleton span{display:block;height:54px;border-radius:14px;background:linear-gradient(100deg,#e9e4f5 40%,#f6f2ff 50%,#e9e4f5 60%);background-size:200% 100%;animation:ux-shimmer 1.4s linear infinite}
+@keyframes ux-shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.ux-skeleton span{animation:none}}
+.ux-retry{min-height:44px;margin-left:8px}
+.ux-all-ministries{margin-top:18px}
+.ux-all-ministries>summary{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:15px;font-weight:800;color:var(--p);background:var(--card);border:1px solid var(--line);
+  border-radius:14px;cursor:pointer;list-style:none;padding:12px 16px}
+.ux-all-ministries>summary::-webkit-details-marker{display:none}
+.ux-all-ministries>summary::after{content:'›';font-size:20px;line-height:1;transition:transform .2s}
+.ux-all-ministries[open]>summary::after{transform:rotate(90deg)}
+@media (max-width:820px){
+  body{font-size:16px;line-height:1.45}
+  /* iPhone não dá zoom ao tocar no campo */
+  input,select,textarea{font-size:16px!important}
+  /* Piso de fonte: nada abaixo de 12px; apoio 13px */
+  [style*="font-size:8px"],[style*="font-size:9px"],[style*="font-size:10px"],
+  [style*="font-size:10.5px"],[style*="font-size:11px"],[style*="font-size:11.5px"],
+  [style*="font-size:12px"],[style*="font-size:12.5px"]{font-size:13px!important}
+  .tb-sub,.hint,.input-note,.notif-body,.toast-body,.my-next-meta,.s-sub,
+  .feat-text span,.stat,.key-chip,.chord-tab,.piano-notes{font-size:13px!important}
+  .badge,.tag,.stat-lbl,.scale-role,.my-next-kicker,.notif-time,.month-hdr .mlabel,
+  .chord-pop-hint{font-size:12px!important}
+  .empty{font-size:15px!important;line-height:1.6}
+  html body.design-refresh #app .design-home-aside .church-ministry small{font-size:13px!important}
+  html body.design-refresh #app .design-home-main>[data-radio] small{font-size:13px!important}
+  html body.design-refresh #app .design-home-main>[data-radio] .radio-home-label{font-size:12px!important}
+  /* Toque mínimo 44×44, uso com uma mão */
+  .topbar button,.btn,.pbtn,.apbtn,summary,.key-chip,.chord-tab,
+  .scale-actions button,.segmented button,.agenda-tabs button,
+  #bnav button,#interlagosNav button{min-height:44px}
+  .topbar button,.scale-actions button,.pctrl-btn{min-width:44px}
+  .btn.sm{min-height:44px;padding-inline:16px}
+  .calendar-row .btn{flex:1}
+  /* Topo com nome visível: Avisos / Conta / Ajuda */
+  .ux-top{width:auto!important;min-width:44px;height:48px;flex-direction:column;gap:1px;padding:4px 8px;border-radius:12px}
+  .ux-top-label{font-size:12px;font-weight:800;line-height:1.1}
+  html body .topbar .ai-top-btn{width:auto;min-width:44px;height:48px;min-height:48px;
+    flex-direction:column;gap:1px;padding:4px 8px;font-size:12px;border-radius:12px}
+  html body .topbar .ai-top-btn span{font-size:15px;line-height:1}
+  html body .topbar .ai-top-btn .ux-top-label{font-size:12px}
+  /* Título não corta com fonte do sistema ampliada */
+  .tb-title{white-space:normal;overflow-wrap:anywhere}
+  /* Líder: meu ministério logo depois do pessoal, sem esconder nada */
+  #pg-inicio[data-ux-role="lider"] .design-home-aside{order:2}
+  /* Uma ação principal por tela: confirmar em destaque, recusar discreto */
+  .calendar-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+}
