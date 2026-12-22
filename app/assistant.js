@@ -44,7 +44,7 @@ async function aiAsk(){if(aiBusy||!currentUser)return;const input=document.getEl
   if(local.length){aiReply={answer:msg+' Veja o que encontrei sem IA:',songs:local,model:'local'};}else aiError=msg+' Tente de novo daqui a pouco.';}
  finally{aiBusy=false;aiRender();}}
 assistantOpen=function(query){aiOpen(typeof query==='string'?query:aiDraftQuestion);};
-function aiTopButton(){const bar=document.querySelector('.topbar');if(!bar||document.getElementById('aiTopBtn'))return;const b=document.createElement('button');b.id='aiTopBtn';b.type='button';b.className='ai-top-btn';b.setAttribute('aria-label','Abrir ajuda com IA');b.innerHTML='<span aria-hidden="true">✦</span><span class="ux-top-label">Ajuda</span>';b.onclick=()=>aiOpen();const acc=document.getElementById('accountBtn');if(acc&&acc.parentElement)acc.before(b);else bar.append(b);}
+function aiTopButton(){const bar=document.querySelector('.topbar');if(!bar||document.getElementById('aiTopBtn'))return;const b=document.createElement('button');b.id='aiTopBtn';b.type='button';b.className='ai-top-btn';b.setAttribute('aria-label','Abrir o assistente IA');b.innerHTML='<span aria-hidden="true">✦</span> IA';b.onclick=()=>aiOpen();const acc=document.getElementById('accountBtn');if(acc&&acc.parentElement)acc.before(b);else bar.append(b);}
 const aiRerenderBase=rerender;
 rerender=function(...args){const r=aiRerenderBase(...args);aiTopButton();return r;};
 aiTopButton();
