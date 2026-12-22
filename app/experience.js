@@ -257,7 +257,7 @@ const PASTORAL_EMAILS=['manager@example.invalid'];
 function isPastoral(){const email=String(currentUser?.email||'').toLowerCase();return !!currentUser&&membershipConfirmed(currentUser)&&(PASTORAL_EMAILS.includes(email)||(appPermissions.pastoral||[]).includes(email));}
 function churchUpcoming(limit=12){const today=todayISO();return [...state.services].filter(s=>s.date>=today).sort((a,b)=>a.date.localeCompare(b.date)||String(a.time||'').localeCompare(String(b.time||''))).slice(0,limit);}
 function churchServiceWhen(s){return fmtDate(s.date).full+(s.time?' · '+s.time.replace(':','h'):'');}
-function churchSignedOut(page,title){page.innerHTML=`<header class="church-heading"><p>IEB Interlagos</p><h1>${title}</h1></header><section class="card church-empty"><h2>Entre na sua conta</h2><p>Os cultos aparecem aqui depois do login.</p><button class="btn p full" onclick="modalAccount()">Entrar</button></section>`;}
+function churchSignedOut(page,title){page.innerHTML=`<header class="church-heading"><p>IEB Interlagos</p><h1>${esc(title)}</h1></header><section class="card church-empty"><h2>Entre na sua conta</h2><p>Os cultos aparecem aqui depois do login.</p><button class="btn p full" onclick="modalAccount()">Entrar</button></section>`;}
 function pastoralInfoHtml(p,withNote=true){if(!p||!(p.theme||p.verse||(withNote&&p.note)))return '';return `<div class="pastoral-info">${p.theme?`<strong>${esc(p.theme)}</strong>`:''}${p.verse?`<span>${esc(p.verse)}</span>`:''}${withNote&&p.note?`<p>${esc(p.note)}</p>`:''}</div>`;}
 function communicationText(s){const p=s.pastoral||{},songs=serviceSongs(s);let text=`${s.title||s.type} · ${churchServiceWhen(s)}\n`;if(p.theme)text+=`Tema: ${p.theme}\n`;if(p.verse)text+=`Texto: ${p.verse}\n`;text+='\nMúsicas:\n'+(songs.length?songs.map((x,i)=>`${i+1}. ${x.title}${x.artist?' · '+x.artist:''}`).join('\n'):'Repertório ainda não definido.');return text;}
 /* Ajuste 27: a Comunicação confirma que recebeu e viu as músicas (campo communicationSeen do culto).
@@ -592,18 +592,20 @@ churchRender=function(){
  const html=`<button class="church-ministry church-cells" data-min="celulas" onclick="churchOpen('cells')"><span class="church-ministry-icon">${CELLS_ICON}</span><span><strong>Células</strong><small>${sub}</small></span><span aria-hidden="true">›</span></button>`;
  const ebd=list.querySelector('[onclick^="ebdOpen"]');if(ebd)ebd.insertAdjacentHTML('beforebegin',html);else list.insertAdjacentHTML('beforeend',html);};
 
-/* Ajuste 31: permissões no Louvor (colaboração para equipe vinculada; exclusão e edição de grupos só para gestor e líderes aprovados)
-   e abertura direta via ?area=comunicacao ou ?area=celulas ao tocar na notificação push. */
-canEdit=function(){return !!currentUser&&!sharedSetlistId&&(isMinistryLeader()||!!profileMemberKey());};
-requireEdit=function(){if(canEdit())return true;alert(sharedSetlistId?'Este link está em modo de visualização. Abra o aplicativo sem o link compartilhado para editar.':!currentUser?'Entre na sua conta para editar.':'Vincule sua conta ao seu nome na escala do Louvor (em Minha conta) para editar músicas e cultos.');return false;};
+/* Ajuste 31 + segurança 22/12/2026: editar músicas/cultos/grupos só gestor ou
+   líder aprovado (inclui gestor do Louvor); membro vinculado confirma presença e
+   disponibilidade próprias. O servidor aplica a mesma regra. */
+function isWorshipLeader(){return isMinistryLeader()||(typeof ministryAdminOf==='function'&&ministryAdminOf('louvor'));}
+canEdit=function(){return !!currentUser&&!sharedSetlistId&&isWorshipLeader();};
+requireEdit=function(){if(canEdit())return true;alert(sharedSetlistId?'Este link está em modo de visualização. Abra o aplicativo sem o link compartilhado para editar.':!currentUser?'Entre na sua conta para editar.':'Somente o gestor ou líderes de ministério aprovados podem editar músicas e cultos.');return false;};
 const leaderDelSvcBase=delSvc;
-delSvc=async function(sid){if(!isMinistryLeader())return mobileNotice('Somente o gestor ou líderes de ministério aprovados podem remover cultos.');return leaderDelSvcBase(sid);};
+delSvc=async function(sid){if(!isWorshipLeader())return mobileNotice('Somente o gestor ou líderes de ministério aprovados podem remover cultos.');return leaderDelSvcBase(sid);};
 const leaderGroupFormBase=mobileGroupForm;
-mobileGroupForm=function(id){if(!isMinistryLeader())return mobileNotice('Somente o gestor ou líderes de ministério aprovados podem editar os grupos.');return leaderGroupFormBase(id);};
+mobileGroupForm=function(id){if(!isWorshipLeader())return mobileNotice('Somente o gestor ou líderes de ministério aprovados podem editar os grupos.');return leaderGroupFormBase(id);};
 const leaderServiceRenderBase=renderService;
-renderService=function(){leaderServiceRenderBase();if(isMinistryLeader())return;const page=document.getElementById('pg-service');page?.querySelectorAll('[onclick^="delSvc("]').forEach(btn=>btn.remove());const more=page?.querySelector('.organized-more');if(more&&!more.querySelector('button'))more.remove();};
+renderService=function(){leaderServiceRenderBase();if(isWorshipLeader())return;const page=document.getElementById('pg-service');page?.querySelectorAll('[onclick^="delSvc("]').forEach(btn=>btn.remove());const more=page?.querySelector('.organized-more');if(more&&!more.querySelector('button'))more.remove();};
 const leaderTeamRenderBase=mobileTeam;
-mobileTeam=function(){leaderTeamRenderBase();if(isMinistryLeader())return;document.getElementById('pg-equipe')?.querySelectorAll('[onclick^="mobileGroupForm("]').forEach(btn=>btn.remove());};
+mobileTeam=function(){leaderTeamRenderBase();if(isWorshipLeader())return;document.getElementById('pg-equipe')?.querySelectorAll('[onclick^="mobileGroupForm("]').forEach(btn=>btn.remove());};
 let areaPushOpened=false;
 function openInitialPushArea(){
  if(!appReady||areaPushOpened||!currentUser||sharedSetlistId||ebdOnlyAccount)return;

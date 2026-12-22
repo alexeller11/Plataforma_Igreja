@@ -416,7 +416,11 @@ async function handleData(request, env, identity) {
     const touchesShared = operations.some((op) => op && shared.has(op.collection));
     const [savedPermissions, actorProfile] = touchesShared ? await Promise.all([loadPermissions(env), d1Document(env, "users", actor.sub)]) : [{}, { exists: false, data: null }];
     const email = actorEmail(actor), ownEmail = String(actor.email || "").trim().toLowerCase();
-    const canLead = manager(actor) || (email !== "" && Array.isArray(savedPermissions.ministryLeaders) && savedPermissions.ministryLeaders.includes(email));
+    /* Segurança 22/12/2026: escrever nas coleções compartilhadas (songs/services/groups)
+       exige gestor, líder de ministério aprovado ou gestor do Louvor (ministryAdmins).
+       Exceções estreitas de membro ficam abaixo: presença própria, disponibilidade
+       própria, confirmação da Comunicação e campos de Pastoral/Comunicação. */
+    const canLead = manager(actor) || (email !== "" && ((Array.isArray(savedPermissions.ministryLeaders) && savedPermissions.ministryLeaders.includes(email)) || (Array.isArray(savedPermissions.ministryAdmins) && savedPermissions.ministryAdmins.includes(email + "#louvor"))));
     const isLinkedMember = canLead || Boolean(actorProfile.exists && actorProfile.data?.memberKey);
     const canPastoral = pastor(actor) || (email !== "" && Array.isArray(savedPermissions.pastoral) && savedPermissions.pastoral.includes(email));
     const canCommunication = communicationEditor(actor) || (email !== "" && Array.isArray(savedPermissions.communication) && savedPermissions.communication.includes(email));
@@ -432,21 +436,29 @@ async function handleData(request, env, identity) {
       if (current.version !== versions.get(key)) fail("Outra pessoa alterou os dados. Reabra e tente novamente.", 409);
       if (type === "update" && !current.exists) fail("Registro removido.", 409);
       if (collection === "users" && type === "delete") fail("Remo\xE7\xE3o de cadastro n\xE3o dispon\xEDvel.", 403);
-      /* Ajuste 31: apagar músicas/cultos/grupos e editar integrantes dos grupos exigem gestor ou líder de ministério aprovado;
-         editar músicas e cultos do Louvor exige conta vinculada a um integrante (ou líder). */
+      /* Ajuste 31 + segurança 22/12/2026: apagar e editar músicas/cultos/grupos
+         exigem gestor ou líder aprovado; membro vinculado só usa as exceções estreitas. */
       if (type === "delete" && shared.has(collection) && !canLead) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem apagar registros.", 403);
       let data = type === "delete" ? {} : resolveStamp(operation.data, now);
       if (!data || typeof data !== "object" || Array.isArray(data)) fail("Documento inv\xE1lido.");
       if (type === "update" || operation.merge) data = { ...current.data || {}, ...data };
-      if (collection === "songs" && type !== "delete" && !isLinkedMember) fail("Vincule sua conta ao seu nome em Minha conta para cadastrar ou editar m\xFAsicas.", 403);
+      if (collection === "songs" && type !== "delete" && !canLead) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem cadastrar ou editar m\xFAsicas.", 403);
       if (collection === "groups" && type !== "delete" && !canLead) {
         if (!current.exists || !isLinkedMember) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem criar ou alterar grupos.", 403);
         const prevGroup = current.data || {};
         const changedGroup = Object.keys({ ...prevGroup, ...data }).some((k) => k !== "availability" && k !== "updatedAt" && JSON.stringify(data[k]) !== JSON.stringify(prevGroup[k]));
         if (changedGroup) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem alterar os integrantes dos grupos.", 403);
+        /* Disponibilidade: membro vinculado só altera a própria entrada, quando o
+           formato é objeto por integrante. Formato antigo em lista fica como estava. */
+        const prevAvailability = prevGroup.availability, nextAvailability = data.availability;
+        if (prevAvailability && nextAvailability && typeof prevAvailability === "object" && typeof nextAvailability === "object" && !Array.isArray(prevAvailability) && !Array.isArray(nextAvailability)) {
+          const ownKey = actorProfile.data?.memberKey;
+          const changedAvailability = Object.keys({ ...prevAvailability, ...nextAvailability }).some((k) => k !== ownKey && JSON.stringify(nextAvailability[k]) !== JSON.stringify(prevAvailability[k]));
+          if (changedAvailability) fail("Voc\xEA s\xF3 pode alterar a sua pr\xF3pria disponibilidade.", 403);
+        }
       }
       if (collection === "services" && type !== "delete") {
-        if (!current.exists && !isLinkedMember) fail("Vincule sua conta ao seu nome em Minha conta para criar cultos.", 403);
+        if (!current.exists && !canLead) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem criar cultos.", 403);
         const previousPastoral = current.data ? current.data.pastoral : void 0;
         if (!canPastoral) {
           if (previousPastoral === void 0) delete data.pastoral;
@@ -463,10 +475,24 @@ async function handleData(request, env, identity) {
           if (!isCommMember) fail("Somente integrantes da Comunica\xE7\xE3o podem confirmar o recebimento das m\xFAsicas.", 403);
           validateCommunicationSeen(data.communicationSeen, ownEmail);
         }
-        if (current.exists && !isLinkedMember) {
-          const prevSvc = current.data || {}, nonWorshipFields = /* @__PURE__ */ new Set(["pastoral", "communication", "communicationSeen", "updatedAt"]);
-          const touchedWorship = Object.keys({ ...prevSvc, ...data }).some((k) => !nonWorshipFields.has(k) && JSON.stringify(data[k]) !== JSON.stringify(prevSvc[k]));
-          if (touchedWorship) fail("Vincule sua conta ao seu nome em Minha conta para editar cultos do Louvor.", 403);
+        /* Presença: formato válido para qualquer gravação; membro comum só muda a própria. */
+        if (data.memberStatus !== void 0 && JSON.stringify(data.memberStatus) !== JSON.stringify(current.data?.memberStatus)) {
+          const status = data.memberStatus;
+          if (!status || typeof status !== "object" || Array.isArray(status) || Object.entries(status).some(([k, v]) => !keyOK(k) || !["confirmed", "declined", "pending"].includes(v))) fail("Confirma\xE7\xE3o de presen\xE7a inv\xE1lida.", 403);
+        }
+        if (current.exists && !canLead) {
+          const prevSvc = current.data || {};
+          const allowedFields = /* @__PURE__ */ new Set(["updatedAt"]);
+          if (canPastoral) allowedFields.add("pastoral");
+          if (canCommunication) allowedFields.add("communication");
+          if (isCommMember) allowedFields.add("communicationSeen");
+          if (isLinkedMember) allowedFields.add("memberStatus");
+          const touchedOther = Object.keys({ ...prevSvc, ...data }).some((k) => !allowedFields.has(k) && JSON.stringify(data[k]) !== JSON.stringify(prevSvc[k]));
+          if (touchedOther) fail("Somente o gestor ou l\xEDderes de minist\xE9rio aprovados podem editar cultos do Louvor.", 403);
+          if (data.memberStatus !== void 0 && JSON.stringify(data.memberStatus) !== JSON.stringify(prevSvc.memberStatus)) {
+            const ownKey = actorProfile.data?.memberKey, prevStatus = prevSvc.memberStatus || {}, nextStatus = data.memberStatus || {};
+            if (!ownKey || Object.keys({ ...prevStatus, ...nextStatus }).some((k) => k !== ownKey && nextStatus[k] !== prevStatus[k])) fail("Voc\xEA s\xF3 pode confirmar a sua pr\xF3pria presen\xE7a.", 403);
+          }
         }
       }
       if (JSON.stringify(data).length > 7e5) fail("Documento muito grande.", 413);
