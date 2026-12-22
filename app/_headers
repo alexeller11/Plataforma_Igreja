@@ -2,6 +2,14 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  # CSP aplicável hoje: o app ainda usa script/style inline e onclick, então
+  # 'unsafe-inline'/'unsafe-eval' são temporários. Mesmo assim, bloqueia objeto,
+  # base/form externos, frame externo fora YouTube/Firebase e conexões fora da lista.
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com https://api.allorigins.win https://r.jina.ai https://iebi.pages.dev https://ministeriolouvor.pages.dev; media-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob: https://www.youtube.com https://*.firebaseapp.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'; upgrade-insecure-requests
+  # Meta de endurecimento, só relatório por enquanto: remover inline/onclick/eval
+  # até esta política passar sem violações no console, então promovê-la a aplicável.
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https://i.ytimg.com https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseapp.com https://api.allorigins.win https://r.jina.ai https://iebi.pages.dev https://ministeriolouvor.pages.dev; media-src 'self' blob: data:; worker-src 'self' blob:; child-src 'self' blob: https://www.youtube.com https://*.firebaseapp.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; manifest-src 'self'; upgrade-insecure-requests
+  Permissions-Policy: accelerometer=(), bluetooth=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), payment=(), usb=(), microphone=(self), autoplay=(self "https://www.youtube.com"), fullscreen=(self "https://www.youtube.com"), picture-in-picture=(self "https://www.youtube.com"), encrypted-media=(self "https://www.youtube.com")
 /index.html
   Cache-Control: no-cache
 /

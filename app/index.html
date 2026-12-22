@@ -13,13 +13,13 @@
 :root{
   --p:#4338ca;--p2:#7c3aed;--ps:#eef2ff;
   --acc:#f59e0b;--ok:#16a34a;--danger:#dc2626;--warn:#d97706;
-  --bg:#f7f4f0;--card:#ffffff;--ink:#0f172a;--sub:#64748b;--muted:#94a3b8;
+  --bg:#f7f4f0;--card:#ffffff;--ink:#0f172a;--sub:#526078;--muted:#596579;
   --line:#e8e4df;--nav:#ffffff;
   --nav-h:68px;
   --r:14px;--sh:0 1px 6px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.06);
 }
 [data-dark]{
-  --bg:#0d1117;--card:#161b27;--ink:#e6edf3;--sub:#8b949e;--muted:#484f58;
+  --bg:#0d1117;--card:#161b27;--ink:#e6edf3;--sub:#a3b0bf;--muted:#98a5b5;
   --line:#21262d;--nav:#161b27;--ps:#1e1b4b;--p:#818cf8;--p2:#a78bfa;--acc:#fbbf24;
   --sh:0 2px 10px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.04);
 }
@@ -33,7 +33,7 @@ body{height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-seri
   z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#4338ca}
 #loading .ld-icon{font-size:52px;animation:pulse 1.4s ease-in-out infinite}
 #loading .ld-txt{font-size:15px;font-weight:700;color:#4338ca}
-#loading .ld-sub{font-size:12px;color:#94a3b8;margin-top:-8px}
+#loading .ld-sub{font-size:13px;color:#596579;margin-top:-8px}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.08);opacity:.75}}
 
 /* OFFLINE BADGE */
@@ -525,7 +525,7 @@ h2{font-size:17px;font-weight:800;margin:4px 0 14px;display:flex;align-items:cen
 <div id="loading">
   <img class="loading-brand" src="/ieb-interlagos.png" alt="IEB Interlagos" width="568" height="335">
   <div class="ld-txt">IEB Interlagos</div><div class="ld-church">Ministérios e Escalas</div>
-  <div class="ld-sub">Carregando…</div>
+  <div class="ld-sub">Carregando…</div><div class="ux-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
 </div>
 
 <!-- OFFLINE BADGE -->
@@ -538,10 +538,10 @@ h2{font-size:17px;font-weight:800;margin:4px 0 14px;display:flex;align-items:cen
       <div class="tb-sub" id="topSub">Repertório por culto</div>
     </div>
     <div class="tb-right">
-      <div class="bell-wrap"><button class="darkbtn" id="notifBtn" onclick="modalNotifications()" title="Notificações">🔔</button><span class="notif-dot" id="notifDot"></span></div>
-      <button class="darkbtn" id="accountBtn" onclick="modalAccount()" title="Conta">👤</button>
-      <button class="darkbtn tb-extra" id="globalMetroBtn" onclick="globalMetroToggle()" title="Metrônomo">♩</button>
-      <button class="darkbtn tb-extra" id="darkBtn" onclick="toggleDark()">🌙</button>
+      <div class="bell-wrap"><button class="darkbtn ux-top" id="notifBtn" onclick="modalNotifications()" title="Notificações" aria-label="Abrir avisos e notificações"><span aria-hidden="true">🔔</span><span class="ux-top-label">Avisos</span></button><span class="notif-dot" id="notifDot"></span></div>
+      <button class="darkbtn ux-top" id="accountBtn" onclick="modalAccount()" title="Conta" aria-label="Abrir minha conta"><span aria-hidden="true">👤</span><span class="ux-top-label">Conta</span></button>
+      <button class="darkbtn tb-extra" id="globalMetroBtn" onclick="globalMetroToggle()" title="Metrônomo" aria-label="Abrir metrônomo">♩</button>
+      <button class="darkbtn tb-extra" id="darkBtn" onclick="toggleDark()" title="Tema claro ou escuro" aria-label="Alternar tema claro ou escuro">🌙</button>
     </div>
   </div>
   <div class="pages">
@@ -770,7 +770,9 @@ function captureEdit(collection,id){if(id){const item=originals[collection].get(
 function showDataMessage(message){
   let el=document.getElementById('dataMessage');
   if(!el){el=document.createElement('div');el.id='dataMessage';el.style.cssText='padding:10px 14px;background:#fff7ed;color:#9a3412;font-size:13px';el.setAttribute('role','status');document.getElementById('app').prepend(el);}
-  el.textContent=message;el.hidden=!message;
+  el.replaceChildren(document.createTextNode(message));
+  if(/não foi possível|demorando|conectar/i.test(message)){const b=document.createElement('button');b.type='button';b.className='btn ghost sm ux-retry';b.textContent='Tentar novamente';b.onclick=()=>location.reload();el.append(' ',b);}
+  el.hidden=!message;
 }
 const dataFailures=new Set();
 function dataRecovered(collection,fromCache){if(!fromCache)dataFailures.delete(collection);if(!dataFailures.size){dataError='';showDataMessage(fromCache?'Exibindo dados deste aparelho. Conecte-se para confirmar as atualizações.':'');}}
@@ -1838,10 +1840,11 @@ function memberStatus(s,m){return (s.memberStatus||{})[memberKey(m)]||'pending';
 async function setMemberStatus(sid,key,status){
   if(!requireEdit())return;if(!['confirmed','pending','declined'].includes(status))return;
   
-  try{await db.runTransaction(async tx=>{const ref=db.collection('services').doc(sid);const snap=await tx.get(ref);if(!snap.exists)throw Error('Culto removido.');const memberStatus={...(snap.data().memberStatus||{}),[key]:status};tx.update(ref,{memberStatus,updatedAt:({__louvorServerTimestamp:true})});});}catch(err){alert('Não foi possível salvar a confirmação. '+err.message);}
+  try{await db.runTransaction(async tx=>{const ref=db.collection('services').doc(sid);const snap=await tx.get(ref);if(!snap.exists)throw Error('Culto removido.');const memberStatus={...(snap.data().memberStatus||{}),[key]:status};tx.update(ref,{memberStatus,updatedAt:({__louvorServerTimestamp:true})});});}catch(err){alert('Não foi possível salvar sua confirmação agora. Confira a conexão e toque de novo.');}
 }
-/* Ajuste 10: confirmação de presença desligada durante a fase de teste. Para religar, troque para true. */
-var PRESENCE_ON=false;
+/* Confirmação de presença religada (UX mobile 22/12/2026): Confirmar/Não posso
+   pelo fluxo existente; o servidor só aceita a chave do próprio integrante. */
+var PRESENCE_ON=true;
 function serviceChecklist(s){
   const songs=serviceSongs(s);
   const members=serviceMembers(s);
@@ -2241,7 +2244,7 @@ function modalNotifications(){
           <div class="notif-body">${esc(n.body)}</div>
           <div class="notif-time">${new Date(n.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
         </div>
-      </div>`).join(''):'<div class="empty" style="box-shadow:none;border:0;background:transparent">Nenhum aviso ainda.</div>'}
+      </div>`).join(''):'<div class="empty" style="box-shadow:none;border:0;background:transparent">Nenhum aviso ainda.<br>Quando houver escala nova ou recado do seu ministério, aparece aqui.</div>'}
     </div>
     <div class="input-note" style="margin-top:10px">Push real exige HTTPS, permissão do navegador, chave VAPID e Cloud Functions implantada no Firebase.</div>`;
   document.getElementById('overlay').classList.add('open');
@@ -2928,7 +2931,7 @@ function renderCultos() {
       h+=svcCard(s,d);
     }
   } else {
-    h+=`<div class="empty" style="padding:20px">Nenhum culto futuro programado.</div>`;
+    h+=`<div class="empty" style="padding:20px">Nenhum culto futuro programado.<br>Quando o líder montar a próxima escala, ela aparece aqui.</div>`;
   }
   if(past.length){
     const tp=past.length;
@@ -3145,7 +3148,7 @@ function pdfSetlist(sid){
   if(!w){alert('Permita pop-ups para gerar o PDF.');return;}
   w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head>
 <meta charset="UTF-8">
-<title>Setlist — ${s.type}</title>
+<title>Setlist — ${esc(s.type)}</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',Arial,sans-serif;color:#0f172a;padding:32px;max-width:720px;margin:auto}
@@ -3171,22 +3174,22 @@ h1{font-size:22px;font-weight:900;margin-bottom:2px}
 .print-btn{display:block;margin:20px auto 0;background:#4338ca;color:#fff;border:0;padding:12px 32px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border-radius:10px}
 @media print{.print-btn{display:none}body{padding:16px}}
 </style></head><body>
-<h1>${s.type}</h1>
-<div class="sub">${d.full}${songs.length?' · '+songs.length+' músicas':''}</div>
-${s.notes?`<div class="notes">📝 ${s.notes}</div>`:''}
+<h1>${esc(s.type)}</h1>
+<div class="sub">${esc(d.full)}${songs.length?' · '+songs.length+' músicas':''}</div>
+${s.notes?`<div class="notes">📝 ${esc(s.notes)}</div>`:''}
 ${songs.map((sg,i)=>`<div class="song">
   <span class="num">${i+1}</span>
   <div class="info">
-    <div class="title">${sg.title}</div>
-    <div class="artist">${sg.artist||'—'}</div>
+    <div class="title">${esc(sg.title)}</div>
+    <div class="artist">${esc(sg.artist||'—')}</div>
   </div>
-  ${sg.key?`<span class="key">${sg.key}</span>`:''}
+  ${sg.key?`<span class="key">${esc(sg.key)}</span>`:''}
   ${sg.bpm?`<span class="bpm">♩ ${esc(sg.bpm)}</span>`:''}
 </div>`).join('')}
 ${members.length?`<div class="sec">Escala (${members.length} músicos)</div>
 ${members.map(m=>{const st=memberStatus(s,m);return`<div class="member">
-  <div style="flex:1"><div style="font-weight:600">${m.name}</div><div class="role">${ROLE_LABEL[m.role]||m.role||'Outro'}</div></div>
-  <span class="status ${st}">${statusLabel[st]||st}</span>
+  <div style="flex:1"><div style="font-weight:600">${esc(m.name)}</div><div class="role">${esc(ROLE_LABEL[m.role]||m.role||'Outro')}</div></div>
+  <span class="status ${esc(st)}">${esc(statusLabel[st]||st)}</span>
 </div>`;}).join('')}`:''}
 <div class="footer">Gerado pela IEB Interlagos · Repertório — iebi.pages.dev</div>
 <button class="print-btn" onclick="window.print()">🖨 Imprimir / Salvar como PDF</button>
