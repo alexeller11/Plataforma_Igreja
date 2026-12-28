@@ -633,3 +633,6 @@ html body.design-refresh #app #pg-conta.design-profile .design-profile-group{pad
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group>summary{background:transparent;color:var(--ink);min-height:52px;font-size:14px;border-radius:0}
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group[open]>summary{border-bottom:1px solid var(--line);color:var(--p)}
 html body.design-refresh #app #pg-conta.design-profile .design-profile-group>summary:after{display:grid;place-items:center;background:var(--ps);border-radius:10px;width:30px;height:30px}
+/* Keep the date picker available, without exposing the previous day's controls. */
+html body.design-refresh #app #pg-inicio.radio-studio .radio-loading-day.radio-grid-editor > :not(.radio-day-heading),
+html body.design-refresh #app #pg-inicio.radio-studio .radio-loading-day.studio-schedule > :is(ol,p){display:none!important}
