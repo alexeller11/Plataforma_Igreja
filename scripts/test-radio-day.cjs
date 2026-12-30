@@ -37,7 +37,25 @@ const app = {
   }
 };
 app.window=app;
-vm.runInNewContext(fs.readFileSync('app/radio.js','utf8'),app);
+const source=fs.readFileSync('app/radio.js','utf8');
+vm.runInNewContext(source.replace(/\}\)\(\);\s*$/, 'window.testGrid={timelineScale,blockClock,blockLength};})();'),app);
+
+// Visual spacing must not alter times or hide the next short program.
+const {timelineScale,blockClock,blockLength}=app.testGrid;
+const rows=[{start:39600,duration:120},{start:39720,duration:208},{start:39928,duration:15},{start:43000,duration:3900}];
+for (const zoom of [60,120,240,480]) {
+  const map=timelineScale(rows,zoom);
+  for (const {start,duration} of rows) {
+    assert(map.y(start+duration)-map.y(start)>=53.99);
+    for (const t of [start, start+duration/2, start+duration]) {
+      assert(Math.abs(map.time(map.y(t))-t)<1e-6);
+    }
+  }
+  for (let t=0;t<=86400;t+=60) assert(Math.abs(map.time(map.y(t))-t)<1e-6);
+}
+assert.equal(blockClock(39928),'11:05:28');
+assert.equal(blockClock(86400),'24:00');
+assert.equal(blockLength(208),'3 min 28 s');
 app.churchRender=noop;
 const select=date=>{ui.radioDay.value=date;return app.radioLoadDay();};
 (async()=>{

@@ -56,7 +56,7 @@
       const track=next.tracks.find(t=>t.id===item.trackId);
       return {id:'legacy-'+i,name:track?.title||'Áudio',category:'music',start:item.start,duration:track?.duration||1,trackIds:[item.trackId]};
      });
-    draft=items;blocks=schedule;version=next.version;repeat=next.repeat===true;
+    draft=items;blocks=schedule.sort((a,b)=>a.start-b.start);version=next.version;repeat=next.repeat===true;
     editingBlock=-1;pickedTracks=[];dirty=false;
    }
    day=date;data=next;loadedOwner=owner;
@@ -109,7 +109,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)radioRecordStop();});window.addEventListener('pagehide',()=>{radioRecordStop();voiceRelease();});window.addEventListener('beforeunload',e=>{if(busy||dirty||voice.blob||voice.pending||voice.recorder?.state==='recording'){e.preventDefault();e.returnValue='';}});auth.onAuthStateChanged(user=>{if(voice.owner&&user?.uid!==voice.owner){radioRecordStop();voiceClear();voiceRender();}});
 
  let studioTab='listen';
- window.radioStudioTab=function(tab){if(!['listen','program','library','mic'].includes(tab))return;if(tab!=='mic')radioRecordStop();studioTab=tab;for(const panel of document.querySelectorAll('[data-studio-panel]'))panel.hidden=panel.dataset.studioPanel!==tab;for(const button of document.querySelectorAll('[data-studio-tab]'))button.setAttribute('aria-pressed',String(button.dataset.studioTab===tab));const page=document.getElementById('pg-inicio');page.dataset.radioView=tab;if(tab==='program'){const scroll=document.getElementById('radioTimelineScroll');if(scroll)scroll.scrollTop=gridScroll||Math.max(0,(blocks[0]?.start??8*3600)/3600*timelineHour-50);}};
+ window.radioStudioTab=function(tab){if(!['listen','program','library','mic'].includes(tab))return;if(tab!=='mic')radioRecordStop();studioTab=tab;for(const panel of document.querySelectorAll('[data-studio-panel]'))panel.hidden=panel.dataset.studioPanel!==tab;for(const button of document.querySelectorAll('[data-studio-tab]'))button.setAttribute('aria-pressed',String(button.dataset.studioTab===tab));const page=document.getElementById('pg-inicio');page.dataset.radioView=tab;if(tab==='program'){timelineNow();const scroll=document.getElementById('radioTimelineScroll');if(scroll)scroll.scrollTop=gridScroll||Math.max(0,scale.y(blocks[0]?.start??8*3600)-50);}};
  function studioLayout(page){
   page.classList.add('radio-studio');
   const heading=page.querySelector('.church-heading');
@@ -162,9 +162,42 @@
  }
  function radioEditorOpen(){const dialog=document.getElementById('radioBlockDialog');if(!dialog.open)dialog.showModal();document.getElementById('radioBlockName').focus();}
  window.radioEditorClose=function(){document.getElementById('radioBlockDialog')?.close();editingBlock=-1;pickedTracks=[];};
- function mountGrid(page){if(!data?.canEdit)return;const old=page.querySelector('#radioPublish')?.closest('section');if(!old)return;page.querySelector('#radioDay')?.closest('section')?.remove();const section=document.createElement('section');section.className='card radio-card radio-grid-editor';section.innerHTML='<div class="radio-day-heading"><div><h2>Monte seu dia</h2><p>Toque num horário para criar um quadro.</p></div><label for="radioDay">Dia<input type="date" id="radioDay" value="'+esc(day)+'" onchange="radioLoadDay()"></label></div><div class="radio-category-key"><span class="cat-devotional">Devocional</span><span class="cat-music">Músicas</span><span class="cat-message">Mensagem</span><span class="cat-notice">Avisos</span></div><div id="radioDayGrid"></div><details id="radioAdvanced" class="radio-advanced"><summary>Opções avançadas</summary><div id="radioAdvancedContent"><label class="radio-rights"><input type="checkbox" id="radioRepeat" '+(repeat?'checked':'')+' onchange="radioSetRepeat(this.checked)"> Repetir ao terminar</label><p class="hint">Inclui os intervalos da programação.</p><div class="radio-grid-copy"><label for="radioCopyDate">Copiar grade para outro dia</label><input type="date" id="radioCopyDate"><button class="btn ghost" onclick="radioGridCopy()">Copiar como rascunho</button></div></div></details><div id="radioDraft" hidden></div><div class="radio-publish-bar"><span id="radioDraftLabel">'+(dirty?'Alterações não publicadas':'Grade publicada')+'</span><button class="btn p" id="radioPublish" onclick="radioPublish()" '+(!dirty?'disabled':'')+'>Publicar alterações</button></div><dialog id="radioBlockDialog" class="radio-block-dialog" aria-labelledby="radioBlockFormTitle"><div class="radio-editor-top"><span>Editar programação</span><button type="button" aria-label="Fechar editor do quadro" onclick="radioEditorClose()">×</button></div><div id="radioBlockForm"></div></dialog>';old.replaceWith(section);renderGrid();gridForm();renderPicks();}
+ function mountGrid(page){if(!data?.canEdit)return;const old=page.querySelector('#radioPublish')?.closest('section');if(!old)return;page.querySelector('#radioDay')?.closest('section')?.remove();const section=document.createElement('section');section.className='card radio-card radio-grid-editor';section.innerHTML='<div class="radio-day-heading"><div><h2>Monte seu dia</h2><p>'+radioWeekday()+' · Brasília</p></div><label for="radioDay"><input aria-label="Dia da programação" type="date" id="radioDay" value="'+esc(day)+'" onchange="radioLoadDay()"></label></div><div class="radio-category-key"><span class="cat-devotional">Devocional</span><span class="cat-music">Músicas</span><span class="cat-message">Mensagem</span><span class="cat-notice">Avisos</span></div><div id="radioDayGrid"></div><details id="radioAdvanced" class="radio-advanced"><summary>Opções avançadas</summary><div id="radioAdvancedContent"><label class="radio-rights"><input type="checkbox" id="radioRepeat" '+(repeat?'checked':'')+' onchange="radioSetRepeat(this.checked)"> Repetir ao terminar</label><p class="hint">Inclui os intervalos da programação.</p><div class="radio-grid-copy"><label for="radioCopyDate">Copiar grade para outro dia</label><input type="date" id="radioCopyDate"><button class="btn ghost" onclick="radioGridCopy()">Copiar como rascunho</button></div></div></details><div id="radioDraft" hidden></div><div class="radio-publish-bar"><span id="radioDraftLabel">'+(dirty?'Alterações não publicadas':'Grade publicada')+'</span><button class="btn p" id="radioPublish" onclick="radioPublish()" '+(!dirty?'disabled':'')+'>Publicar alterações</button></div><dialog id="radioBlockDialog" class="radio-block-dialog" aria-labelledby="radioBlockFormTitle"><div class="radio-editor-top"><span>Editar programação</span><button type="button" aria-label="Fechar editor do quadro" onclick="radioEditorClose()">×</button></div><div id="radioBlockForm"></div></dialog>';old.replaceWith(section);renderGrid();gridForm();renderPicks();}
 
- let blocks=[],editingBlock=-1;
+ let blocks=[],editingBlock=-1,dayView='list';
+ function radioWeekday(){
+  const name=new Date(dateBase(day)+43200000).toLocaleDateString('pt-BR',{weekday:'long',timeZone:'America/Sao_Paulo'});
+  return name[0].toUpperCase()+name.slice(1);
+ }
+ function blockLength(value){
+  const h=Math.floor(value/3600),m=Math.floor(value%3600/60),s=value%60;
+  return [h&&h+' h',m&&m+' min',s&&s+' s'].filter(Boolean).join(' ');
+ }
+ function radioList(){
+  const rows=blocks.map((b,i)=>{
+   const label=blockClock(b.start);
+   const category=['devotional','message','notice'].includes(b.category)?b.category:'music';
+   return '<button type="button" class="radio-item cat-'+category+'" data-block-index="'+i+'" onclick="radioGridEdit('+i+')"><time>'+label+'</time><span class="radio-slot-title">'+esc(b.name)+'<small><em hidden>No ar</em><span class="radio-next" hidden>A seguir · </span>'+blockLength(b.duration)+'</small></span><i aria-hidden="true">›</i></button>';
+  }).join('');
+  return '<div class="radio-slots">'+(rows||'<p class="hint">Nenhum quadro neste dia.</p>')+'</div><button type="button" class="radio-add" onclick="radioListNew()">＋ Adicionar quadro</button>'+(rows?'<p class="radio-caption">Toque em um quadro para ajustar o horário e os áudios.</p>':'');
+ }
+ window.radioListNew=function(){
+  let start=blocks.length?blocks.at(-1).start+blocks.at(-1).duration:8*3600;
+  if(start>=86400){
+   start=0;
+   for(const b of blocks){if(b.start>start)break;start=b.start+b.duration;}
+  }
+  if(start>=86400)return flash('Este dia está completo. Ajuste um quadro para liberar espaço.');
+  radioTimelineNew(start);
+ };
+ window.radioDayView=function(view){
+  if(pendingDay||busy||view===dayView||!['list','grid'].includes(view))return;
+  dayView=view;renderGrid();
+  document.querySelector('.radio-switch [aria-pressed="true"]')?.focus({preventScroll:true});
+ };
+ function viewButtons(){
+  return '<div class="radio-switch" role="group" aria-label="Visualização da programação"><button type="button" aria-pressed="'+(dayView==='list')+'" onclick="radioDayView(this.value)" value="list">Lista</button><button type="button" aria-pressed="'+(dayView==='grid')+'" onclick="radioDayView(this.value)" value="grid">Grade de 24h</button></div>';
+ }
  const blockAudioSeconds=b=>b.trackIds.reduce((sum,id)=>sum+(data?.tracks.find(t=>t.id===id)?.duration||0),0);
  function compileBlocks(list){return list.flatMap(b=>{let cursor=b.start;return b.trackIds.map(id=>{const result={trackId:id,start:cursor};cursor+=data.tracks.find(t=>t.id===id).duration;return result;});}).sort((a,b)=>a.start-b.start);}
  function gridDirty(){dirty=true;draft=compileBlocks(blocks);renderGrid();renderDraft();const status=document.getElementById('radioDraftLabel');if(status)status.textContent='Alterações não publicadas';const publish=document.getElementById('radioPublish');if(publish)publish.disabled=false;}
@@ -175,28 +208,92 @@
  window.radioGridRemoveTrack=function(i){pickedTracks.splice(i,1);renderPicks();};
  window.radioGridMoveTrack=function(i,delta){const j=i+delta;if(j<0||j>=pickedTracks.length)return;[pickedTracks[i],pickedTracks[j]]=[pickedTracks[j],pickedTracks[i]];renderPicks();};
  window.radioGridCancel=function(){radioEditorClose();gridForm();renderPicks();};
- window.radioGridEdit=function(i){if(pendingDay||busy)return;editingBlock=i;const b=blocks[i];pickedTracks=[...b.trackIds];gridForm();document.getElementById('radioBlockFormTitle').textContent='Editar quadro';document.getElementById('radioBlockName').value=b.name;document.getElementById('radioBlockStart').value=timeLabel(b.start);document.getElementById('radioBlockDuration').value=timeLabel(b.duration);document.getElementById('radioBlockCategory').value=b.category||'music';renderPicks();radioEditorOpen();document.getElementById('radioBlockName').focus();};
+ window.radioGridEdit=function(i){if(pendingDay||busy)return;editingBlock=i;const b=blocks[i];pickedTracks=[...b.trackIds];gridForm();document.getElementById('radioBlockFormTitle').textContent='Editar quadro';
+  const remove=document.createElement('button');remove.className='btn ghost';remove.type='button';remove.textContent='Retirar quadro';
+  remove.onclick=()=>{if(radioGridRemove(i))radioGridCancel();};
+  document.getElementById('radioBlockForm').append(remove);
+  document.getElementById('radioBlockName').value=b.name;document.getElementById('radioBlockStart').value=timeLabel(b.start);document.getElementById('radioBlockDuration').value=timeLabel(b.duration);document.getElementById('radioBlockCategory').value=b.category||'music';renderPicks();radioEditorOpen();document.getElementById('radioBlockName').focus();};
  window.radioGridSaveBlock=function(){if(pendingDay||busy)return;const name=document.getElementById('radioBlockName').value.trim(),start=document.getElementById('radioBlockStart').value?timeSeconds(document.getElementById('radioBlockStart').value):NaN,text=document.getElementById('radioBlockDuration').value.trim();if(!/^\d{1,2}:[0-5]\d:[0-5]\d$/.test(text))return flash('Informe duração em HH:MM:SS, por exemplo 00:30:00.');const duration=timeSeconds(text);if(!name||!Number.isInteger(start)||start<0||start>=86400||duration<=0||start+duration>86400)return flash('Confira nome, início e duração. O quadro deve terminar até meia-noite.');const b={id:editingBlock>=0?blocks[editingBlock].id:'block-'+Date.now()+'-'+Math.random().toString(16).slice(2),name,start,duration,category:document.getElementById('radioBlockCategory').value,trackIds:[...pickedTracks]};if(blockAudioSeconds(b)>duration)return flash('Os áudios ultrapassam o quadro. Aumente a duração ou retire áudios.');if(blocks.some((x,i)=>i!==editingBlock&&start<x.start+x.duration&&start+duration>x.start))return flash('Este horário coincide com outro quadro. Ajuste o horário ou a duração.');if(editingBlock>=0)blocks[editingBlock]=b;else blocks.push(b);blocks.sort((a,b)=>a.start-b.start);gridDirty();radioGridCancel();flash('Quadro aplicado ao rascunho. Publique para entrar no ar.');};
- window.radioGridRemove=function(i){if(pendingDay||busy||!confirm('Retirar este quadro da grade? Os arquivos continuam na biblioteca.'))return;blocks.splice(i,1);gridDirty();};
+ window.radioGridRemove=function(i){if(pendingDay||busy||!confirm('Retirar este quadro da grade? Os arquivos continuam na biblioteca.'))return;blocks.splice(i,1);gridDirty();return true;};
  let timelineHour=120,gridScroll=0,timelineDay='';
+ // Expand short blocks in the editor only. Drag, zoom and the clock use the same scale.
+ function timelineScale(list,hour){
+  const rate=hour/3600,segments=[];
+  let offset=0;
+  for(const b of list){
+   const extra=54-b.duration*rate;
+   if(extra<=0)continue;
+   const y=b.start*rate+offset;
+   offset+=extra;
+   segments.push({start:b.start,end:b.start+b.duration,y,offset,duration:b.duration});
+  }
+  function y(time){
+   let extra=0;
+   for(const s of segments){
+    if(time<s.start)break;
+    if(time<s.end)return s.y+(time-s.start)*54/s.duration;
+    extra=s.offset;
+   }
+   return time*rate+extra;
+  }
+  function time(px){
+   let extra=0;
+   for(const s of segments){
+    if(px<s.y)break;
+    if(px<s.y+54)return s.start+(px-s.y)*s.duration/54;
+    extra=s.offset;
+   }
+   return (px-extra)/rate;
+  }
+  return {y,time};
+ }
+ let scale=timelineScale([],timelineHour);
  const timelineClock=s=>s===86400?'24:00':timeLabel(s).slice(0,5);
+ const blockClock=s=>s%60?timeLabel(s):timelineClock(s);
  function timelineValidate(index,start,duration){if(!Number.isInteger(start)||!Number.isInteger(duration)||start<0||duration<1||start+duration>86400||blockAudioSeconds(blocks[index])>duration)return false;return !blocks.some((b,i)=>i!==index&&start<b.start+b.duration&&start+duration>b.start);}
  function timelineApply(index,start,duration){if(pendingDay||busy)return;if(!timelineValidate(index,start,duration)){renderGrid();return flash('Não cabe nesse espaço: confira sobreposição, duração e tempo dos áudios.');}const b=blocks[index];b.start=start;b.duration=duration;blocks.sort((a,b)=>a.start-b.start);editingBlock=-1;pickedTracks=[];gridDirty();gridForm();renderPicks();flash('Grade ajustada no rascunho. Publique para entrar no ar.');}
  window.radioTimelineNew=function(start){if(pendingDay||busy)return;radioGridCancel();radioEditorOpen();document.getElementById('radioBlockStart').value=timeLabel(start);document.getElementById('radioBlockName').focus();flash('Escolha o nome, a duração e os áudios deste quadro.');};
- window.radioTimelineZoom=function(value){const el=document.getElementById('radioTimelineScroll');const logical=el?el.scrollTop/timelineHour:0;timelineHour=Number(value);if(![60,120,240,480].includes(timelineHour))timelineHour=120;gridScroll=logical*timelineHour;const target=gridScroll;renderGrid();document.getElementById('radioTimelineScroll').scrollTop=target;};
- window.radioTimelineGo=function(){const el=document.getElementById('radioTimelineScroll');if(!el)return;let seconds=day===radioToday()?((Date.now()+clockOffset-dateBase(day))/1000):blocks[0]?.start||8*3600;el.scrollTop=Math.max(0,seconds/3600*timelineHour-80);};
- function timelineNow(){const line=document.getElementById('radioTimelineNow');if(!line)return;const sec=(Date.now()+clockOffset-dateBase(day))/1000;line.hidden=day!==radioToday()||sec<0||sec>=86400;line.style.top=(sec/3600*timelineHour)+'px';line.querySelector('span').textContent='Agora '+timelineClock(Math.max(0,sec));let at=sec;if(repeat&&blocks.length){const first=blocks[0].start,end=blocks.at(-1).start+blocks.at(-1).duration;if(at>=first)at=first+(at-first)%(end-first);}for(const element of document.querySelectorAll('[data-block-index]')){const b=blocks[Number(element.dataset.blockIndex)];element.classList.toggle('is-on-air',!dirty&&day===radioToday()&&!!b&&at>=b.start&&at<b.start+b.duration);}}
+ window.radioTimelineZoom=function(value){const el=document.getElementById('radioTimelineScroll');const logical=el?scale.time(el.scrollTop):0;timelineHour=Number(value);if(![60,120,240,480].includes(timelineHour))timelineHour=120;renderGrid();gridScroll=scale.y(logical);document.getElementById('radioTimelineScroll').scrollTop=gridScroll;};
+ window.radioTimelineGo=function(){const el=document.getElementById('radioTimelineScroll');if(!el)return;let seconds=day===radioToday()?((Date.now()+clockOffset-dateBase(day))/1000):blocks[0]?.start||8*3600;el.scrollTop=Math.max(0,scale.y(seconds)-80);};
+ function timelineNow(){
+  const line=document.getElementById('radioTimelineNow'),sec=(Date.now()+clockOffset-dateBase(day))/1000;
+  const today=sec>=0&&sec<86400;
+  if(line){
+   if(line.hidden===today)line.hidden=!today;
+   if(today){line.style.top=scale.y(sec)+'px';const label=line.querySelector('span'),clock='Agora '+timelineClock(sec);if(label.textContent!==clock)label.textContent=clock;}
+  }
+  const live=today&&!dirty&&!pendingDay&&data?.program.length;
+  let at=sec;
+  if(live&&repeat&&blocks.length){
+   const first=blocks[0].start,end=blocks.at(-1).start+blocks.at(-1).duration;
+   at=(Date.now()+clockOffset-dateBase(data.programDate||day))/1000;
+   if(at>=first&&end>first)at=first+(at-first)%(end-first);
+  }
+  let next=live?blocks.findIndex(b=>b.start>at):-1;
+  if(live&&next<0&&repeat&&blocks.length>1)next=0;
+  for(const element of document.querySelectorAll('#radioDayGrid [data-block-index]')){
+   const i=Number(element.dataset.blockIndex),b=blocks[i];
+   const active=!!(live&&b&&at>=b.start&&at<b.start+b.duration&&at<b.start+blockAudioSeconds(b));
+   element.classList.toggle('is-on-air',active);
+   const badge=element.querySelector('em'),upcoming=element.querySelector('.radio-next');
+   if(badge&&badge.hidden===active)badge.hidden=!active;
+   if(upcoming&&upcoming.hidden!==(i!==next||active))upcoming.hidden=i!==next||active;
+  }
+ }
  function timelinePointer(event,index,mode){if(pendingDay||busy||event.button!==0)return;event.preventDefault();event.stopPropagation();const handle=event.currentTarget,block=handle.closest('.radio-timeline-block'),startY=event.clientY,original={...blocks[index]},scroller=document.getElementById('radioTimelineScroll'),scrollY=scroller.scrollTop;handle.setPointerCapture?.(event.pointerId);let start=original.start,duration=original.duration,moved=false;block.classList.add('is-dragging');const label=block.querySelector('.radio-timeline-preview');
- function move(e){if(e.pointerId!==event.pointerId)return;const pixels=e.clientY-startY+scroller.scrollTop-scrollY;if(Math.abs(pixels)>3)moved=true;const delta=Math.round(pixels/timelineHour*12)*300;if(mode==='move')start=original.start+delta;else duration=original.duration+delta;const valid=timelineValidate(index,start,duration);block.classList.toggle('is-invalid',!valid);block.style.top=(start/3600*timelineHour)+'px';block.style.height=Math.max(22,duration/3600*timelineHour)+'px';label.textContent=valid?timelineClock(start)+'–'+timelineClock(start+duration):'Espaço indisponível';}
+ function move(e){if(e.pointerId!==event.pointerId)return;const pixels=e.clientY-startY+scroller.scrollTop-scrollY;if(Math.abs(pixels)>3)moved=true;const edge=original.start+(mode==='move'?0:original.duration);
+ const delta=Math.round((scale.time(scale.y(edge)+pixels)-edge)/300)*300;if(mode==='move')start=original.start+delta;else duration=original.duration+delta;const valid=timelineValidate(index,start,duration);block.classList.toggle('is-invalid',!valid);block.style.top=scale.y(start)+'px';block.style.height=Math.max(54,scale.y(start+duration)-scale.y(start))+'px';label.textContent=valid?blockClock(start)+'–'+blockClock(start+duration):'Espaço indisponível';}
  function finish(e){if(e.pointerId!==event.pointerId)return;handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',cancel);if(moved)timelineApply(index,start,duration);else renderGrid();}
  function cancel(){handle.removeEventListener('pointermove',move);handle.removeEventListener('pointerup',finish);handle.removeEventListener('pointercancel',cancel);renderGrid();}
  handle.addEventListener('pointermove',move);handle.addEventListener('pointerup',finish);handle.addEventListener('pointercancel',cancel);
  }
  function renderGrid(){const el=document.getElementById('radioDayGrid');if(!el)return;const prior=document.getElementById('radioTimelineScroll');if(prior)gridScroll=prior.scrollTop;
- el.innerHTML='<div class="radio-timeline-toolbar"><div><strong>Horários · Brasília</strong></div><button class="btn ghost sm" type="button" onclick="radioTimelineGo()">Agora</button><details class="radio-agenda-adjust"><summary>Ajustar visão</summary><label>Zoom<select id="radioTimelineZoom" onchange="radioTimelineZoom(this.value)"><option value="60">Compacto</option><option value="120">Normal</option><option value="240">Detalhado</option><option value="480">Quadros curtos</option></select></label></details></div><div id="radioTimelineScroll" class="radio-timeline-scroll" tabindex="0" aria-label="Agenda de 24 horas"><div class="radio-timeline" style="height:'+24*timelineHour+'px;--radio-hour:'+timelineHour+'px"><div class="radio-timeline-hours">'+Array.from({length:25},(_,h)=>'<span style="top:'+h*timelineHour+'px">'+String(h).padStart(2,'0')+':00</span>').join('')+'</div><div class="radio-timeline-lane">'+Array.from({length:96},(_,i)=>'<button class="radio-timeline-slot" style="top:'+i*timelineHour/4+'px;height:'+timelineHour/4+'px" type="button" aria-label="Criar quadro às '+timelineClock(i*900)+'" onclick="radioTimelineNew('+i*900+')"></button>').join('')+blocks.map((b,i)=>{const seconds=blockAudioSeconds(b),height=Math.max(22,b.duration/3600*timelineHour),tiny=height<70;return '<article class="radio-timeline-block cat-'+(['music','devotional','message','notice'].includes(b.category)?b.category:'music')+' '+(tiny?'is-short':'')+'" data-block-index="'+i+'" style="top:'+b.start/3600*timelineHour+'px;height:'+height+'px"><button class="radio-timeline-move" data-move="'+i+'" type="button" aria-label="Mover '+esc(b.name)+'" title="Arraste para mudar horário">↕</button><button class="radio-timeline-open" type="button" onclick="radioGridEdit('+i+')" aria-label="Editar '+esc(b.name)+'"><strong>'+esc(b.name)+'</strong><span class="radio-timeline-preview">'+timelineClock(b.start)+'–'+timelineClock(b.start+b.duration)+'</span><span class="radio-timeline-detail">'+timeLabel(seconds)+' preenchidos · '+timeLabel(b.duration-seconds)+' livres</span><span class="radio-timeline-fill" aria-hidden="true"><i style="width:'+Math.min(100,seconds/b.duration*100)+'%"></i></span></button><button class="radio-timeline-resize" data-resize="'+i+'" type="button" aria-label="Ajustar duração de '+esc(b.name)+'" title="Arraste para ajustar duração">═</button></article>';}).join('')+'<div id="radioTimelineNow" class="radio-timeline-now" hidden><span></span></div></div></div></div><div class="radio-grid-summary"><strong>'+blocks.length+' quadro(s)</strong><span>'+timeLabel(blocks.reduce((sum,b)=>sum+b.duration,0))+' reservados</span></div><details class="radio-grid-accessible"><summary>Ver quadros em lista e retirar</summary>'+blocks.map((b,i)=>'<div class="radio-grid-list-row"><span><strong>'+esc(b.name)+'</strong><small>'+timeLabel(b.start)+' · duração '+timeLabel(b.duration)+' · livre '+timeLabel(b.duration-blockAudioSeconds(b))+'</small></span><button class="btn ghost sm" onclick="radioGridEdit('+i+')">Editar</button><button class="btn ghost sm" onclick="radioGridRemove('+i+')">Retirar</button></div>').join('')+(!blocks.length?'<p>Nenhum quadro neste dia.</p>':'')+'</details>';
- document.getElementById('radioTimelineZoom').value=String(timelineHour);const scroll=document.getElementById('radioTimelineScroll');scroll.scrollTop=gridScroll;if(timelineDay!==day){timelineDay=day;scroll.scrollTop=Math.max(0,((blocks[0]?.start??8*3600)/3600*timelineHour)-50);gridScroll=scroll.scrollTop;}scroll.addEventListener('scroll',()=>{gridScroll=scroll.scrollTop;},{passive:true});for(const handle of el.querySelectorAll('[data-move],[data-resize]')){const index=Number(handle.dataset.move??handle.dataset.resize),mode=handle.hasAttribute('data-move')?'move':'resize';handle.addEventListener('pointerdown',event=>timelinePointer(event,index,mode));handle.addEventListener('keydown',event=>{if(!['ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();const b=blocks[index],delta=(event.key==='ArrowUp'?-1:1)*(mode==='move'?300:60);timelineApply(index,b.start+(mode==='move'?delta:0),b.duration+(mode==='resize'?delta:0));});}timelineNow();
+ if(dayView==='list'){el.innerHTML=viewButtons()+radioList();timelineNow();return;}
+ scale=timelineScale(blocks,timelineHour);
+ el.innerHTML=viewButtons()+'<div class="radio-timeline-toolbar"><div><strong>Horários · Brasília</strong></div><button class="btn ghost sm" type="button" onclick="radioTimelineGo()">Agora</button><details class="radio-agenda-adjust"><summary>Ajustar visão</summary><label>Zoom<select id="radioTimelineZoom" onchange="radioTimelineZoom(this.value)"><option value="60">Compacto</option><option value="120">Normal</option><option value="240">Detalhado</option><option value="480">Quadros curtos</option></select></label></details></div><div id="radioTimelineScroll" class="radio-timeline-scroll" tabindex="0" aria-label="Agenda de 24 horas"><div class="radio-timeline" style="height:'+scale.y(86400)+'px;--radio-hour:'+timelineHour+'px"><div class="radio-timeline-hours">'+Array.from({length:25},(_,h)=>'<span style="top:'+scale.y(h*3600)+'px">'+String(h).padStart(2,'0')+':00</span>').join('')+'</div><div class="radio-timeline-lane">'+Array.from({length:96},(_,i)=>'<button class="radio-timeline-slot" style="top:'+scale.y(i*900)+'px;height:'+(scale.y((i+1)*900)-scale.y(i*900))+'px" type="button" aria-label="Criar quadro às '+timelineClock(i*900)+'" onclick="radioTimelineNew('+i*900+')"></button>').join('')+blocks.map((b,i)=>{const seconds=blockAudioSeconds(b),height=(scale.y(b.start+b.duration)-scale.y(b.start)),tiny=height<94;return '<article class="radio-timeline-block cat-'+(['music','devotional','message','notice'].includes(b.category)?b.category:'music')+' '+(tiny?'is-short':'')+'" data-block-index="'+i+'" style="top:'+scale.y(b.start)+'px;height:'+height+'px"><button class="radio-timeline-move" data-move="'+i+'" type="button" aria-label="Mover '+esc(b.name)+'" title="Arraste para mudar horário">↕</button><button class="radio-timeline-open" type="button" onclick="radioGridEdit('+i+')" aria-label="Editar '+esc(b.name)+'"><strong>'+esc(b.name)+'</strong><span class="radio-timeline-preview">'+blockClock(b.start)+'–'+blockClock(b.start+b.duration)+'</span><span class="radio-timeline-detail">'+timeLabel(seconds)+' preenchidos · '+timeLabel(b.duration-seconds)+' livres</span><span class="radio-timeline-fill" aria-hidden="true"><i style="width:'+Math.min(100,seconds/b.duration*100)+'%"></i></span></button><button class="radio-timeline-resize" data-resize="'+i+'" type="button" aria-label="Ajustar duração de '+esc(b.name)+'" title="Arraste para ajustar duração">═</button></article>';}).join('')+'<div id="radioTimelineNow" class="radio-timeline-now" hidden><span></span></div></div></div></div><div class="radio-grid-summary"><strong>'+blocks.length+' quadro(s)</strong><span>'+timeLabel(blocks.reduce((sum,b)=>sum+b.duration,0))+' reservados</span></div><details class="radio-grid-accessible"><summary>Ver quadros em lista e retirar</summary>'+blocks.map((b,i)=>'<div class="radio-grid-list-row"><span><strong>'+esc(b.name)+'</strong><small>'+timeLabel(b.start)+' · duração '+timeLabel(b.duration)+' · livre '+timeLabel(b.duration-blockAudioSeconds(b))+'</small></span><button class="btn ghost sm" onclick="radioGridEdit('+i+')">Editar</button><button class="btn ghost sm" onclick="radioGridRemove('+i+')">Retirar</button></div>').join('')+(!blocks.length?'<p>Nenhum quadro neste dia.</p>':'')+'</details>';
+ document.getElementById('radioTimelineZoom').value=String(timelineHour);const scroll=document.getElementById('radioTimelineScroll');scroll.scrollTop=gridScroll;if(timelineDay!==day){timelineDay=day;scroll.scrollTop=Math.max(0,scale.y(blocks[0]?.start??8*3600)-50);gridScroll=scroll.scrollTop;}scroll.addEventListener('scroll',()=>{gridScroll=scroll.scrollTop;},{passive:true});for(const handle of el.querySelectorAll('[data-move],[data-resize]')){const index=Number(handle.dataset.move??handle.dataset.resize),mode=handle.hasAttribute('data-move')?'move':'resize';handle.addEventListener('pointerdown',event=>timelinePointer(event,index,mode));handle.addEventListener('keydown',event=>{if(!['ArrowUp','ArrowDown'].includes(event.key))return;event.preventDefault();const b=blocks[index],delta=(event.key==='ArrowUp'?-1:1)*(mode==='move'?300:60);timelineApply(index,b.start+(mode==='move'?delta:0),b.duration+(mode==='resize'?delta:0));});}timelineNow();
  }
- setInterval(()=>{if(churchArea==='radio'&&!document.hidden)timelineNow();},60000);
+ setInterval(()=>{if(churchArea==='radio'&&studioTab==='program'&&!document.hidden)timelineNow();},1000);
 
  window.radioGridCopy=async function(){if(!canUseDay())return;const target=document.getElementById('radioCopyDate').value;if(!target||target===day)return flash('Escolha outro dia.');if(!confirm('Copiar esta grade para o rascunho de '+target+'? Você revisará antes de publicar.'))return;busy=true;try{const next=await state(target);if(!validSchedule(next,target)||!next.canEdit||loadedOwner!==currentUser?.uid)throw Error('Não foi possível confirmar a data de destino.');const saved=blocks.map(b=>({...b,trackIds:[...b.trackIds]}));day=target;data=next;version=next.version;blocks=saved;dirty=true;draft=compileBlocks(blocks);churchRender();flash('Grade copiada como rascunho. Revise e publique este dia.');}catch(e){flash(e.message);}finally{busy=false;}};
 
@@ -271,6 +368,6 @@
  }catch(e){internalPause=false;flash('Rádio: '+e.message);}}
  window.radioListen=async function(){if(voice.recorder?.state==='recording'||voice.pending)return flash('Pare a gravação antes de ouvir a rádio.');playing=true;player.hidden=false;document.body.classList.add('radio-listening');await tune();};audio.addEventListener('play',()=>{if(!playing&&!internalPause){playing=true;tune();}});audio.addEventListener('pause',()=>{if(!internalPause&&!inGap&&!audio.ended)playing=false;});auth.onAuthStateChanged(user=>{if(loadedOwner&&user?.uid!==loadedOwner)radioStop();});audio.addEventListener('ended',()=>{activeId='';tune();});setInterval(()=>{if(playing&&!document.hidden)tune();},30000);document.addEventListener('visibilitychange',()=>{if(playing&&!document.hidden)tune();});
  const openBase=churchOpen;churchOpen=function(area){if(area!=='radio')radioRecordStop();if(area==='radio'&&currentUser){churchChosen=true;churchArea='radio';go('inicio');if(!data||loadedOwner!==currentUser.uid)load();return;}return openBase(area);};
- const renderBase=churchRender;churchRender=function(){if(churchArea==='radio'){render(document.getElementById('pg-inicio'));mountGrid(document.getElementById('pg-inicio'));studioLayout(document.getElementById('pg-inicio'));if(pendingDay)showDayLoad();churchNavigation();document.getElementById('topSub').textContent='Rádio 70x7';return;}document.getElementById('pg-inicio').classList.remove('radio-studio');renderBase();if(churchArea==='church'&&currentUser){const list=document.querySelector('#pg-inicio .church-ministries');if(list&&!list.querySelector('[data-radio]'))list.insertAdjacentHTML('afterbegin','<button class="church-ministry" aria-label="Rádio 70x7 — abrir estação" data-radio="true" onclick="radioOpen()"><span class="radio-home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong><small class="radio-home-label">RÁDIO WEB</small>70<span class="radio-home-x">×</span>7</strong><small>Fé no coração. Som no seu dia.</small></span><span class="radio-home-play" aria-hidden="true">▶</span></button>');}};
+ const renderBase=churchRender;churchRender=function(){if(churchArea==='radio'){render(document.getElementById('pg-inicio'));mountGrid(document.getElementById('pg-inicio'));studioLayout(document.getElementById('pg-inicio'));if(pendingDay)showDayLoad();churchNavigation();return;}document.getElementById('pg-inicio').classList.remove('radio-studio');renderBase();if(churchArea==='church'&&currentUser){const list=document.querySelector('#pg-inicio .church-ministries');if(list&&!list.querySelector('[data-radio]'))list.insertAdjacentHTML('afterbegin','<button class="church-ministry" aria-label="Rádio 70x7 — abrir estação" data-radio="true" onclick="radioOpen()"><span class="radio-home-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span><strong><small class="radio-home-label">RÁDIO WEB</small>70<span class="radio-home-x">×</span>7</strong><small>Fé no coração. Som no seu dia.</small></span><span class="radio-home-play" aria-hidden="true">▶</span></button>');}};
  const locationBase=appLocationUrl;appLocationUrl=function(screen){return screen.area==='radio'?'#/radio':locationBase(screen);};
 })();

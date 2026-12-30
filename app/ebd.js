@@ -101,13 +101,14 @@ function ebdRender(page) {
       };
       if (next) {
         const teacher = assigned.get(next.date);
-        const card = add('Próxima aula', [next], () => 'Abrir lição');
+        const card = add(isMine(teacher) ? 'Sua próxima aula' : 'Próxima aula', [next], () => 'Abrir lição');
         const info = document.createElement('p');
         info.textContent = fmtDate(next.date).full+' · '+next.title+' · '+(isMine(teacher) ? 'Você dá esta aula' : ebdTeacherLabel(teacher));
         card.querySelector('button').before(info);
       }
       if (myTeacherName && schedule) {
-        const mine = upcoming.filter(lesson => !lesson.given && isMine(assigned.get(lesson.date)));
+        const mine = upcoming.filter(lesson => lesson !== next && !lesson.given && isMine(assigned.get(lesson.date)));
+        if (!mine.length && next && isMine(assigned.get(next.date))) return;
         const card = add('Minhas aulas', mine, lesson => fmtDate(lesson.date).full+' · '+lesson.title);
         if (!mine.length) card.insertAdjacentHTML('beforeend', '<p>Você ainda não tem aulas nas próximas datas.</p>');
       }

@@ -64,7 +64,8 @@
       if (day && !Number.isNaN(day.getTime())) {
         const date = document.createElement('span');
         date.className = 'design-date';
-        date.setAttribute('aria-hidden', 'true');
+        date.setAttribute('role', 'img');
+        date.setAttribute('aria-label', fmtDate(event.date).full);
         const number = document.createElement('strong');
         number.textContent = String(day.getDate()).padStart(2, '0');
         const month = document.createElement('small');
@@ -205,7 +206,7 @@
       actions.forEach(button => management.append(button));
     }
     content.querySelectorAll('.ebd-highlight').forEach(card => {
-      if (card.querySelector('h2')?.textContent !== 'Próxima aula') return;
+      if (!['Próxima aula','Sua próxima aula'].includes(card.querySelector('h2')?.textContent)) return;
       card.classList.add('design-next-lesson');
       const button = card.querySelector('button');
       if (button) { button.classList.remove('ghost'); button.classList.add('p'); }
@@ -369,8 +370,10 @@
     item('Início','home',start,homeActive);
     if (worship) {
       const open = dest => { if (churchArea !== 'worship') churchOpen('worship'); go(dest); };
-      item('Agenda','cultos',()=>open('cultos'),route==='cultos');
-      item('Músicas','music',()=>open('biblioteca'),route==='biblioteca');
+      item('Louvor','music',()=>open('inicio'),churchArea==='worship'&&route==='inicio',true);
+      item('Agenda','cultos',()=>open('cultos'),churchArea==='worship'&&['cultos','service'].includes(route));
+      item('Músicas','music',()=>open('biblioteca'),churchArea==='worship'&&route==='biblioteca');
+      item('Perfil','account',()=>open('conta'),churchArea==='worship'&&route==='conta',true);
     }
     const modules = () => {
       start();
@@ -385,7 +388,7 @@
     item('Devocionais','star',()=>devotionalOpen(),false,true);
     item('Rádio 70×7','music',()=>radioOpen(),churchArea==='radio',true);
     if (manager) item('Gestão','account',()=>churchOpen('admin'),churchArea==='admin',true);
-    item('Minha conta','account',()=>modalAccount(),route==='conta',true);
+    item('Minha conta','account',()=>modalAccount(),false,true);
     item('Mais','team',modules).className='dock-only';
   }
   function paint() {

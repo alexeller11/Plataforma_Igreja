@@ -636,3 +636,113 @@ html body.design-refresh #app #pg-conta.design-profile .design-profile-group>sum
 /* Keep the date picker available, without exposing the previous day's controls. */
 html body.design-refresh #app #pg-inicio.radio-studio .radio-loading-day.radio-grid-editor > :not(.radio-day-heading),
 html body.design-refresh #app #pg-inicio.radio-studio .radio-loading-day.studio-schedule > :is(ol,p){display:none!important}
+
+/* Revisão de leitura, navegação e alvos de toque */
+html body.design-refresh #app .topbar :is(#churchMinistriesBack,#devotionalAlertBell):not([hidden]){min-height:44px!important;min-width:44px!important;height:44px!important}
+html body.design-refresh #app #pg-inicio :is(.radio-card,.church-service,.repertoire-pending,.sound-service,.cell-day) .hint,body.design-refresh #app #pg-inicio .workspace-status,html body.design-refresh #app #pg-service .hint{color:var(--sub)!important}
+@media(max-width:359px){
+html body.design-refresh #app .topbar{padding-inline:9px!important;gap:6px!important}
+html body.design-refresh #app .topbar .tb-title{font-size:13px!important;line-height:1.15!important;white-space:normal!important;overflow:visible!important}
+html body.design-refresh #app .topbar .tb-sub{font-size:10.5px!important}
+html body.design-refresh #app .topbar .tb-right{gap:3px!important}}
+@media(min-width:1000px){#app.has-rail #bnav{display:none!important}}
+html body.design-refresh #app #pg-inicio .workspace-next-service .workspace-kicker{font-size:11px!important;letter-spacing:.55px!important}
+html body.design-refresh #app #pg-inicio .workspace-next-service p{font-size:14px!important}
+html body.design-refresh #app #pg-inicio .workspace-next-service h3{letter-spacing:-.45px!important}
+html body.design-refresh #app #pg-inicio .workspace-next-service .service-hour{font-weight:780;color:var(--p)}
+html body.design-refresh #app #pg-inicio .workspace-next-service button{margin-top:18px!important}
+html body.design-refresh #app #pg-inicio .radio-home-label{letter-spacing:.8px;font-size:11px}
+html body.design-refresh #app #pg-inicio [data-radio] strong+small{font-size:12px!important}
+html body.design-refresh #app #pg-inicio .workspace-tabs{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:6px!important}
+@media(min-width:600px){html body.design-refresh #app #pg-inicio .workspace-tabs{grid-template-columns:repeat(4,1fr)!important}}
+html body.design-refresh #app #pg-inicio .workspace-tabs .btn{padding-inline:6px!important;min-height:46px!important}
+html body.design-refresh #app #pg-inicio .workspace-tabs [aria-pressed=true]{background:var(--design-action,#5b43b2)!important;color:white!important;border-color:transparent!important}
+html body.design-refresh #app #pg-inicio .workspace-inbox-actions{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+html body.design-refresh #app #pg-inicio .workspace-inbox-actions .btn{font-size:13px!important;padding:6px 10px!important}
+html body.design-refresh #app #pg-cultos .agenda-event .agenda-hour{margin-left:auto;font-size:14px!important;color:var(--p)!important;font-weight:700;min-width:44px;white-space:nowrap}
+html body.design-refresh #app #pg-cultos .agenda-event{display:flex!important;align-items:center!important;gap:12px!important}
+html body.design-refresh #app #pg-cultos .agenda-event .agenda-event-main{flex:auto!important;min-width:0}
+html body.design-refresh #app #pg-cultos .agenda-event .agenda-event-main{column-gap:4px!important}
+@media(max-width:359px){html body.design-refresh #app #pg-cultos .agenda-heading{display:flex!important;align-items:center!important;flex-direction:row!important;justify-content:space-between!important;flex-wrap:nowrap!important}
+html body.design-refresh #app #pg-inicio.design-home .workspace-next-service h3{font-size:19px!important}
+html body.design-refresh #app #pg-inicio [data-radio] strong+small{font-size:10.5px!important}}
+html body.design-refresh #app #pg-service button.ux-order-btn{height:44px!important;min-height:44px!important}
+html body.design-refresh #app #pg-inicio .radio-grid-editor details>summary{display:flex;align-items:center;min-height:44px!important}
+html body.design-refresh #sheet.reader-song-sheet .sh-x{position:absolute!important;top:18px!important;right:18px!important;float:none!important}
+html body.design-refresh #sheet.reader-song-sheet .sh-title{margin-top:14px!important;padding-right:52px!important;line-height:1.3!important}
+html body.design-refresh #sheet.reader-song-sheet .sh-sub{color:var(--sub)!important;margin-bottom:14px!important;padding-right:52px!important}
+html body.design-refresh #sheet.reader-song-sheet button.warn{color:#603309!important;background:#ffebcd!important}
+html body.design-refresh #sheet.reader-song-sheet button.warn span{color:inherit!important}
+@media(max-width:359px){html body.design-refresh #app #pg-cultos .agenda-event{gap:7px!important;padding-inline:10px!important}}
+html body.design-refresh #app #pg-service .service-repertoire .organized-repertoire-title button{min-height:44px!important}
+html body.design-refresh #app #pg-service .pastoral-card{padding:13px 16px!important}
+html body.design-refresh #app #pg-service .pastoral-card .pastoral-info{min-height:0!important;margin-bottom:0!important;padding-block:0!important}
+html body.design-refresh #app #pg-service .wardrobe-card .btn.ghost{background:var(--card,#fff)!important;color:var(--p)!important;border:1px solid var(--line)!important}
+html body.design-refresh #app #pg-service .flow-approval.draft .badge{color:var(--ink)!important;background:var(--bg)!important}
+html body.design-refresh #app #pg-inicio .pending-copy{margin:0 auto 12px!important;font-size:14px!important;line-height:1.5!important;color:var(--sub)!important}
+html body.design-refresh #app #pg-inicio .repertoire-pending{padding:14px!important}
+html body.design-refresh #app #pg-inicio .repertoire-pending h2{margin:0 0 6px!important;font-size:18px!important}
+html body.design-refresh #app #pg-inicio .repertoire-pending button.btn{display:flex!important;align-items:center!important;gap:10px!important;justify-content:flex-start!important;border-radius:0!important;border:0!important;border-top:1px solid var(--line)!important;background:transparent!important;margin:0!important;padding:8px 0!important;min-height:52px!important;font-size:14px!important;color:inherit!important}
+.repertoire-pending button strong{min-width:47px;color:var(--p);font-size:13px}
+.repertoire-pending button span{margin-left:auto;font-weight:550;color:var(--sub)}
+.repertoire-pending button:after{content:"›";color:var(--p);font-size:18px}
+html body.design-refresh #app #pg-inicio .ux-howto summary{min-height:44px!important;align-items:center!important}
+html body.design-refresh #app #pg-inicio .ebd-schedule>summary{min-height:44px!important;display:flex;align-items:center}
+html body.design-refresh #app #pg-biblioteca .design-library-tools details.organized-filters{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body.design-refresh #app #pg-biblioteca .design-library-tools details.organized-filters>summary{width:100%!important;min-height:48px!important;justify-content:center!important}
+html body.design-refresh #app #pg-biblioteca .lib-play{font-size:19px!important;font-weight:700!important}
+html body.design-refresh #app #pg-inicio #radioDay{min-height:44px!important}
+html body.design-refresh #app #pg-inicio #radioDayGrid .radio-timeline-toolbar summary{min-height:44px!important}
+#app .radio-switch{display:flex;gap:4px;background:var(--card,#fff);padding:4px;border:1px solid var(--line);border-radius:14px;margin:8px 0 14px}
+#app .radio-switch button{flex:1;border:0;border-radius:10px;padding:0;min-height:44px;color:var(--sub);font:650 14px system-ui;cursor:pointer;background:none}
+#app .radio-switch button[aria-pressed=true]{background:var(--ps);color:var(--p)}
+#app .radio-slots{border:1px solid var(--line);background:var(--card,#fff);border-radius:18px;padding:0 14px;margin-bottom:14px}
+#app .radio-slots .radio-item{display:grid;width:100%;color:var(--ink);background:none;border:0;cursor:pointer;grid-template-columns:max-content minmax(0,1fr) 14px;gap:8px;align-items:center;font:650 14px/1.32 system-ui;padding:16px 0;text-align:left}
+#app .radio-slots .radio-item+.radio-item{border-top:1px solid var(--line)}
+#app .radio-slots time{font-size:14px;color:var(--p);font-variant-numeric:tabular-nums}
+#app .radio-slots .radio-slot-title{overflow-wrap:anywhere;border-left:3px solid var(--p);padding:3px 0 3px 11px}
+#app .radio-slots small{display:block;color:var(--sub);margin-top:4px;font-weight:500;font-size:12px}
+#app .radio-slots .is-on-air .radio-slot-title{border-left-color:#2a8869}
+#app .radio-slots .is-on-air em{margin-right:5px;font-style:normal;font-weight:700;color:#187259;background:#d9f7e9;padding:2px 6px;border-radius:6px;font-size:11px}
+#app .radio-slots i{color:var(--sub);font:600 20px system-ui;text-align:center}
+html[data-dark] #app .radio-slots,html[data-dark] #app .radio-switch{background:#242130}
+#app .radio-caption{font:500 12px/1.45 system-ui;color:var(--sub);margin:14px 0}
+#app .radio-add{border:0;cursor:pointer;display:flex;width:100%;min-height:46px;align-items:center;justify-content:center;background:var(--ps);color:var(--p);font:650 14px system-ui;border-radius:12px}
+#app .radio-slots time{min-width:45px}
+#app .radio-slots .cat-devotional:not(.is-on-air) .radio-slot-title{border-left-color:#de852a}
+#app .radio-slots .cat-notice .radio-slot-title{border-left-color:#2a8869}
+#app .radio-slots .cat-message:not(.is-on-air) .radio-slot-title{border-left-color:#468acd}
+#app .radio-slots .radio-slot-title [hidden]{display:none}
+#app #pg-inicio #radioDayGrid .radio-timeline-lane{background:none}
+#app #pg-inicio #radioDayGrid .radio-timeline-slot:nth-child(4n+1){border-top:1px solid var(--line)!important}
+#app #pg-inicio #radioDayGrid .radio-timeline-block{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:100%}
+#app #pg-inicio #radioDayGrid .radio-timeline-move{width:44px!important;grid-row:1}
+#app #pg-inicio #radioDayGrid .radio-timeline-resize{position:static;grid-column:3;grid-row:1;width:44px!important;height:100%!important;align-self:stretch}
+#app #pg-inicio #radioDayGrid .radio-timeline-block .radio-timeline-open{display:flex;justify-content:center;padding:4px 6px!important}
+#app #pg-inicio #radioDayGrid .radio-timeline-block.is-short .radio-timeline-detail{display:none}
+#app #pg-inicio #radioDayGrid .radio-timeline-block.is-short .radio-timeline-preview{font-size:11px;margin:0}
+#app #pg-inicio #radioDayGrid .radio-timeline-now span{right:calc(100% + 4px);top:-14px;width:50px;text-align:center;white-space:normal;line-height:13px;font-weight:700}
+#app.experience-service .topbar .tb-title{white-space:normal!important;overflow-wrap:anywhere;line-height:1.15}
+#app .cell-empty-dates summary{min-height:44px;cursor:pointer}
+#sheet:has(#aiQuestionInput) p.hint{color:var(--sub)!important;margin-bottom:14px}
+#sheet #aiQuestionInput{font-family:inherit;height:100px;min-height:100px}
+#sheet .assistant-examples .btn.ghost{width:100%!important;justify-content:flex-start!important;text-align:left;font-size:14px!important;white-space:normal!important;height:auto!important;overflow-wrap:anywhere;line-height:1.4}
+#sheet .ai-notice{margin:14px 0 0;font-size:13px;line-height:1.5}
+#sheet .ai-details summary{min-height:44px;cursor:pointer;padding:14px 0;font-size:14px;font-weight:650}
+#app #pg-inicio #radioDayGrid .radio-timeline-block.is-short .radio-timeline-open{margin-right:0!important}
+#app #pg-inicio #radioDayGrid .radio-timeline-block.is-short strong{max-width:100%}
+#app #pg-inicio #radioDayGrid .radio-timeline-block.is-on-air{outline:2px solid var(--p);outline-offset:-2px}
+html body.design-refresh #app #pg-service .wardrobe-heading .badge{color:var(--ink)!important;background:var(--card)!important}
+#app #pg-inicio .radio-day-heading label{display:flex;justify-content:flex-end}
+#app #pg-inicio .radio-day-heading p{text-transform:none}
+#app #pg-inicio .repertoire-pending .btn{white-space:normal!important;overflow-wrap:anywhere;text-align:left}
+#app #pg-cultos .agenda-event .agenda-team:after{content:none}
+#app #pg-cultos .agenda-event .agenda-repertoire:before{content:'· ';white-space:pre}
+#app #pg-cultos .agenda-event .agenda-event-main{overflow-wrap:anywhere}
+#app #pg-inicio .workspace-next-service h3{overflow-wrap:anywhere}
+#app #pg-inicio .workspace-my-notices button .inbox-access-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#app #pg-inicio .radio-slots .radio-item:focus-visible,#app #pg-inicio .radio-switch button:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
+#app #pg-inicio .radio-item small{line-height:1.6}
+#app #pg-inicio #radioDayGrid .radio-timeline-preview{white-space:normal;text-align:left;font-size:11px;line-height:13px}
+#app #pg-inicio #radioDayGrid .radio-timeline-block button.radio-timeline-move{grid-column:1}
+#app #pg-inicio #radioDayGrid .radio-timeline-block button.radio-timeline-resize{position:static;opacity:1}

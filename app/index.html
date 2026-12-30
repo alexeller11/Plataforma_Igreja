@@ -1792,6 +1792,11 @@ function fmtDate(iso){
     full:`${DOW[dt.getDay()]}, ${d} de ${MESES[mo-1]} de ${y}`,monKey:`${y}-${String(mo).padStart(2,'0')}`};
 }
 function todayISO(){const n=new Date();return`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;}
+function serviceTurn(type){
+  if(type==='Domingo Manhã')return 'Domingo de manhã';
+  if(type==='Domingo Noite')return 'Domingo à noite';
+  return type||'Culto';
+}
 function cClass(t){return t==='Quarta'?'qua':t==='Domingo Manhã'?'dman':'dnoi';}
 function cEmoji(t){return t==='Quarta'?'🌙':t==='Domingo Manhã'?'☀️':'🌟';}
 function uid(prefix){const bytes=crypto.getRandomValues(new Uint8Array(16));return prefix+Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('');}
@@ -2413,9 +2418,13 @@ function go(r, svcId) {
     document.getElementById('nav-'+n)?.classList.toggle('active',n===r));
   const fab=document.getElementById('fab'); fab.innerHTML='';
   const tt=document.getElementById('topTitle'), ts=document.getElementById('topSub');
+  ts.removeAttribute('title');
   if(r==='service'&&openSvcId){
     const sv=state.services.find(x=>x.id===openSvcId);
-    tt.textContent=sv?sv.type:'Culto'; ts.textContent=sv?fmtDate(sv.date).full:'';
+    tt.textContent=serviceTurn(sv?.type);
+    const date=sv&&fmtDate(sv.date);
+    ts.textContent=date?date.d+' '+date.mon.toLowerCase()+(sv.time?' · '+sv.time.replace(':','h'):''):'';
+    if(date)ts.setAttribute('title',date.full);
   } else { tt.textContent='Louvor IEB'; ts.textContent='Repertório por culto'; }
   if(r==='cultos'){renderCultos();fab.innerHTML=canEdit()?`<button class="btn p" onclick="modalNovoCulto()">＋ Novo culto</button>`:'';}
   if(r==='biblioteca'){_bibKey='';renderBiblioteca();fab.innerHTML=canEdit()?`<button class="btn p" onclick="modalNovaMusica()">＋ Música</button>`:'';}
@@ -3366,7 +3375,7 @@ function openSongModal(songId){
       ${canEdit()?`<button class="btn p full" onclick="modalImportCifra(${jsArg(song.id)})">🎸 Importar / digitar cifra</button>`:`<div class="hint" style="text-align:center">Entre com sua conta para adicionar a cifra.</div>`}
     `}
     <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px">
-      <label style="font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px">📝 Minha anotação <span style="font-weight:400">(pessoal · só neste aparelho)</span></label>
+      <label style="font-size:13px;font-weight:700;color:var(--sub);display:block;margin-bottom:6px">📝 Minha anotação <span style="font-weight:400">(pessoal · só neste aparelho)</span></label>
       <textarea id="songNoteTA" style="width:100%;min-height:72px;font-size:14px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);resize:vertical;outline:none;font-family:inherit" placeholder="Tom preferido, observações, dica de dedilhado…" oninput="setSongNote(${jsArg(song.id)},this.value)">${esc(getSongNote(song.id))}</textarea>
     </div>
     <div style="height:8px"></div>`;
@@ -4177,7 +4186,7 @@ function renderSobre(){
     <div class="card" style="margin-bottom:16px;text-align:center;padding:20px 16px">
       <div style="font-size:40px;margin-bottom:8px">🎵</div>
       <div style="font-size:20px;font-weight:800;margin-bottom:4px">Louvor · Repertório</div>
-      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.25 · ${new Date().getFullYear()}</div>
+      <div style="font-size:13px;color:var(--muted)">Sistema do Ministério de Louvor<br>versão 4.26 · ${new Date().getFullYear()}</div>
     </div>
     <div class="about-section">
       <h3>Funcionalidades</h3>
